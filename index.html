@@ -381,6 +381,9 @@ form.req .fine{font-size:.78rem;color:var(--muted);font-weight:400}
 .vs2 .out .i,.vs2 .out em{color:var(--muted)}
 .msgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1 1 260px}
 .msgs .btn{width:100%}
+@media (min-width:1080px){.rail.r5{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* long service titles: keep the desktop hero headline within ~4 lines */
+@media (min-width:900px){article[data-page="otklyuchenie-mocheviny"] .hero h1,article[data-page="remont-spectehniki"] .hero h1{font-size:clamp(2rem,2.9vw,2.7rem)}}
 .actionbar.v4{grid-template-columns:1.3fr 52px 52px 1fr}
 @media (min-width:900px){.actionbar{display:none}}
 
@@ -597,6 +600,24 @@ body.show-a .shot::after{content:"иллюстрация · заменить н�
 .menu-btn{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 14px 0 12px;border-radius:12px;border:1.5px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--band-ink);font:700 .9rem var(--f-body);cursor:pointer}
 .menu-btn b{font-weight:700}
 @media (max-width:359px){.menu-btn b{display:none}.menu-btn{padding:0 12px}}
+/* desktop header: full nav is visible, so no menu button; logo never shrinks */
+@media (min-width:900px){
+  .top .menu-btn{display:none}
+  .top .logo{flex:none}
+  .top .logo > span{overflow:visible}
+  nav.main{min-width:0}
+}
+@media (min-width:900px){.top .logo small{display:none}}
+@media (min-width:900px){.top .status span{display:none}}
+@media (min-width:900px) and (max-width:1279px){
+  nav.main a{padding:8px 8px;font-size:.86rem}
+}
+@media (min-width:900px) and (max-width:1059px){
+  .top-phone{font-size:.9rem}
+  nav.main{gap:0}
+  nav.main a{padding:8px 4px;font-size:.8rem}
+  .top .wrap{gap:8px}
+}
 .dirs{background:var(--band);color:var(--band-ink)}
 .dirs .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:10px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
 .dirs .wrap::-webkit-scrollbar{display:none}
@@ -982,7 +1003,7 @@ body.show-a .shot::after{content:"иллюстрация · заменить н�
   <section class="band alt">
     <div class="wrap">
       <div class="head"><p class="eyebrow">Ещё помогаем</p><h2>Если одного запуска недостаточно</h2></div>
-      <div class="rail r3" data-rail>
+      <div class="rail r3 r5" data-rail>
         <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-diag"/></svg></span><h3>Горит лампа или «чек»</h3><p class="muted">Выездная диагностика: коды ошибок, стартер, генератор, поиск разряда.</p><a class="more" href="#avtoelektrik">Подробнее →</a></div>
         <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-battery"/></svg></span><h3>Замена и регистрация АКБ</h3><p class="muted">Подберём батарею под требования автомобиля и заменим на месте.</p><a class="more" href="#avtoelektrik">Подробнее →</a></div>
         <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-fuel"/></svg></span><h3>Подвоз топлива</h3><p class="muted">Бензин или дизель, если закончилось в дороге.</p><a class="more" href="#ceny">Цена →</a></div>
@@ -1667,7 +1688,7 @@ body.show-a .shot::after{content:"иллюстрация · заменить н�
   }
   function paintStatus(){
     var st=statusNow();
-    $$("[data-status]").forEach(function(el){ el.classList.remove("off","busy"); if(st.c) el.classList.add(st.c); $("span",el).textContent=st.t; var sm=$("small",el); if(sm) sm.textContent=st.s; });
+    $$("[data-status]").forEach(function(el){ el.classList.remove("off","busy"); if(st.c) el.classList.add(st.c); $("span",el).textContent=st.t; el.title=st.t+". "+st.s; var sm=$("small",el); if(sm) sm.textContent=st.s; });
     // after hours nobody answers the phone: primary buttons collect a request instead
     $$("[data-call]").forEach(function(b){
       if(!b.dataset.on) b.dataset.on=b.innerHTML;
