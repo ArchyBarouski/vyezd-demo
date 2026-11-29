@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
-<title>Прототип выездного автоэлектрика</title>
+<title>Прототип сайта Avto5</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -80,7 +80,7 @@ nav.main a[aria-current="page"]{color:var(--band-ink);box-shadow:inset 0 -2px 0 
 @media (min-width:900px){
   nav.main{display:flex}.burger,.icon-btn.call{display:none}.top-phone{display:block}
 }
-@media (max-width:420px){.status span{display:none}}
+@media (max-width:480px){.status span{display:none}}
 
 /* mobile menu */
 .menu{position:fixed;inset:0;z-index:40;background:var(--band);color:var(--band-ink);display:flex;flex-direction:column;
@@ -134,29 +134,6 @@ section.band.dark .muted,section.band.dark .eyebrow{color:var(--band-muted)}
 .facts b{display:block;font-family:var(--f-mono);font-size:1.1rem;color:#fff}
 .facts span{font-size:.78rem;color:var(--band-muted);line-height:1.3;display:block;margin-top:2px}
 @media (min-width:600px){.facts{margin-inline:0;padding-inline:0;overflow:visible}.facts div{flex:1}}
-
-/* multimeter */
-.meter{position:relative;background:linear-gradient(180deg,#1E2A35,#111921);border:1px solid #2E3D4B;border-radius:22px;padding:18px;box-shadow:0 30px 60px -30px #000;max-width:30rem;width:100%;justify-self:center}
-.meter-top{display:flex;justify-content:space-between;align-items:center;font:700 .7rem var(--f-body);letter-spacing:.12em;color:#7F8C98;text-transform:uppercase}
-.lcd{margin-top:12px;background:var(--lcd);color:var(--lcd-ink);border-radius:12px;padding:14px 16px 12px;font-family:var(--f-mono);box-shadow:inset 0 2px 8px rgba(0,0,0,.25)}
-.lcd-row{display:flex;justify-content:space-between;align-items:baseline}
-.lcd .val{font-size:clamp(2.8rem,12vw,4rem);font-weight:700;letter-spacing:.02em;line-height:1}
-.lcd .unit{font-size:1rem;font-weight:700}
-.lcd .bar{display:flex;gap:2px;margin-top:10px;height:10px}
-.lcd .bar i{flex:1;background:rgba(24,33,15,.14);border-radius:1px}
-.lcd .bar i.on{background:var(--lcd-ink)}
-.lcd .state{font-size:.78rem;font-weight:700;margin-top:6px;text-transform:uppercase;letter-spacing:.06em}
-.meter-scale{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
-.meter-scale button{font:600 .72rem/1.2 var(--f-body);color:#AEB9C3;background:#17212A;border:1px solid #2A3845;border-radius:10px;padding:8px 4px;cursor:pointer;min-height:48px}
-.meter-scale button b{display:block;font-family:var(--f-mono);color:#fff;font-size:.82rem}
-.meter-scale button[aria-pressed="true"]{border-color:var(--accent);color:#fff}
-.meter-note{font-size:.75rem;color:#7F8C98;margin-top:10px}
-.probes{display:flex;justify-content:space-between;margin-top:14px;align-items:center;gap:10px}
-.probes .jack{display:flex;align-items:center;gap:8px;font:700 .72rem var(--f-mono);color:#7F8C98}
-.probes .jack i{width:18px;height:18px;border-radius:50%;border:3px solid currentColor;display:block}
-.probes .p{color:var(--plus)}.probes .m{color:#6F7E8B}
-.jump-btn{flex:1;max-width:12rem;font:700 .85rem var(--f-body);min-height:44px;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
-.jump-btn:disabled{opacity:.6;cursor:default}
 
 /* ---------- symptom picker ---------- */
 .picker{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
@@ -295,11 +272,116 @@ form.req .fine{font-size:.78rem;color:var(--muted);font-weight:400}
 .done{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .done .tick{width:52px;height:52px;border-radius:50%;background:var(--ok);display:grid;place-items:center}
 
+/* ---------- main page r3 ---------- */
+.step-l{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:10px}
+.step-l b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--surface);font:700 .8rem var(--f-mono)}
+.vt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vt button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:700 .9rem var(--f-body);cursor:pointer;min-height:84px}
+.vt button .i{width:26px;height:26px}
+.vt button span{display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.vt small{font:600 .72rem var(--f-mono);color:var(--muted)}
+.vt button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--surface)}
+.vt button[aria-pressed="true"] small{color:var(--accent)}
+.opts.off{opacity:.4;pointer-events:none}
+.verdict .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--band-line)}
+.verdict .price b{font:700 1.5rem var(--f-mono);color:var(--accent)}
+.verdict .price span{color:var(--band-muted);font-size:.9rem}
+.steps4{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:900px){.steps4{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.steps4 li{background:var(--band-2);border:1px solid var(--band-line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:6px}
+.steps4 b{font:800 clamp(1.8rem,6vw,2.6rem)/1 var(--f-display);color:var(--accent)}
+.steps4 h3{font-size:1.02rem}
+.steps4 span{color:var(--band-muted);font-size:.9rem;line-height:1.35}
+.cmp-line{margin-top:20px;padding-left:16px;border-left:4px solid var(--accent);max-width:46rem}
+.risk3{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.risk3{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.risk3 > div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:start;padding:16px;border-radius:var(--r);background:color-mix(in srgb,var(--plus) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--plus) 30%,var(--line))}
+.risk3 .ic{grid-row:span 2;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--plus);color:#fff}
+.risk3 h3{font-size:1.02rem}
+.risk3 p{font-size:.92rem;color:var(--muted);line-height:1.4}
+.more-risk{margin-top:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.more-risk > summary{display:flex;align-items:center;gap:10px;padding:16px;font-weight:700;cursor:pointer;list-style:none}
+.more-risk > summary::-webkit-details-marker{display:none}
+.more-risk > summary::after{content:"+";margin-left:auto;font:400 1.4rem/1 var(--f-body);color:var(--muted)}
+.more-risk[open] > summary::after{content:"−"}
+.more-risk > summary .i{color:var(--plus);flex:none}
+.more-risk > .faq{padding:0 16px 8px}
+.zone-split{align-items:center}
+.geo-map.mini{padding:10px}
+.wait{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px}
+.wait h3{display:flex;align-items:center;gap:10px}
+.wait h3 .i{color:var(--accent-ink);background:var(--accent);border-radius:8px;padding:4px;width:30px;height:30px}
+.wait ol{margin:0;padding:0;list-style:none;counter-reset:w;display:flex;flex-direction:column;gap:8px}
+.wait li{counter-increment:w;display:flex;gap:10px;line-height:1.4}
+.wait li::before{content:counter(w);flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:700 .72rem var(--f-mono);margin-top:1px}
+.wait .fine{font-size:.8rem;color:var(--muted)}
+.people{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1000px){.people{grid-template-columns:minmax(0,.8fr) minmax(0,2.2fr);align-items:stretch}}
+.master{display:flex;gap:16px;align-items:center;background:var(--band);color:var(--band-ink);border-radius:var(--r);padding:18px}
+@media (min-width:1000px){.master{flex-direction:column;align-items:flex-start}}
+.master .ph{flex:none;width:96px;height:96px;border-radius:50%;background:var(--band-2);border:2px dashed var(--band-line);display:grid;place-items:center;align-content:center;gap:2px;color:var(--band-muted);font-size:.62rem;text-align:center}
+.master .ph .i{width:30px;height:30px}
+.master .muted{color:var(--band-muted)}
+.rate{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rate b{font:700 1.3rem var(--f-mono)}
+.rate .stars{color:var(--accent);letter-spacing:2px}
+.rate small{color:var(--band-muted)}
+.rev{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;min-height:170px}
+.rev .q{font:800 3rem/0.6 var(--f-display);color:var(--accent);height:22px}
+.rev blockquote{margin:0;font-size:1rem;line-height:1.45;flex:1}
+.rev figcaption{font-size:.82rem;color:var(--muted)}
+
 /* ---------- bottom action bar + sheet ---------- */
 .actionbar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);
   padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:1.4fr 52px 1fr;gap:8px}
 .actionbar .btn{min-height:52px;padding:0 12px;font-size:.95rem}
 .actionbar .msg{background:var(--bg);color:var(--ink);padding:0;border:1px solid var(--line)}
+.actionbar .vb{color:#7360F2}
+.band.alt .rev,.band.alt .more-risk{background:var(--bg)}
+.band:not(.alt) .wait{background:var(--surface)}
+.band.alt .manual-box{background:var(--bg)}
+.manual{padding-block:clamp(28px,5vw,48px)}
+.manual-box{border:1px dashed var(--line);border-radius:var(--r);background:var(--surface)}
+.manual-box > summary{display:flex;gap:14px;align-items:center;padding:18px;cursor:pointer;list-style:none}
+.manual-box > summary::-webkit-details-marker{display:none}
+.manual-box > summary::after{content:"Читать";margin-left:auto;flex:none;font:700 .85rem var(--f-body);padding:8px 14px;border-radius:999px;border:1.5px solid var(--ink)}
+.manual-box[open] > summary::after{content:"Свернуть"}
+.manual-box > summary .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--bg)}
+.manual-box > summary b{font:700 clamp(1.02rem,3vw,1.2rem)/1.25 var(--f-display)}
+.manual-box > summary small{color:var(--muted);font-size:.85rem}
+.manual-box > summary > .stack{flex:1 1 0;min-width:0}
+.manual-body h3{margin-top:8px}
+.manual-body .flow{margin:0}
+.manual-body{padding:0 18px 18px;display:flex;flex-direction:column;gap:16px}
+@media (max-width:520px){.manual-box > summary{flex-wrap:wrap}.manual-box > summary::after{margin-left:58px}.manual-box > summary{align-items:flex-start}.manual-box > summary > .stack{flex:1 1 calc(100% - 58px)}}
+.addr{display:flex;gap:8px;align-items:stretch}
+.addr input{flex:1;min-width:0}
+.geo-btn{flex:none;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:700 .85rem var(--f-body);cursor:pointer;min-height:48px}
+.geo-btn .i{width:18px;height:18px}
+.geo-btn.busy{opacity:.5;pointer-events:none}
+.geo-msg{font-size:.82rem;color:var(--muted);margin-top:-6px}
+.from-pick{display:inline-flex;align-self:flex-start;margin-top:6px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 25%,var(--surface));font:600 .8rem var(--f-body)}
+.tagcloud{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tagcloud li{padding:10px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-weight:600;font-size:.93rem;line-height:1.2}
+.tagcloud li:nth-child(3n+1){background:color-mix(in srgb,var(--accent) 22%,var(--bg));border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.steps4.s3{grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.steps4.s3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:899px){.steps4.s3 li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 12px}.steps4.s3 li b{grid-row:span 2;font-size:1.8rem}}
+@media (max-width:559px){.brandgroups .logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.brandgroups .logos span{min-height:74px;padding:8px 4px 6px}.brandgroups .logos img{height:28px}.brandgroups .logos span b{font-size:.6rem}.brandgroups .logos span.tx b{font-size:.7rem;letter-spacing:0}}
+.vs2{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin-top:24px}
+@media (min-width:760px){.vs2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vs2 > div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px;align-items:start;padding:16px;border-radius:var(--r);border:1px solid var(--line)}
+.vs2 .i{width:26px;height:26px}
+.vs2 b{display:block}
+.vs2 small{display:block;color:var(--muted);font-size:.88rem}
+.vs2 em{grid-column:2;font:700 .72rem var(--f-body);font-style:normal;text-transform:uppercase;letter-spacing:.06em}
+.vs2 .in{background:color-mix(in srgb,#4DA3FF 12%,var(--surface));border-color:color-mix(in srgb,#4DA3FF 40%,var(--line))}
+.vs2 .in .i,.vs2 .in em{color:#2D7DD2}
+.vs2 .out{background:var(--bg);border-style:dashed}
+.vs2 .out .i,.vs2 .out em{color:var(--muted)}
+.msgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1 1 260px}
+.msgs .btn{width:100%}
+.actionbar.v4{grid-template-columns:1.3fr 52px 52px 1fr}
 @media (min-width:900px){.actionbar{display:none}}
 
 .sheet-bg{position:fixed;inset:0;z-index:45;background:rgba(5,9,12,.55);opacity:0;visibility:hidden;transition:opacity .2s}
@@ -355,22 +437,8 @@ footer.foot .bottom{border-top:1px solid var(--band-line);padding-block:16px;dis
 .shot .legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 6px 2px;font-size:.82rem;color:var(--band-muted)}
 .shot .legend span{display:inline-flex;align-items:center;gap:6px}
 .shot .legend i{width:10px;height:10px;border-radius:3px;display:block}
-body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация · заменить на фото";position:absolute;left:12px;top:12px;font:700 .62rem var(--f-body);letter-spacing:.05em;text-transform:uppercase;background:var(--mark-bg);color:var(--ink);padding:4px 8px;border-radius:6px}
+body.show-a .shot::after{content:"иллюстрация · заменить на фото";position:absolute;left:12px;top:12px;font:700 .62rem var(--f-body);letter-spacing:.05em;text-transform:uppercase;background:var(--mark-bg);color:var(--ink);padding:4px 8px;border-radius:6px}
 .kit{position:relative}
-
-/* multimeter */
-.dmm{max-width:21rem;width:100%;justify-self:center;display:flex;flex-direction:column}
-.dmm-body{background:linear-gradient(160deg,#FFD65C,#F2B200 45%,#C28A00);border-radius:32px;padding:12px;box-shadow:0 34px 60px -28px #000,inset 0 2px 0 rgba(255,255,255,.5),inset 0 -8px 14px rgba(0,0,0,.28)}
-.dmm-face{background:linear-gradient(180deg,#2C353E,#161B21);border-radius:21px;padding:14px 14px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px #0B0E11}
-.dmm-cap{display:flex;justify-content:space-between;align-items:center;font:700 .66rem var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:#8793A0;margin-bottom:10px}
-.dmm-cap i{width:8px;height:8px;border-radius:50%;background:#4CC27D;box-shadow:0 0 8px #4CC27D}
-.dmm .lcd{margin-top:0;border:3px solid #0B0E11;border-radius:10px}
-.dmm .lcd-mode{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.dmm-dial{display:block;width:100%;height:auto;margin-top:6px}
-.dmm-leads{display:block;width:calc(100% - 52px);height:auto;margin:-13px 26px 0;position:relative}
-.dmm-ctl{margin-top:6px}
-.dmm .meter-note{margin:0 0 8px;color:var(--band-muted);font-size:.82rem}
-.dmm .jump-btn{max-width:none;width:100%;display:flex;gap:8px;align-items:center;justify-content:center;margin-top:8px;min-height:48px}
 
 /* ---------- tabs ---------- */
 .tabs{display:flex;flex-direction:column;gap:14px}
@@ -453,7 +521,7 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
 .lamp.red[aria-pressed="true"] span{border-color:#FF4D3A;box-shadow:0 0 24px rgba(255,77,58,.55)}
 .lamp.amb[aria-pressed="true"] span{border-color:#FFB020;box-shadow:0 0 24px rgba(255,176,32,.5)}
 .lamp.off[aria-pressed="true"] span{border-color:#AEB9C3}
-@media (min-width:520px) and (max-width:899px){.lamp{flex-basis:20%}}
+@media (min-width:560px) and (max-width:899px){.lamp{flex-basis:16.666%}}
 .verdict.light{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .verdict.light p{color:var(--muted)}
 .verdict.light .tag{color:var(--minus)}
@@ -520,6 +588,127 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
 .scan button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .scan-cap{padding:10px 6px 2px;font-size:.85rem;line-height:1.4;color:var(--band-muted)}
 
+/* ---------- rev 2: menu button, directions strip, live status ---------- */
+.top .logo{min-width:0;flex:0 1 auto}
+.top .logo > span{min-width:0;overflow:hidden}
+.top .logo small{overflow:hidden;text-overflow:ellipsis}
+.top .top-right{flex:none}
+@media (max-width:899px){.top .wrap{gap:8px}.top-right{gap:6px}}
+.menu-btn{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 14px 0 12px;border-radius:12px;border:1.5px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--band-ink);font:700 .9rem var(--f-body);cursor:pointer}
+.menu-btn b{font-weight:700}
+@media (max-width:359px){.menu-btn b{display:none}.menu-btn{padding:0 12px}}
+.dirs{background:var(--band);color:var(--band-ink)}
+.dirs .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:10px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.dirs .wrap::-webkit-scrollbar{display:none}
+.dirs a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--band-line);background:var(--band-2);font:600 .88rem var(--f-body);text-decoration:none;white-space:nowrap}
+.dirs a:last-child{margin-right:28px}
+.dirs a .i{width:18px;height:18px;color:var(--accent)}
+.dirs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.dirs a[aria-current="page"] .i{color:var(--accent-ink)}
+@media (min-width:900px){.dirs{display:none}}
+.status.busy i,.live.busy i{background:#F0A000;animation:none}
+.live{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-weight:700;color:var(--ink);max-width:none}
+.live i{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none;animation:pulse 2s infinite}
+.live.off i{background:var(--muted);animation:none}
+.live small{flex-basis:100%;font-weight:400;font-size:.88rem;color:var(--muted);line-height:1.4}
+.live.on-dark{color:var(--band-ink)}
+.live.on-dark small{color:var(--band-muted)}
+.demo-st{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
+.demo-st button{font:600 .78rem var(--f-body);min-height:36px;padding:0 10px;border-radius:8px;border:1px dashed var(--band-line);background:transparent;color:var(--band-muted);cursor:pointer}
+.demo-st button[aria-pressed="true"]{border-style:solid;border-color:var(--accent);color:var(--band-ink)}
+.fine-note{font-size:.85rem;color:var(--band-muted);max-width:52ch}
+
+/* ---------- rev 2: tap hint ---------- */
+.taphint{display:inline-flex;align-items:center;gap:6px;font:700 .76rem/1 var(--f-body);color:var(--accent-ink);background:var(--accent);padding:6px 11px 6px 8px;border-radius:999px;width:fit-content}
+.taphint .i{width:16px;height:16px;stroke-width:2.2;animation:tap 1.6s ease-in-out infinite;transform-origin:30% 30%}
+@keyframes tap{0%,100%{transform:scale(1)}50%{transform:scale(.78)}}
+.scan-cap .taphint{margin:0 8px 6px 0;vertical-align:middle}
+.hot-cap .taphint{margin-bottom:8px;color:var(--accent-ink)}
+#hotCap{display:flex;flex-direction:column;gap:2px}
+.cluster .taphint{flex:0 0 auto;margin:0 auto 4px}
+.cluster::before{content:"";flex-basis:100%;order:1;height:0}
+.cluster .taphint{order:0}
+.cluster .lamp{order:2}
+.cluster.fresh .lamp[aria-pressed="false"] span{animation:lp 2.6s infinite}
+.cluster.fresh .lamp:nth-of-type(3) span{animation-delay:.4s}
+.cluster.fresh .lamp:nth-of-type(4) span{animation-delay:.8s}
+.cluster.fresh .lamp:nth-of-type(5) span{animation-delay:1.2s}
+.cluster.fresh .lamp:nth-of-type(6) span{animation-delay:1.6s}
+@keyframes lp{0%{box-shadow:0 0 0 0 rgba(255,255,255,.38)}60%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.hot button{font-size:.85rem;font-weight:700}
+
+/* ---------- rev 2: kit note, comparison footer, receipt ---------- */
+.kit-note{display:flex;gap:14px;align-items:flex-start}
+.kit-note .ic{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.kit-note p{color:var(--band-muted);font-size:.95rem}
+.kit-note b{color:var(--band-ink);display:block;margin-bottom:2px}
+.cmp-foot{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);margin-top:36px;align-items:center}
+.cmp-foot{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);padding:clamp(18px,4vw,28px)}
+.cmp-foot h3{font-family:var(--f-display);font-size:clamp(1.1rem,3vw,1.4rem);font-weight:700}
+.receipt{position:relative;background:#FFFDF5;color:#2A2416;font-family:var(--f-mono);font-size:.8rem;padding:18px 16px 14px;width:min(100%,21rem);justify-self:center;transform:rotate(-1.5deg);box-shadow:0 16px 30px -18px rgba(0,0,0,.55)}
+.receipt::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px;background:linear-gradient(135deg,#FFFDF5 25%,transparent 25%) -6px 0/12px 8px,linear-gradient(225deg,#FFFDF5 25%,transparent 25%) -6px 0/12px 8px}
+.receipt > b{display:block;text-align:center;letter-spacing:.14em;margin-bottom:12px}
+.receipt dl{margin:0;display:grid;gap:7px}
+.receipt dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #C9C2AE;padding-bottom:7px}
+.receipt dt,.receipt dd{margin:0}
+.receipt dd{text-align:right;font-weight:700}
+.receipt .sum{border-bottom:0;padding-top:4px;font-size:.86rem}
+
+/* ---------- rev 2: callouts, accordions, flow ---------- */
+.ask{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.band.alt .ask{background:var(--bg)}
+.ask p{font-size:.97rem}
+.acc-title{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:1.15rem;font-weight:700;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.acc-title .i{color:var(--plus)}
+.stoplist{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:10px;color:var(--muted)}
+.stoplist li{padding-left:20px;position:relative}
+.stoplist li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--plus)}
+.faq details p + .stoplist{margin-top:-6px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.flow li{display:flex;gap:14px;align-items:center;padding:12px 0;position:relative}
+.flow li + li::before{content:"";position:absolute;left:22px;top:-10px;height:20px;width:2px;background:var(--line)}
+.flow b{display:block;font-weight:700;line-height:1.3}
+.flow small{display:block;color:var(--muted);font-size:.88rem}
+.after.light{background:var(--bg);border-color:var(--line);color:var(--ink)}
+.band.alt .after.light{background:var(--bg)}
+
+/* ---------- rev 2: battery service tabs ---------- */
+.akb{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:980px){.akb{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.tablist.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tablist.t4 button{font-size:.78rem}
+@media (min-width:640px){.tablist.t4 button{font-size:.95rem}}
+.tabpanel.txt{display:flex;flex-direction:column;gap:14px;align-items:stretch;background:var(--surface)}
+.tabpanel.txt h3{font-family:var(--f-display);font-size:clamp(1.05rem,3vw,1.3rem);font-weight:700}
+.tabpanel.txt .term{font-size:.9rem;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px}
+.mini{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;counter-reset:m}
+.mini li{counter-increment:m;display:inline-flex;align-items:center;gap:8px;font:600 .88rem var(--f-body);padding:6px 12px 6px 6px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.mini li::before{content:counter(m);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--surface);font:700 .75rem var(--f-mono)}
+.second{background:var(--band);color:var(--band-ink);border-radius:22px;padding:clamp(18px,4vw,28px);display:flex;flex-direction:column;gap:12px}
+.second .ic{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.band .second .pill{background:transparent;border-color:var(--band-line);color:var(--band-ink)}
+.second h3{font-family:var(--f-display);font-size:clamp(1.05rem,3vw,1.3rem);font-weight:700}
+.second p{color:var(--band-muted);font-size:.95rem}
+
+/* ---------- rev 2: special machinery ---------- */
+.num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font:700 .9rem var(--f-mono);border:2px solid var(--ink)}
+@media (min-width:900px){.ilist.setup{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px}}
+.ilist.setup li{align-items:flex-start}
+.card.feat{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.card.feat .ic{background:rgba(18,26,34,.14);color:var(--accent-ink)}
+.card.feat .btn-main{background:var(--accent-ink);color:#fff;box-shadow:none}
+.brandgroups{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+.brandgroups h3{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.brandgroups h3 .i{color:var(--accent)}
+.logos{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:560px){.logos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1000px){.logos{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.logos span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:86px;padding:10px 8px 8px;border-radius:12px;border:1px solid var(--band-line);background:#f2f3f5;color:#1c222c;text-align:center}
+.logos img{display:block;width:auto;max-width:100%;height:36px;object-fit:contain}
+.logos span b{font:600 .7rem/1.1 var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:#5a6270}
+.logos span.tx b{font:800 .92rem/1.1 var(--f-display);letter-spacing:.03em;color:#1c222c}
+.ilist.winter{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,4vw,24px)}
+
 /* entrance */
 @media (prefers-reduced-motion:no-preference){
   .rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
@@ -566,6 +755,8 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
 <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="15" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.500h16V16H10l-4.500 4v-4H4z"/><path d="M8 9.500h8M8 12.500h5"/></symbol>
 <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2.500v19M3.800 7.200l16.400 9.600M20.200 7.200L3.800 16.800"/><path d="M9.500 4.500L12 7l2.500-2.500M9.500 19.500L12 17l2.500 2.500"/></symbol>
+<symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 9l5 12 1.8-5.2L21 14z"/><path d="M7.2 2.2l.8 2.9M5.1 8l-2.9-.8M14 4l-2.2 2.2M5.7 11.8l-2.1 2.2"/></symbol>
+<symbol id="i-startstop" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.500 3.500v4h-4"/><path d="M9.300 15.800l2.700-7.600 2.700 7.600M10.200 13.400h3.600"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.920v3a2 2 0 0 1-2.180 2 19.790 19.790 0 0 1-8.630-3.070 19.500 19.500 0 0 1-6-6 19.790 19.790 0 0 1-3.070-8.670A2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720 12.840 12.840 0 0 0 .7 2.810 2 2 0 0 1-.45 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.45 12.840 12.840 0 0 0 2.810.7A2 2 0 0 1 22 16.920z"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></symbol>
@@ -577,26 +768,35 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
   <div class="wrap">
     <a class="logo" href="#start" aria-label="На главную">
       <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="var(--accent)"/><path d="M19 5L9 19h7l-2 10 11-15h-7l1-9z" fill="var(--accent-ink)"/></svg>
-      <span><mark class="a" title="Название в брифе не указано">Выезд 12/24</mark><small>Минск · помощь на дороге</small></span>
+      <span>Avto5<small>выездной автоэлектрик · Минск</small></span>
     </a>
     <nav class="main" aria-label="Разделы">
       <a href="#start">Прикурить</a>
       <a href="#avtoelektrik">Автоэлектрик</a>
-      <a href="#kitajskaya-tehnika">Китайская техника</a>
-      <a href="#bez-mocheviny">Без мочевины</a>
+      <a href="#remont-spectehniki">Ремонт спецтехники</a>
+      <a href="#otklyuchenie-mocheviny">Отключение мочевины</a>
       <a href="#ceny">Цены</a>
       <a href="#kontakty">Контакты</a>
     </nav>
     <div class="top-right">
-      <span class="status" id="status"><i></i><span>Работаем сейчас</span></span>
+      <span class="status" id="status" data-status><i></i><span>Работаем сейчас</span></span>
       <a class="top-phone" href="tel:+375290000000"><mark class="a" title="Номер-заглушка">+375 29 000-00-00</mark></a>
       <a class="icon-btn call" href="tel:+375290000000" aria-label="Позвонить">
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg>
       </a>
-      <button class="icon-btn burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"><span></span></button>
+      <button class="menu-btn burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span></span><b>Меню</b></button>
     </div>
   </div>
 </header>
+<nav class="dirs" aria-label="Направления">
+  <div class="wrap">
+    <a href="#start"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Прикурить</a>
+    <a href="#avtoelektrik"><svg class="i" aria-hidden="true"><use href="#i-diag"/></svg>Автоэлектрик</a>
+    <a href="#remont-spectehniki"><svg class="i" aria-hidden="true"><use href="#i-digger"/></svg>Ремонт спецтехники</a>
+    <a href="#otklyuchenie-mocheviny"><svg class="i" aria-hidden="true"><use href="#i-drop"/></svg>Отключение мочевины</a>
+    <a href="#ceny"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Цены</a>
+  </div>
+</nav>
 <div class="hazard" aria-hidden="true"></div>
 
 <div class="menu" id="menu" aria-hidden="true">
@@ -607,14 +807,14 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
   <nav aria-label="Разделы">
     <a href="#start">Прикурить авто <small>12 и 24 В</small></a>
     <a href="#avtoelektrik">Автоэлектрик <small>выезд, диагностика</small></a>
-    <a href="#kitajskaya-tehnika">Китайская техника <small>грузовики, спецтехника</small></a>
-    <a href="#bez-mocheviny">Без мочевины <small>китайская техника</small></a>
+    <a href="#remont-spectehniki">Ремонт спецтехники <small>автовышки, автокраны, грузовики</small></a>
+    <a href="#otklyuchenie-mocheviny">Отключение мочевины <small>AdBlue, китайская техника</small></a>
     <a href="#ceny">Цены и условия</a>
     <a href="#kontakty">Контакты и зона выезда</a>
   </nav>
   <div class="menu-foot">
     <a class="phone-big" href="tel:+375290000000"><mark class="a" title="Номер-заглушка">+375 29 000-00-00</mark></a>
-    <span class="muted" style="color:var(--band-muted)"><mark class="a" title="Часы не определены">Ежедневно 7:00–23:00</mark></span>
+    <span class="live on-dark" data-status><i></i><span></span><small></small></span>
     <button class="btn btn-main" type="button" data-sheet>Оставить заявку</button>
   </div>
 </div>
@@ -625,131 +825,22 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
   <section class="hero">
     <div class="wrap">
       <div class="stack" style="gap:20px">
-        <span class="kicker rise"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg> Минск и Минский район · 12 и 24 вольта</span>
+        <span class="kicker rise"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg> Минск и Минский район · ежедневно 8:00–22:00</span>
         <h1 class="rise d1">Прикурим автомобиль <span class="hl">с выездом</span> по Минску</h1>
-        <p class="lead rise d2">Сел аккумулятор и машина не заводится? Приедем, проверим аккумулятор и запустим. Если причина не только в батарее, предложим диагностику и дальнейшее решение.</p>
+        <p class="lead rise d2">Сел аккумулятор? Приедем с пусковым устройством, проверим батарею и заведём машину.</p>
         <div class="btn-row rise d3">
-          <a class="btn btn-main" href="tel:+375290000000">
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg>
-            Позвонить и вызвать
-          </a>
+          <a class="btn btn-main" href="tel:+375290000000" data-call data-off="Оставить заявку на утро"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg> Позвонить и вызвать</a>
           <button class="btn btn-ghost" type="button" data-sheet>Заявка за 20 секунд</button>
         </div>
         <div class="facts rise d4">
           <div><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg><b><mark class="a" title="Цена не определена">от XX BYN</mark></b><span>запуск, выезд по Минску включён</span></div>
-          <div><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><b><mark class="a" title="Срок приезда не определён">~40 мин</mark></b><span>обычно приезжаем по городу</span></div>
+          <div><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><b>20–40 мин</b><span>ориентировочно по Минску</span></div>
+          <div><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg><b>8:00–22:00</b><span>ежедневно</span></div>
           <div><svg class="i" aria-hidden="true"><use href="#i-battery"/></svg><b>12 и 24 В</b><span>легковые, грузовики, спецтехника</span></div>
         </div>
+        <p class="fine-note rise d4">Точное время приезда сообщим при звонке с учётом адреса, дорожной ситуации и загрузки.</p>
       </div>
-
-      <div class="dmm rise d2" aria-label="Мультиметр: напряжение аккумулятора">
-        <div class="dmm-body"><div class="dmm-face">
-          <div class="dmm-cap"><span>Цифровой мультиметр</span><i></i></div>
-          <div class="lcd" aria-live="polite">
-            <div class="lcd-row"><span class="lcd-mode">Напряжение аккумулятора</span></div>
-            <div class="lcd-row"><span class="val" id="mVal">11,9</span><span class="unit">В</span></div>
-            <div class="bar" id="mBar"></div>
-            <div class="state" id="mState">разряжен · может не запустить</div>
-          </div>
-          <svg class="dmm-dial" viewBox="0 0 320 178" aria-hidden="true">
-            <defs><radialGradient id="d-knob" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#4E5863"/><stop offset="1" stop-color="#12161A"/></radialGradient></defs>
-            <g font-family="Golos Text,sans-serif" font-size="12" font-weight="700" fill="#8793A0" text-anchor="middle">
-              <text x="82" y="88">ВЫКЛ</text><text x="106" y="42">V~</text><text x="160" y="18" fill="#FFC21A">V=</text><text x="214" y="42">Ω</text><text x="238" y="88">A</text>
-            </g>
-            <circle cx="160" cy="84" r="50" fill="#0D1115" stroke="#39434D"/>
-            <g stroke="#5B6670" stroke-width="2" stroke-linecap="round"><path d="M110 84h-6M124.600 48.600l-4.200-4.200M195.400 48.600l4.200-4.200M210 84h6"/><path d="M160 34v-6" stroke="#FFC21A"/></g>
-            <circle cx="160" cy="84" r="40" fill="url(#d-knob)"/>
-            <rect x="151" y="40" width="18" height="88" rx="9" fill="#262E36" stroke="#4E5863"/>
-            <rect x="157" y="45" width="6" height="20" rx="3" fill="#FFC21A"/>
-            <g font-family="Golos Text,sans-serif" font-size="10" font-weight="700" fill="#8793A0" text-anchor="middle"><text x="100" y="134">10 A</text><text x="160" y="134">COM</text><text x="220" y="134">V Ω</text></g>
-            <circle cx="100" cy="154" r="12" fill="#0B0E11" stroke="#D93A1F" stroke-width="3"/><circle cx="100" cy="154" r="5" fill="#000"/>
-            <circle cx="160" cy="154" r="12" fill="#0B0E11" stroke="#59646F" stroke-width="3"/>
-            <circle cx="220" cy="154" r="12" fill="#0B0E11" stroke="#D93A1F" stroke-width="3"/>
-            <rect x="149" y="148" width="22" height="32" rx="6" fill="#20262C" stroke="#59646F"/><rect x="153" y="152" width="4" height="26" rx="2" fill="#59646F" opacity=".6"/>
-            <rect x="209" y="148" width="22" height="32" rx="6" fill="#D93A1F" stroke="#8E1E0C"/><rect x="213" y="152" width="4" height="26" rx="2" fill="#FF8A73" opacity=".7"/>
-          </svg>
-        </div></div>
-        <svg class="dmm-leads" viewBox="0 0 320 46" aria-hidden="true">
-          <path d="M160 0C160 28 110 40 24 42" fill="none" stroke="#20262C" stroke-width="10" stroke-linecap="round"/><path d="M160 0C160 28 110 40 24 42" fill="none" stroke="#59646F" stroke-width="2" opacity=".7"/>
-          <path d="M220 0C220 28 262 40 300 42" fill="none" stroke="#D93A1F" stroke-width="10" stroke-linecap="round"/><path d="M220 0C220 28 262 40 300 42" fill="none" stroke="#FF8A73" stroke-width="2" opacity=".7"/>
-        </svg>
-        <div class="dmm-ctl">
-          <p class="meter-note">Нажмите на уровень заряда или запустите двигатель. Цифры ориентировочные для 12-вольтового аккумулятора в покое.</p>
-          <div class="meter-scale" role="group" aria-label="Уровни заряда">
-            <button type="button" data-v="12.7"><b>12,7</b>заряжен</button>
-            <button type="button" data-v="12.4"><b>12,4</b>~75%</button>
-            <button type="button" data-v="12.2"><b>12,2</b>~50%</button>
-            <button type="button" data-v="11.9" aria-pressed="true"><b>11,9</b>разряжен</button>
-          </div>
-          <button class="jump-btn" id="jump" type="button"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Запустить двигатель</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- symptom picker -->
-  <section class="band" id="symptoms">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Машина не заводится</p>
-        <h2>Что происходит при повороте ключа?</h2>
-        <p class="muted">Выберите вариант, подскажем вероятную причину и что мы сделаем на месте.</p>
-      </div>
-      <div class="picker">
-        <div class="opts" role="group" aria-label="Симптом">
-          <button class="opt" type="button" data-s="click" aria-pressed="true"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg></span>Щёлкает, стартер не крутит</button>
-          <button class="opt" type="button" data-s="slow"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-battery-low"/></svg></span>Стартер крутит медленно, тяжело</button>
-          <button class="opt" type="button" data-s="dead"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-power"/></svg></span>Панель не горит, ничего не реагирует</button>
-          <button class="opt" type="button" data-s="crank"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-engine"/></svg></span>Крутит бодро, но не схватывает</button>
-          <button class="opt" type="button" data-s="hybrid"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg></span>Гибрид или электромобиль не включается</button>
-        </div>
-        <div class="verdict" id="verdict" aria-live="polite"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band alt">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow">Кого запускаем</p><h2>Что нужно запустить?</h2></div>
-      <div class="tabs" data-tabs>
-        <div class="tablist" role="tablist" aria-label="Тип техники">
-          <button role="tab" type="button" aria-selected="true" data-tab="car"><svg class="i" aria-hidden="true"><use href="#i-car"/></svg><span>Легковой</span></button>
-          <button role="tab" type="button" aria-selected="false" data-tab="truck"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg><span>Грузовик</span></button>
-          <button role="tab" type="button" aria-selected="false" data-tab="ev"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg><span>Гибрид</span></button>
-        </div>
-        <div class="tabpanel" data-panel="car" role="tabpanel">
-          <div class="volt"><b>12</b><span>вольт</span></div>
-          <div class="tp-body"><h3>Легковые автомобили</h3><p class="muted">Бензин и дизель. Подключаемся к клеммам или штатным точкам запуска.</p><ul class="checks"><li>замер аккумулятора перед запуском</li><li>запуск с пускового устройства</li><li>проверка зарядки от генератора</li></ul></div>
-          <div class="tp-cta"><b class="mono"><mark class="a" title="Цена не определена">от XX BYN</mark></b><span>выезд по Минску включён</span><button class="btn btn-main" type="button" data-sheet data-type="start">Вызвать</button></div>
-        </div>
-        <div class="tabpanel" data-panel="truck" role="tabpanel">
-          <div class="volt"><b>24</b><span>вольта</span></div>
-          <div class="tp-body"><h3>Грузовики и спецтехника</h3><p class="muted">Тягачи, самосвалы, экскаваторы, погрузчики. Оборудование и провода рассчитаны на большие токи.</p><ul class="checks"><li>запуск бортовой сети 24 вольта</li><li>выезд на стоянку, базу или объект</li><li>проверка батарей и зарядки</li></ul></div>
-          <div class="tp-cta"><b class="mono"><mark class="a" title="Цена не определена">от XX BYN</mark></b><span>выезд по Минску включён</span><button class="btn btn-main" type="button" data-sheet data-type="start">Вызвать</button></div>
-        </div>
-        <div class="tabpanel" data-panel="ev" role="tabpanel">
-          <div class="volt"><b>12</b><span>вольт</span></div>
-          <div class="tp-body"><h3>Гибриды и электромобили</h3><p class="muted">Когда села вспомогательная батарея, машина не включается, даже если тяговая заряжена.</p><ul class="checks"><li><mark class="a" title="Список поддерживаемых моделей нужно получить у заказчика">уточняем модель по телефону</mark></li><li>подключаемся к штатным точкам</li><li>проверяем систему после включения</li></ul></div>
-          <div class="tp-cta"><b class="mono"><mark class="a" title="Цена не определена">от XX BYN</mark></b><span>выезд по Минску включён</span><button class="btn btn-main" type="button" data-sheet data-type="start">Вызвать</button></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap split">
-      <div class="stack">
-        <p class="eyebrow">Оборудование</p>
-        <h2>Чем запускаем</h2>
-        <p>Используем пусковое устройство или мощный переносной аккумулятор и провода большого сечения. Способ подключения подбираем под автомобиль и напряжение его бортовой сети. Перед запуском проверяем состояние аккумулятора и соединений.</p>
-        <ul class="checks">
-          <li>замеряем напряжение до запуска, а не после;</li>
-          <li>смотрим клеммы и окислы, чтобы не было искры и перегрева;</li>
-          <li>после запуска проверяем, заряжает ли генератор.</li>
-        </ul>
-      </div>
-      <div class="kit">
-        <div class="scan" id="boost"><svg viewBox="0 0 640 380" role="img" aria-label="Пусковое устройство, подключённое проводами с зажимами к автомобильному аккумулятору">
+      <figure class="shot rise d2"><div class="scan" id="boost"><svg viewBox="0 0 640 380" role="img" aria-label="Пусковое устройство, подключённое проводами с зажимами к автомобильному аккумулятору">
           <defs>
             <linearGradient id="k-case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B444E"/><stop offset="1" stop-color="#1A1F25"/></linearGradient>
             <linearGradient id="k-yel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD65C"/><stop offset="1" stop-color="#D49500"/></linearGradient>
@@ -811,25 +902,32 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
             <circle cx="31" cy="0" r="5" fill="#D5DBE0"/><circle cx="31" cy="0" r="2" fill="#6B747D"/>
           </g>
         </svg><button type="button" id="bBtn12" aria-label="Режим 12 вольт" style="left:12.19%;top:56.84%;width:9.69%;height:7.37%"></button><button type="button" id="bBtn24" aria-label="Режим 24 вольта" style="left:23.44%;top:56.84%;width:9.69%;height:7.37%"></button><button type="button" id="bBtnP" aria-label="Включить или выключить устройство" style="left:27.50%;top:68.42%;width:5.62%;height:9.47%"></button></div>
-        <div class="specs">
-          <div><svg class="i" aria-hidden="true"><use href="#i-battery"/></svg><b>12 и 24 В</b><span>оба напряжения</span></div>
-          <div><svg class="i" aria-hidden="true"><use href="#i-cable"/></svg><b><mark class="a" title="Сечение провода не указано">35 мм²</mark></b><span>сечение проводов</span></div>
-          <div><svg class="i" aria-hidden="true"><use href="#i-snow"/></svg><b>до −25 °C</b><span><mark class="a" title="Температурный режим не указан">работаем в мороз</mark></span></div>
-        </div>
-      </div>
+        <figcaption class="scan-cap">Приезжаем с пусковым устройством: осматриваем аккумулятор, подключаемся и заводим двигатель.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="band alt">
+  <!-- one picker: vehicle + symptom -->
+  <section class="band" id="symptoms">
     <div class="wrap">
-      <div class="head"><p class="eyebrow">Сравнение</p><h2>Прикурить от соседа или вызвать нас</h2></div>
-      <div class="cmp" role="table" aria-label="Сравнение способов запуска">
-          <div class="cmp-h" role="row"><span></span><span role="columnheader">От другой машины</span><span role="columnheader" class="us">С нами</span></div>
-          <div class="cmp-r" role="row"><b role="rowheader">Что нужно</b><span class="no" role="cell"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>второй автомобиль и провода</span><span class="yes" role="cell"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>ничего, всё привозим</span></div>
-          <div class="cmp-r" role="row"><b role="rowheader">Электроника</b><span class="no" role="cell"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>при ошибке подключения можно повредить блоки обеих машин</span><span class="yes" role="cell"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>проверяем полярность и клеммы до подключения</span></div>
-          <div class="cmp-r" role="row"><b role="rowheader">Грузовик 24 вольта</b><span class="no" role="cell"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>от легкового не запустить</span><span class="yes" role="cell"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>есть оборудование на 24 вольта</span></div>
-          <div class="cmp-r" role="row"><b role="rowheader">Причина разряда</b><span class="no" role="cell"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>останется неизвестной</span><span class="yes" role="cell"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>проверим аккумулятор и генератор</span></div>
-          <div class="cmp-r" role="row"><b role="rowheader">Сколько ждать</b><span class="no" role="cell"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>пока найдёте, кто поможет</span><span class="yes" role="cell"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><mark class="a" title="Срок приезда не определён">около 40 минут по городу</mark></span></div>
+      <div class="head"><p class="eyebrow">Подскажем за 10 секунд</p><h2>Что случилось?</h2></div>
+      <div class="picker pick2">
+        <div class="stack" style="gap:18px">
+          <div><p class="step-l"><b>1</b>Что за машина</p>
+            <div class="vt" role="group" aria-label="Тип машины">
+              <button type="button" data-v="car" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-car"/></svg><span>Легковой<small>12 В</small></span></button>
+              <button type="button" data-v="truck" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg><span>Грузовик<small>24 В</small></span></button>
+              <button type="button" data-v="hybrid" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg><span>Гибрид<small>12 В</small></span></button>
+            </div></div>
+          <div><p class="step-l"><b>2</b>Что при повороте ключа</p>
+            <div class="opts" role="group" aria-label="Симптом">
+              <button class="opt" type="button" data-s="click" aria-pressed="true"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg></span>Щёлкает, стартер не крутит</button>
+              <button class="opt" type="button" data-s="slow"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-battery-low"/></svg></span>Крутит медленно, тяжело</button>
+              <button class="opt" type="button" data-s="dead"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-power"/></svg></span>Панель не горит совсем</button>
+              <button class="opt" type="button" data-s="crank"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span>Не уверен, что дело в аккумуляторе</button>
+            </div></div>
+        </div>
+        <div class="verdict" id="verdict" aria-live="polite"></div>
       </div>
     </div>
   </section>
@@ -837,72 +935,107 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
   <section class="band dark">
     <div class="wrap">
       <div class="head"><p class="eyebrow">Как проходит вызов</p><h2>От звонка до запуска</h2></div>
-      <ol class="tl">
-        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="t">вы звоните</span><h3>Звонок</h3><p class="muted">Называете адрес и что с машиной. Сразу говорим цену.</p></li>
-        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="t"><mark class="a" title="Срок приезда не определён">≈ 40 минут</mark></span><h3>Выезд</h3><p class="muted">Едем к вам с пусковым устройством.</p></li>
-        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-diag"/></svg></span><span class="t"><mark class="a" title="Оценка времени, нужно подтвердить">2–3 минуты</mark></span><h3>Замер</h3><p class="muted">Проверяем аккумулятор и клеммы до подключения.</p></li>
-        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="t"><mark class="a" title="Оценка времени, нужно подтвердить">около 5 минут</mark></span><h3>Запуск</h3><p class="muted">Подключаем устройство и заводим двигатель.</p></li>
-        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="t"><mark class="a" title="Оценка времени, нужно подтвердить">ещё 5 минут</mark></span><h3>Проверка</h3><p class="muted">Смотрим, заряжает ли генератор, и говорим, можно ли ехать.</p></li>
+      <ol class="steps4">
+        <li><b>01</b><h3>Звонок</h3><span>Адрес и что с машиной. Цену называем сразу.</span></li>
+        <li><b>02</b><h3>Выезд</h3><span>Ориентировочно 20–40 минут по Минску.</span></li>
+        <li><b>03</b><h3>Осмотр и замер</h3><span>Смотрим батарею и клеммы до подключения.</span></li>
+        <li><b>04</b><h3>Запуск</h3><span>Заводим и проверяем зарядку от генератора.</span></li>
       </ol>
-      <div class="after">
-        <div><h3>Разберёмся, почему разрядился аккумулятор</h3><p class="muted">При необходимости проверим зарядку, поищем утечку тока или проведём компьютерную диагностику. Если батарея требует зарядки или замены, объясним дальнейшие действия.</p></div>
-        <a class="btn btn-main" href="#avtoelektrik">Диагностика и автоэлектрик</a>
-      </div>
       <ul class="trust"><li><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Объясняем простыми словами</li><li><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>Не меняем детали без оснований</li><li><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Цену согласуем заранее</li></ul>
     </div>
   </section>
 
   <section class="band">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow">Ещё помогаем</p><h2>Если одного запуска недостаточно</h2></div>
-      <div class="rail r3" data-rail>
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-diag"/></svg></span><h3>Выездная диагностика</h3><p class="muted">Чтение ошибок, проверка стартера, генератора, поиск утечки тока.</p><a class="more" href="#avtoelektrik">Подробнее →</a></div>
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-wrench"/></svg></span><h3>Мелкий ремонт на месте</h3><p class="muted">Клеммы, предохранители, реле, доступные разъёмы и провода.</p><a class="more" href="#avtoelektrik">Подробнее →</a></div>
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-battery"/></svg></span><h3>Замена аккумулятора</h3><p class="muted">Привезём и установим новую батарею, старую заберём на утилизацию.</p><a class="more" href="#ceny">Цена →</a></div>
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-fuel"/></svg></span><h3>Подвоз топлива</h3><p class="muted">Бензин или дизель, если закончилось в дороге.</p><a class="more" href="#ceny">Цена →</a></div>
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-wheel"/></svg></span><h3>Замена колеса</h3><p class="muted">Поставим запасное колесо, если оно есть и исправно.</p><a class="more" href="#ceny">Цена →</a></div>
-        <div class="card on-dark" style="background:var(--band);color:var(--band-ink);border-color:var(--band)"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg></span><h3>Китайские грузовики и спецтехника</h3><p style="color:var(--band-muted)">Электрика, диагностика, программные работы. HOWO, Shacman, SANY и другие.</p><a class="more" style="color:var(--accent)" href="#kitajskaya-tehnika">Раздел для техники →</a></div>
+    <div class="wrap split zone-split">
+      <div class="geo-map mini"><svg viewBox="0 0 420 360" role="img" aria-label="Схема зоны выезда: Минск в пределах МКАД и населённые пункты Минского района">
+          <rect width="420" height="360" rx="14" fill="#0F171E"/>
+          <path d="M210 22C290 18 372 70 388 150C402 226 352 318 262 338C176 356 70 318 38 232C10 150 74 30 210 22Z" fill="#16222D" stroke="#3A4A58" stroke-dasharray="5 6"/>
+          <g stroke="#3F4F5E" stroke-width="2.400" fill="none" stroke-linecap="round"><path d="M210 180L352 62M210 180L246 12M210 180L62 48M210 180L14 196M210 180L66 330M210 180L196 352M210 180L300 346M210 180L408 252"/></g>
+          <path d="M70 58C92 84 118 108 150 138S196 166 226 196S270 240 300 266S340 300 352 322" fill="none" stroke="#2D7DD2" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+          <path d="M210 96C262 94 304 132 304 182C304 232 262 268 208 266C156 264 116 228 118 178C120 130 160 98 210 96Z" fill="#FFC21A" fill-opacity=".2" stroke="#FFC21A" stroke-width="3"/>
+          
+          <g font-family="Golos Text,sans-serif" paint-order="stroke" stroke="#0F171E" stroke-width="3.500" stroke-linejoin="round">
+            <text x="210" y="178" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="19" fill="#EEF2F5" stroke="none">Минск</text>
+            <text x="210" y="196" text-anchor="middle" font-size="11" fill="#D6C27A" stroke="none">внутри МКАД</text>
+            <g font-size="10" fill="#7F8E9B"><text x="356" y="58">на Москву</text><text x="254" y="16">на Витебск</text><text x="56" y="40" text-anchor="middle">на Молодечно</text><text x="14" y="188">на Гродно</text><text x="58" y="346" text-anchor="middle">на Брест</text><text x="190" y="354" text-anchor="end">на Слуцк</text><text x="308" y="352">на Гомель</text><text x="406" y="240" text-anchor="end">на Могилёв</text></g>
+            <g font-size="12.500" font-weight="600" fill="#EEF2F5"><text x="260" y="78">Боровляны</text><text x="328" y="145">Колодищи</text><text x="114" y="130" text-anchor="end">Ждановичи</text><text x="90" y="80">Заславль</text><text x="228" y="292">Сеница</text><text x="254" y="318" text-anchor="end">Мачулищи</text></g>
+          </g>
+          <g fill="#FFC21A" stroke="#0F171E" stroke-width="1.500"><circle cx="250" cy="74" r="4.500"/><circle cx="318" cy="141" r="4.500"/><circle cx="124" cy="112" r="4.500"/><circle cx="80" cy="66" r="4.500"/><circle cx="219" cy="288" r="4.500"/><circle cx="264" cy="312" r="4.500"/></g>
+          <text x="14" y="20" font-family="JetBrains Mono,monospace" font-size="9.500" fill="#5F6C78">схема, не в масштабе</text>
+        </svg></div>
+      <div class="stack" style="gap:20px">
+        <div class="head" style="margin:0"><p class="eyebrow">Зона выезда</p><h2>Едем по Минску и району</h2><p class="muted">Внутри МКАД и ближайшие населённые пункты. Минская область – <mark class="a" title="Условия выезда в область заказчик подтвердит">по договорённости</mark>.</p></div>
+        <div class="wait">
+          <h3><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Пока ждёте мастера</h3>
+          <ol>
+            <li>Если стоите у дороги, включите аварийку и выставьте знак.</li>
+            <li>Выключите фары, обогрев и магнитолу, не крутите стартер.</li>
+            <li>На морозе ждите в тепле: позвоним, когда будем рядом.</li>
+          </ol>
+          <p class="fine"><mark class="a" title="Тексты советов согласовать с заказчиком">Советы предварительные</mark></p>
+        </div>
+        <a class="more" href="#kontakty">Все районы и контакты →</a>
       </div>
-      <div class="rail-hint" aria-hidden="true"></div>
     </div>
   </section>
 
   <section class="band alt">
-    <div class="wrap split">
-      <div class="stack">
-        <p class="eyebrow">Сезон</p>
-        <h2>В мороз аккумуляторы подводят в разы чаще</h2>
-        <p class="muted">В январе 2026 года «прикурить авто» в Минске и области искали почти в пять раз чаще, чем в среднем летом. Проверьте батарею до холодов.</p>
-        <ul class="ilist one">
-          <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><span><b>Батарее больше 4–5 лет</b><small>проверьте её до морозов</small></span></li>
-          <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span><span><b>Короткие поездки</b><small>генератор не успевает зарядить батарею</small></span></li>
-          <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-snow"/></svg></span><span><b>Ниже −15 °C</b><small>ёмкость батареи заметно падает</small></span></li>
-        </ul>
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Ещё помогаем</p><h2>Если одного запуска недостаточно</h2></div>
+      <div class="rail r3" data-rail>
+        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-diag"/></svg></span><h3>Горит лампа или «чек»</h3><p class="muted">Выездная диагностика: коды ошибок, стартер, генератор, поиск разряда.</p><a class="more" href="#avtoelektrik">Подробнее →</a></div>
+        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-battery"/></svg></span><h3>Замена и регистрация АКБ</h3><p class="muted">Подберём батарею под требования автомобиля и заменим на месте.</p><a class="more" href="#avtoelektrik">Подробнее →</a></div>
+        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-fuel"/></svg></span><h3>Подвоз топлива</h3><p class="muted">Бензин или дизель, если закончилось в дороге.</p><a class="more" href="#ceny">Цена →</a></div>
+        <div class="card on-dark" style="background:var(--band);color:var(--band-ink);border-color:var(--band)"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-digger"/></svg></span><h3>Ремонт спецтехники</h3><p style="color:var(--band-muted)">Электрика китайских грузовиков, кранов и автовышек.</p><a class="more" style="color:var(--accent)" href="#remont-spectehniki">Раздел для техники →</a></div>
+        <div class="card on-dark" style="background:var(--band);color:var(--band-ink);border-color:var(--band)"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-drop"/></svg></span><h3>Отключение мочевины</h3><p style="color:var(--band-muted)">Работа без AdBlue для китайской техники.</p><a class="more" style="color:var(--accent)" href="#otklyuchenie-mocheviny">Подробнее →</a></div>
       </div>
-      <figure class="chart" id="season">
-        <figcaption><b>Сколько раз в месяц ищут «прикурить авто»</b><span>Минск и Минская область, октябрь 2025 – сентябрь 2026</span></figcaption>
-        <div class="readout" id="seasonOut" aria-live="polite"></div>
-        <div class="plot"><div class="bars" id="seasonBars"></div></div>
-        <div class="xl" id="seasonX" aria-hidden="true"></div>
-        <details><summary>Показать таблицей</summary><table id="seasonT"></table></details>
-        <p class="src">Источник: Яндекс Вордстат, все устройства.</p>
-      </figure>
+      <div class="rail-hint" aria-hidden="true"></div>
     </div>
   </section>
 
   <section class="band">
     <div class="wrap split">
       <div>
-        <div class="head"><p class="eyebrow">Вопросы</p><h2>Частые вопросы о запуске</h2></div>
+        <div class="head"><p class="eyebrow">Вопросы</p><h2>Частые вопросы</h2></div>
         <div class="faq">
-          <details><summary>Сколько стоит прикурить машину?</summary><p>Запуск легкового автомобиля по Минску стоит <mark class="a" title="Цена не определена">XX BYN</mark>, выезд уже включён. За МКАД добавляется доплата за километраж.</p></details>
-          <details><summary>Что если запустить не получится?</summary><p><mark class="a" title="Правило оплаты предложено, нужно согласовать">Тогда вы оплачиваете только выезд.</mark> На месте скажем, в чём, скорее всего, дело, и предложим диагностику или СТО.</p></details>
+          <details><summary>Сколько стоит прикурить машину?</summary><p>Запуск легкового автомобиля по Минску стоит <mark class="a" title="Цена не определена">XX BYN</mark>, выезд уже включён. За МКАД добавляется доплата за километраж. Точную стоимость называем по телефону до выезда.</p></details>
+          <details><summary>Как быстро приедете?</summary><p>Ориентировочно 20–40 минут по Минску. Точное время приезда сообщим при звонке с учётом адреса, дорожной ситуации и загрузки.</p></details>
+          <details><summary>Что если запустить не получится?</summary><p><mark class="a" title="Правило оплаты предложено, нужно согласовать">Тогда вы оплачиваете только выезд.</mark> На месте объясним, в чём, скорее всего, дело, и предложим диагностику.</p></details>
           <details><summary>Можно ли ехать сразу после запуска?</summary><p>Да, если генератор заряжает, мы это проверяем. Лучше проехать 30–40 минут без остановок, а батарею потом проверить и подзарядить.</p></details>
-          <details><summary>Запускаете фуры и технику на 24 В?</summary><p>Да. Возим оборудование для сетей 12 и 24 В. Для техники за городом уточняйте время приезда.</p></details>
-          <details><summary>Даёте документы об оплате?</summary><p>Да, <mark class="a" title="Форма работы (ИП/ООО) не указана">документ об оплате выдаём согласно форме работы</mark>. Для организаций возможен безналичный расчёт.</p></details>
+          <details><summary>Работаете с гибридами и электромобилями?</summary><p>Электромобили пока не обслуживаем. Гибридам помогаем только с вспомогательной 12-вольтовой системой, после уточнения модели. С тяговой батареей не работаем.</p></details>
         </div>
       </div>
       <div data-form="start"></div>
+    </div>
+  </section>
+  <section class="band alt manual" id="akb">
+    <div class="wrap">
+      <details class="manual-box">
+        <summary>
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></span>
+          <span class="stack" style="gap:4px"><span class="eyebrow">Прежде чем подключать провода</span><b>Почему запуск лучше доверить профессионалу</b><small>Короткий разбор рисков, 2 минуты чтения</small></span>
+        </summary>
+        <div class="manual-body">
+          <p class="muted">Севший аккумулятор – ещё не дорогой ремонт. Дорого обходится ошибка при подключении.</p>
+          <div class="risk3">
+        <div><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-chip"/></svg></span><h3>Электроника</h3><p>Перепутанная полярность или скачок напряжения могут повредить блоки управления.</p></div>
+        <div><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg></span><h3>Искра у батареи</h3><p>Аккумулятор выделяет горючий газ, искра рядом с ним опасна.</p></div>
+        <div><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-snow"/></svg></span><h3>Вздулся или замёрз</h3><p>Такую батарею нельзя прикуривать и заряжать до осмотра.</p></div>
+      </div>
+          <div class="faq">
+          <details><summary>Повреждение электроники после подключения</summary><p>Перепутанная полярность, неподходящее напряжение источника или короткое замыкание могут повредить предохранители и электронные компоненты. Последствия зависят от автомобиля и его защиты. Поэтому способ подключения выбирают с учётом конкретной модели.</p></details>
+          <details><summary>Искрение возле аккумулятора</summary><p>Аккумулятор может выделять горючий газ. При его скоплении искра способна вызвать взрыв корпуса и разбрызгивание электролита. Поэтому случайные подключения и попытки запустить машину без оценки состояния батареи опасны.</p></details>
+          <details><summary>Новая батарея быстро выходит из строя</summary><p>Совпадения размеров и параметров недостаточно. Тип и характеристики новой АКБ должны соответствовать требованиям автомобиля. Неподходящая батарея может быстрее изнашиваться и снова оставить машину без запуска.</p></details>
+          <details><summary>После замены пропущена сервисная процедура</summary><p>Замена АКБ – иногда ещё и «прописка». На ряде автомобилей, в том числе со Start-Stop, нужно сообщить системе, что аккумулятор заменён. Иначе она может заряжать новую батарею как старую, ускоряя её износ. Проверим, нужна ли регистрация вашей модели, и выполним её при замене.</p></details>
+          <details><summary>Аккумулятор вздулся, повреждён или замёрз</summary><p>Вздутие, трещины, следы утечки электролита или подозрение на замерзание аккумулятора – повод прекратить попытки запуска и зарядки. При глубоком разряде на морозе электролит может замёрзнуть. Подключение внешнего источника к такой батарее опасно повреждением корпуса, выбросом электролита и взрывом. Сначала требуется оценка состояния аккумулятора специалистом.</p></details>
+          <details><summary>Когда лучше отказаться от прикуривания</summary><ul class="stoplist">
+            <li>Запах бензина или солярки под капотом, видимые течи топлива – повод отказаться от попыток запуска до выяснения причины.</li>
+            <li>Стартер не проворачивает двигатель, слышен глухой удар, резко проседает питание или быстро нагреваются провода – повторять попытки опасно, сначала требуется проверка.</li>
+            <li>Дым, запах горелой изоляции и сильный нагрев проводки могут указывать на короткое замыкание. Дальнейшие попытки запуска способны усугубить повреждения.</li>
+          </ul></details>
+        </div>
+        </div>
+      </details>
     </div>
   </section>
 </article>
@@ -914,15 +1047,16 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
       <div class="stack" style="gap:20px">
         <p class="crumbs"><a href="#start">Главная</a> / Автоэлектрик с выездом</p>
         <h1>Автоэлектрик <span class="hl">с выездом</span> в Минске</h1>
-        <p class="lead">Автомобиль не заводится, аккумулятор постоянно разряжается или на панели появилась ошибка? Проверим машину на месте, объясним результаты и предложим решение. Доступную неисправность устраним на выезде, для сложной поможем с мастерской.</p>
+        <p class="lead">Не заводится, садится аккумулятор или горит ошибка? Найдём причину и по возможности устраним её на месте.</p>
         <div class="btn-row">
-          <a class="btn btn-main" href="tel:+375290000000">Вызвать автоэлектрика</a>
+          <a class="btn btn-main" href="tel:+375290000000" data-call data-off="Оставить заявку на утро"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg> Вызвать автоэлектрика</a>
           <button class="btn btn-ghost" type="button" data-sheet data-type="diag">Описать проблему</button>
         </div>
         <div class="facts">
           <div><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg><b><mark class="a" title="Цена не определена">XX BYN</mark></b><span>диагностика на месте</span></div>
-          <div><svg class="i" aria-hidden="true"><use href="#i-diag"/></svg><b>Сканер</b><span>читаем ошибки и параметры</span></div>
-          <div><svg class="i" aria-hidden="true"><use href="#i-wrench"/></svg><b>Ремонт</b><span>на месте или поможем с СТО</span></div>
+          <div><svg class="i" aria-hidden="true"><use href="#i-diag"/></svg><b>Сканер</b><span>коды ошибок и текущие параметры</span></div>
+          <div><svg class="i" aria-hidden="true"><use href="#i-wrench"/></svg><b>Ремонт</b><span>по возможности на месте</span></div>
+          <div><svg class="i" aria-hidden="true"><use href="#i-car"/></svg><b>Марки</b><span>большинство марок и моделей</span></div>
         </div>
       </div>
       <figure class="shot"><div class="scan" id="scan">
@@ -956,23 +1090,27 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
         </svg>
         <button type="button" id="scanPad" aria-label="Новый замер" style="left:15.66%;top:80.30%;width:6.42%;height:10.30%"></button><button type="button" id="scanOk" aria-label="OK, следующий экран" style="left:31.32%;top:81.21%;width:16.60%;height:8.48%"></button><button type="button" id="scanBack" aria-label="Назад, предыдущий экран" style="left:50.94%;top:81.21%;width:15.09%;height:8.48%"></button>
         </div>
-        <figcaption class="scan-cap">Нажимайте OK и «Назад», чтобы листать экраны. Кнопка с плюсом делает новый замер. Данные на экране условные.</figcaption>
+        <figcaption class="scan-cap"><span class="taphint"><svg class="i" aria-hidden="true"><use href="#i-tap"/></svg>Кнопки нажимаются</span>OK и «Назад» листают экраны, плюс делает новый замер. Так выглядит проверка на месте. Данные на экране условные.</figcaption>
       </figure>
     </div>
   </section>
 
+
+
   <section class="band alt">
     <div class="wrap">
-      <div class="head"><p class="eyebrow">Приборная панель</p><h2>Какая лампа горит?</h2><p class="muted">Нажмите на значок: расскажем, что он означает и что мы проверим.</p></div>
-      <div class="picker">
-        <div class="cluster" role="group" aria-label="Лампы на приборной панели">
+      <div class="head"><p class="eyebrow">Приборная панель</p><h2>Какая лампа горит?</h2><p class="muted">Выберите знакомый значок: расскажем, что он означает и что мы проверим.</p></div>
+      <div class="picker lampbox">
+        <div class="cluster fresh" role="group" aria-label="Лампы на приборной панели">
+          <span class="taphint"><svg class="i" aria-hidden="true"><use href="#i-tap"/></svg>Нажмите на значок</span>
           <button class="lamp red" type="button" data-l="batt" aria-pressed="true"><span><svg class="i" aria-hidden="true"><use href="#i-battery"/></svg></span>Аккумулятор</button>
           <button class="lamp amb" type="button" data-l="engine" aria-pressed="false"><span><svg class="i" aria-hidden="true"><use href="#i-engine"/></svg></span>Двигатель</button>
           <button class="lamp amb" type="button" data-l="key" aria-pressed="false"><span><svg class="i" aria-hidden="true"><use href="#i-key"/></svg></span>Ключ</button>
           <button class="lamp amb" type="button" data-l="coil" aria-pressed="false"><span><svg class="i" aria-hidden="true"><use href="#i-coil"/></svg></span>Свечи накала</button>
+          <button class="lamp amb" type="button" data-l="ss" aria-pressed="false"><span><svg class="i" aria-hidden="true"><use href="#i-startstop"/></svg></span>Start-Stop</button>
           <button class="lamp off" type="button" data-l="off" aria-pressed="false"><span><svg class="i" aria-hidden="true"><use href="#i-power"/></svg></span>Панель не горит</button>
         </div>
-        <div class="verdict light" id="lampVerdict" aria-live="polite"></div>
+        <div class="verdict light" aria-live="polite"></div>
       </div>
     </div>
   </section>
@@ -981,176 +1119,241 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
     <div class="wrap">
       <div class="head"><p class="eyebrow">Что делаем на выезде</p><h2>Услуги автоэлектрика</h2></div>
       <div class="bento">
-        <div class="bt wide feat"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-diag"/></svg></span><b>Компьютерная диагностика</b><small>Первичная компьютерная и визуальная проверка на месте.</small></div>
-        <div class="bt"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span><b>Ошибки и параметры</b><small>Читаем коды и текущие данные.</small></div>
-        <div class="bt"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-battery"/></svg></span><b>Аккумулятор, стартер, генератор</b><small>Проверяем цепь запуска и зарядки.</small></div>
-        <div class="bt"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-battery-low"/></svg></span><b>Утечка тока</b><small>Находим, что сажает батарею на стоянке.</small></div>
-        <div class="bt"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-cable"/></svg></span><b>Проводка и контакты</b><small>Ищем обрывы, окислы и плохие разъёмы.</small></div>
-        <div class="bt wide inv"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-wrench"/></svg></span><b>Небольшой ремонт на месте</b><small>Устраняем то, что можно сделать на выезде.</small></div>
-        <div class="bt"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><b>Сброс ошибок</b><small>Удаляем сохранённые ошибки после проверки.</small></div>
-        <div class="bt"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg></span><b>Замена аккумулятора</b><small>Привезём, установим, старый заберём.</small></div>
+        <div class="bt wide feat"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-diag"/></svg></span><b>Компьютерная диагностика</b><small>Коды ошибок, текущие параметры и необходимые измерения на месте.</small></div>
+        <div class="bt"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-engine"/></svg></span><b>Горит чек (Check Engine)</b><small>Считаем коды и разберёмся с причиной.</small></div>
+        <div class="bt"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg></span><b>Стартер и генератор</b><small>Проверяем систему запуска и зарядки.</small></div>
+        <div class="bt"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-battery-low"/></svg></span><b>Поиск источника разряда АКБ</b><small>Выясняем, почему батарея садится на стоянке.</small></div>
+        <div class="bt"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-cable"/></svg></span><b>Проводка и короткое замыкание</b><small>Ищем обрывы, окислы, плохие разъёмы и замыкания.</small></div>
         <div class="bt wide"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span><b>Не нашли свою проблему?</b><small>Опишите, что происходит. Скажем, поможем ли на выезде.</small><button class="btn btn-main" type="button" data-sheet data-type="diag">Описать проблему</button></div>
       </div>
-      <p class="note" style="margin-top:28px">По легковым автомобилям мы делаем первичную диагностику и работы, доступные на выезде. Сложные задачи решаем вместе с профильными специалистами и партнёрскими СТО.</p>
     </div>
   </section>
 
-  <section class="band alt">
+
+
+  <section class="band alt" id="akb-service">
     <div class="wrap">
-      <div class="head"><p class="eyebrow">Порядок работы</p><h2>Как проходит вызов</h2></div>
-      <ol class="steps">
-        <li><h3>Рассказываете о проблеме</h3><p class="muted">По телефону или в мессенджере. Можно прислать фото панели с ошибкой.</p></li>
-        <li><h3>Уточняем симптомы</h3><p class="muted">Договариваемся о выезде и называем стоимость диагностики.</p></li>
-        <li><h3>Проверяем на месте</h3><p class="muted">Объясняем, что обнаружили, простыми словами.</p></li>
-        <li><h3>Согласовываем работы</h3><p class="muted">Ремонт только после согласия на состав и цену. Результат проверяем при вас.</p></li>
-      </ol>
+      <div class="head"><p class="eyebrow">Аккумулятор</p><h2>Диагностика, зарядка и замена АКБ с выездом</h2></div>
+      <div class="akb">
+        <div class="tabs" data-tabs>
+          <div class="tablist t4" role="tablist" aria-label="Работы с аккумулятором">
+            <button role="tab" type="button" aria-selected="true" data-tab="d"><svg class="i" aria-hidden="true"><use href="#i-diag"/></svg><span>Диагностика</span></button>
+            <button role="tab" type="button" aria-selected="false" data-tab="c"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg><span>Зарядка</span></button>
+            <button role="tab" type="button" aria-selected="false" data-tab="r"><svg class="i" aria-hidden="true"><use href="#i-battery"/></svg><span>Замена</span></button>
+            <button role="tab" type="button" aria-selected="false" data-tab="b"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg><span>Подбор</span></button>
+          </div>
+          <div class="tabpanel txt" data-panel="d" role="tabpanel">
+            <h3>Выездная диагностика АКБ</h3>
+            <p>Аккумулятор разрядился, автомобиль не заводится или батарея снова садится за ночь? Проверим состояние АКБ и выясним возможную причину разряда. По результатам предложим запуск, зарядку, замену аккумулятора или дальнейшую диагностику.</p>
+          </div>
+          <div class="tabpanel txt" data-panel="c" role="tabpanel">
+            <h3>Зарядка автомобильного аккумулятора после глубокого разряда</h3>
+            <p>Батарея разрядилась в ноль? Сначала оценим её состояние и возможность безопасного запуска или зарядки. Проверим причину глубокого разряда и по возможности устраним её. Если аккумулятор пригоден к дальнейшей эксплуатации, согласуем зарядку; если повреждён или потерял работоспособность – обсудим замену.</p>
+            <ol class="mini"><li>выясняем причину</li><li>по возможности устраняем</li><li>оцениваем батарею</li><li>заряжаем</li></ol>
+          </div>
+          <div class="tabpanel txt" data-panel="r" role="tabpanel">
+            <h3>Выездная замена АКБ и регистрация после замены</h3>
+            <p>Подберём и заменим аккумулятор с учётом требований автомобиля, в том числе на моделях с <b>Start-Stop</b> и датчиком <b>IBS</b>. Если предусмотрено производителем, выполним регистрацию – «прописку» новой АКБ – или необходимую адаптацию системы управления зарядкой. Условия выездной замены, доставки и передачи старой батареи согласуем при заказе.</p>
+            <p class="term"><b>IBS (Intelligent Battery Sensor)</b> – интеллектуальный датчик аккумулятора. Измеряет ток, напряжение и температуру, помогая системе оценивать состояние батареи и управлять зарядкой.</p>
+          </div>
+          <div class="tabpanel txt" data-panel="b" role="tabpanel">
+            <h3>Подбор, покупка и доставка аккумулятора</h3>
+            <p>Поможем с покупкой и доставкой <b>оригинальной</b> АКБ, в том числе из Европы, либо подберём качественный аналог. Совместимость, стоимость и сроки поставки согласуем заранее.</p>
+          </div>
+        </div>
+        <aside class="second">
+          <div class="ch"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-battery"/></svg></span><span class="pill">многие не знают</span></div>
+          <h3>В машине может быть второй аккумулятор</h3>
+          <p>Он прячется под обшивкой багажника или под сиденьем. Основной зарядили или заменили, а предупреждение осталось? Проверим вторую батарею и её цепь зарядки.</p>
+        </aside>
+      </div>
     </div>
   </section>
 
   <section class="band dark">
-    <div class="wrap split">
-      <div class="stack">
-        <p class="eyebrow">Если на месте не решить</p>
-        <h2>Поможем с ремонтом на СТО</h2>
-        <p class="muted">Если устранить неисправность на месте не получается, поможем подобрать профильную СТО и записаться на ремонт. Передадим результаты первичной проверки, чтобы работа там началась с уже собранной информации.</p>
-      </div>
-      <div class="stack" style="gap:12px">
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></span><h3>Отчёт с диагностики</h3><p class="muted">Список ошибок и замеров.</p></div>
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg></span><h3>Подходящий специалист</h3><p class="muted">Скажем, к кому ехать с вашей неисправностью.</p></div>
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg></span><h3>Запись на ремонт</h3><p class="muted">Поможем записаться на удобное время.</p></div>
-      </div>
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Как проходит вызов</p><h2>От звонка до исправной машины</h2></div>
+      <ol class="steps4">
+        <li><b>01</b><h3>Описываете</h3><span>По телефону или в мессенджере. Можно прислать фото панели.</span></li>
+        <li><b>02</b><h3>Называем цену</h3><span>Договариваемся о выезде и стоимости диагностики.</span></li>
+        <li><b>03</b><h3>Проверяем</h3><span>На месте объясняем, что нашли, простыми словами.</span></li>
+        <li><b>04</b><h3>Ремонтируем</h3><span>Только после согласия. Потом повторная диагностика.</span></li>
+      </ol>
+      <ul class="trust"><li><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg>Если нужна мастерская, передадим результаты диагностики</li><li><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Подскажем профильного специалиста</li><li><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>Ведём карточку клиента с историей работ</li></ul>
     </div>
   </section>
+
+
+
 
   <section class="band">
     <div class="wrap split">
       <div>
         <div class="head"><p class="eyebrow">Вопросы</p><h2>Частые вопросы</h2></div>
         <div class="faq">
-          <details><summary>Не заводится, а аккумулятор заряжен</summary><p>Чаще всего дело в стартере, его реле, массе или контактах. Иногда в иммобилайзере или топливной системе. Это как раз задача для выездной диагностики.</p></details>
-          <details><summary>Аккумулятор садится за ночь</summary><p>Ищем утечку тока: по очереди проверяем цепи и находим потребитель, который не засыпает. Частые причины: магнитола, сигнализация, видеорегистратор, реле.</p></details>
-          <details><summary>Сколько стоит вызов автоэлектрика?</summary><p>Выездная диагностика по Минску стоит <mark class="a" title="Цена не определена">XX BYN</mark>. Стоимость ремонта называем после проверки и до начала работ.</p></details>
-          <details><summary>Ремонтируете двигатель или ходовую на месте?</summary><p>Нет. На выезде работаем с электрикой и мелкими неисправностями. С двигателем, тормозами и ходовой поможем записаться на СТО.</p></details>
+          <details><summary>Не заводится, а аккумулятор заряжен</summary><p>Причина может быть в стартере, его реле, массе или контактах, иногда в иммобилайзере или топливной системе. По одним симптомам её не всегда можно определить, поэтому начинаем с диагностики.</p></details>
+          <details><summary>С какими марками работаете?</summary><p>Работаем с большинством марок и моделей автомобилей, включая модели 2026 года выпуска. Марку, модель и год уточняем по телефону.</p></details>
+          <details><summary>Сколько стоит вызов автоэлектрика?</summary><p>Выездная диагностика по Минску стоит <mark class="a" title="Цена не определена">XX BYN</mark>. Стоимость зависит от места выезда, автомобиля и характера неисправности. Дополнительные работы и запчасти согласуем до их выполнения.</p></details>
+          <details><summary>Ремонтируете двигатель или ходовую на месте?</summary><p>Нет. На выезде работаем с электрикой и неисправностями, которые можно устранить на месте. С двигателем, тормозами и ходовой поможем обратиться к профильному специалисту.</p></details>
           <details><summary>В какие районы выезжаете?</summary><p>Во все районы Минска: Заводской, Фрунзенский, Московский, Первомайский, Ленинский, Партизанский, Советский, Центральный, Октябрьский, включая Уручье, Шабаны, Малиновку, Каменную Горку. По Минскому району тоже.</p></details>
         </div>
       </div>
       <div data-form="diag"></div>
     </div>
   </section>
+  <section class="band alt manual">
+    <div class="wrap">
+      <details class="manual-box">
+        <summary>
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></span>
+          <span class="stack" style="gap:4px"><span class="eyebrow">Для тех, кто любит разобраться</span><b>Подробно о выездной диагностике</b><small>Как проверяем, частые ситуации, второй аккумулятор</small></span>
+        </summary>
+        <div class="manual-body">
+          <h3>Выездная компьютерная диагностика в Минске</h3>
+          <p>Приедем к месту остановки автомобиля. Считаем коды ошибок в доступных блоках управления (ЭБУ), проанализируем текущие параметры и проведём необходимые измерения. Определим дальнейшие действия и возможность ремонта на месте. Если работы удобнее провести в сервисе, согласуем это с вами заранее.</p>
+        <p class="muted">Выездная проверка может сэкономить время и расходы на эвакуацию автомобиля в сервис. Стоимость диагностики и дополнительных работ согласуем заранее.</p>
+        <p class="muted">Диагностируем автомобили, включая модели 2026 года выпуска. Работаем с большинством марок и моделей.</p>
+          <ol class="flow">
+          <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span><span><b>Считываем коды ошибок</b><small>в доступных блоках управления</small></span></li>
+          <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg></span><span><b>Смотрим текущие параметры</b><small>питание, зарядка, датчики</small></span></li>
+          <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-diag"/></svg></span><span><b>Проводим измерения</b><small>аккумулятор, цепи, соединения</small></span></li>
+          <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-wrench"/></svg></span><span><b>Определяем дальнейшие действия</b><small>ремонт на месте или работа в сервисе</small></span></li>
+        </ol>
+        <p class="note"><b>Короткий тест сканером перед запуском.</b> При необходимости проведём первичную проверку сканером до попытки запуска – если состояние питания автомобиля позволяет выполнить диагностику.</p>
+          <h3>С чем обращаются чаще всего</h3>
+          <div class="ask"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span><p><b>Стереть ошибку – не значит устранить неисправность.</b> Поэтому сначала сохраняем коды и разбираемся с причиной.</p></div>
+          <div class="faq">
+        <details><summary>Горит чек (Check Engine): можно ли стереть ошибку?</summary><p>Загорелся чек, появились ошибки после разряда АКБ или требуется сбросить ошибки? Сначала считаем и сохраним коды, разберёмся с причиной. После устранения неисправности или восстановления питания удалим ошибки, которые допускают сброс, и проверим, появляются ли они повторно.</p></details>
+        <details><summary>Неисправен стартер или генератор?</summary><p>Причина проблем с запуском может быть не только в аккумуляторе. Проверим питание, соединения и работу системы запуска или зарядки. Возможность ремонта стартера, генератора или связанных цепей на месте определим после диагностики.</p></details>
+        <details><summary>Аккумулятор садится за ночь</summary><p>Проверим состояние батареи, работу зарядки и потребление тока на стоянке. Причиной могут быть:</p><ul class="stoplist"><li>изношенная АКБ;</li><li>недозаряд;</li><li>неисправность генератора;</li><li>блок управления, который не переходит в спящий режим;</li><li>залипшее реле или неисправность проводки.</li></ul><p>Состав проверки определяем по ситуации.</p></details>
+        <details><summary>Короткое замыкание в авто</summary><p><mark class="a" title="Текст предложен, нужно подтвердить">Перегорают предохранители, пропадает питание отдельных систем или пахнет горелой изоляцией? Ищем место замыкания, проверяем проводку, разъёмы и защиту цепей. Возможность ремонта на месте определим после диагностики.</mark></p></details>
+      </div>
+          <h3>Второй аккумулятор</h3>
+          <p>Дополнительная батарея бывает скрыта под обшивкой багажника, под сиденьем или в другом месте – расположение зависит от модели.</p>
+          <p>Основной АКБ зарядили или заменили, а предупреждение осталось? На некоторых автомобилях неисправность дополнительной батареи или её цепи зарядки может сопровождаться недоступностью Start-Stop и ограничением отдельных функций. Но само сообщение на панели ещё не означает, что аккумулятор пора менять.</p>
+          <p>Проверим дополнительную батарею и её питание, выясним причину предупреждения. При необходимости согласуем замену, выполним предусмотренные для модели процедуры и повторную диагностику. Объём работ зависит от модели автомобиля.</p>
+        </div>
+      </details>
+    </div>
+  </section>
 </article>
 
-<!-- ================= КИТАЙСКАЯ ТЕХНИКА ================= -->
-<article data-page="kitajskaya-tehnika" hidden>
+<!-- ================= РЕМОНТ СПЕЦТЕХНИКИ ================= -->
+<article data-page="remont-spectehniki" hidden>
   <section class="hero">
     <div class="wrap">
       <div class="stack" style="gap:20px">
-        <p class="crumbs"><a href="#start">Главная</a> / Китайская техника</p>
-        <h1>Электрика и диагностика <span class="hl">китайских</span> грузовиков и спецтехники</h1>
-        <p class="lead">Поиск неисправностей проводки и электронных систем, программные работы и настройка поддерживаемых блоков. Для сложных задач подключаем специалистов из Китая.</p>
+        <p class="crumbs"><a href="#start">Главная</a> / Ремонт спецтехники</p>
+        <h1>Ремонт электрики и диагностика <span class="hl">китайской</span> спецтехники и грузовиков</h1>
+        <p class="lead">Автовышки, автокраны и грузовики. Ищем неисправности электрики и систем управления, по сложным задачам подключаем специалистов из Китая.</p>
         <div class="btn-row">
           <button class="btn btn-main" type="button" data-sheet data-type="china">Обсудить задачу</button>
-          <a class="btn btn-ghost" href="#bez-mocheviny">Работа без мочевины</a>
+          <a class="btn btn-ghost" href="#otklyuchenie-mocheviny">Отключение мочевины</a>
         </div>
         <div class="facts">
-          <div><svg class="i" aria-hidden="true"><use href="#i-battery"/></svg><b>Запуск 24 В</b><span>выезжаем на объект</span></div>
-          <div><svg class="i" aria-hidden="true"><use href="#i-chip"/></svg><b>Электроника</b><span>блоки, проводка, настройка</span></div>
-          <div><svg class="i" aria-hidden="true"><use href="#i-headset"/></svg><b>Китай на связи</b><span>подключаем специалиста</span></div>
+          <div><svg class="i" aria-hidden="true"><use href="#i-digger"/></svg><b>Техника</b><span>автовышки, автокраны, грузовики</span></div>
+          <div><svg class="i" aria-hidden="true"><use href="#i-chip"/></svg><b>Электроника</b><span>питание, датчики, управление</span></div>
+          <div><svg class="i" aria-hidden="true"><use href="#i-headset"/></svg><b>Китай на связи</b><span>профильные специалисты</span></div>
         </div>
       </div>
       <figure class="shot"><div class="hot" id="hot">
-        <svg viewBox="100 40 520 270" role="img" aria-label="Самосвал, вид сбоку, с отмеченными узлами">
+        <svg viewBox="56 26 556 300" role="img" aria-label="Автовышка на грузовом шасси с отмеченными узлами">
           <defs>
-            <linearGradient id="t-cab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EA4C32"/><stop offset="1" stop-color="#A32612"/></linearGradient>
-            <linearGradient id="t-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#808D9A"/><stop offset="1" stop-color="#434E59"/></linearGradient>
-            <linearGradient id="t-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BFDDF0"/><stop offset="1" stop-color="#2F5878"/></linearGradient>
-            <linearGradient id="t-alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4E9ED"/><stop offset=".5" stop-color="#A9B3BC"/><stop offset="1" stop-color="#6B757F"/></linearGradient>
-            <radialGradient id="t-rim" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#EEF2F5"/><stop offset="1" stop-color="#6B757F"/></radialGradient>
-            <radialGradient id="t-sh"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-            <g id="t-wheel"><circle r="35" fill="#0E1114"/><circle r="32" fill="none" stroke="#2B3239" stroke-width="5" stroke-dasharray="4 4"/><circle r="26" fill="#15191D"/><circle r="20" fill="url(#t-rim)"/><circle r="20" fill="none" stroke="#4A545E" stroke-width="1.500"/><g fill="#3A434D"><circle cx="12" r="2.200"/><circle cx="-12" r="2.200"/><circle cx="6" cy="10.400" r="2.200"/><circle cx="-6" cy="10.400" r="2.200"/><circle cx="6" cy="-10.400" r="2.200"/><circle cx="-6" cy="-10.400" r="2.200"/></g><circle r="6.500" fill="#8A97A4" stroke="#4A545E"/></g>
+            <linearGradient id="l-boom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD65C"/><stop offset="1" stop-color="#D99A00"/></linearGradient>
+            <linearGradient id="l-cab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F6F8"/><stop offset="1" stop-color="#B9C2CB"/></linearGradient>
+            <linearGradient id="l-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9FD0F2"/><stop offset="1" stop-color="#2E5F86"/></linearGradient>
+            <linearGradient id="l-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D1D9"/><stop offset="1" stop-color="#7C8791"/></linearGradient>
+            <linearGradient id="l-deck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A545E"/><stop offset="1" stop-color="#2A3138"/></linearGradient>
+            <radialGradient id="l-rim"><stop offset="0" stop-color="#E6EBEF"/><stop offset="1" stop-color="#8C96A0"/></radialGradient>
+            <radialGradient id="l-sh"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
           </defs>
-          <ellipse cx="335" cy="294" rx="305" ry="14" fill="url(#t-sh)"/>
-          <rect x="441" y="60" width="9" height="162" rx="3" fill="url(#t-alu)"/>
-          <path d="M126 214L140 110H438V214z" fill="url(#t-body)"/>
-          <g fill="#55616D"><rect x="196" y="116" width="8" height="98"/><rect x="258" y="116" width="8" height="98"/><rect x="320" y="116" width="8" height="98"/><rect x="382" y="116" width="8" height="98"/><path d="M134 160h304v6H133z"/></g>
-          <rect x="134" y="102" width="310" height="12" rx="3" fill="#97A4B0"/>
-          <path d="M438 102h112v9H458l-12 9h-8z" fill="#808D9A"/>
-          <path d="M142 118h294v7H141z" fill="#fff" opacity=".12"/>
-          <rect x="118" y="214" width="454" height="14" rx="2" fill="#15191D"/>
-          <path d="M300 228h160v10H300z" fill="#1E242A"/>
-          <rect x="350" y="230" width="56" height="40" rx="12" fill="url(#t-alu)"/><rect x="364" y="230" width="5" height="40" fill="#5B6670"/><rect x="387" y="230" width="5" height="40" fill="#5B6670"/><rect x="306" y="238" width="38" height="32" rx="4" fill="#1B2229" stroke="#4A545E"/><rect x="306" y="238" width="38" height="8" rx="3" fill="#39434D"/><rect x="312" y="233" width="7" height="6" rx="1.500" fill="#E5482F"/><rect x="331" y="233" width="7" height="6" rx="1.500" fill="#2D7DD2"/><path d="M327 249l-6 9h5l-2 8 7-10h-5z" fill="#FFC21A"/>
-          <rect x="412" y="236" width="34" height="34" rx="7" fill="#27313B" stroke="#4A545E"/><circle cx="429" cy="236" r="6" fill="#2D7DD2"/>
-          <path d="M452 228V112q0-16 16-16h72q12 0 17 11l17 43q4 10 4 22v56z" fill="url(#t-cab)"/>
-          <path d="M452 190h126v9H452z" fill="#fff" opacity=".16"/>
-          <path d="M474 112h64q8 0 11 7l14 33H474z" fill="url(#t-glass)"/>
-          <path d="M486 112h18l-16 40h-14v-12z" fill="#fff" opacity=".25"/>
-          <path d="M466 104h80l24 54v60H466z" fill="none" stroke="#7E1D0D" stroke-width="1.500"/>
-          <rect x="474" y="166" width="18" height="5" rx="2.500" fill="#1A1F24"/>
-          <path d="M566 122l22-8" stroke="#14181C" stroke-width="3"/><rect x="586" y="104" width="9" height="32" rx="3" fill="#14181C"/>
-          <rect x="566" y="196" width="12" height="16" rx="3" fill="#FFE9A8"/>
-          <rect x="498" y="88" width="18" height="9" rx="3" fill="#FFA41A"/>
-          <path d="M458 228a42 42 0 0 1 84 0z" fill="#14181C"/>
-          <rect x="546" y="222" width="44" height="24" rx="6" fill="#23292F"/><circle cx="579" cy="234" r="3.500" fill="#FFD98A"/>
-          <path d="M128 250q0-40 40-40h92q40 0 40 40" fill="none" stroke="#15191D" stroke-width="7"/>
-          <use href="#t-wheel" x="172" y="256"/><use href="#t-wheel" x="252" y="256"/><use href="#t-wheel" x="500" y="256"/>
-        </svg><button type="button" data-h="0" aria-pressed="true" aria-label="Узел 1" style="left:79.6%;top:39.3%">+</button><button type="button" data-h="1" aria-pressed="false" aria-label="Узел 2" style="left:71.2%;top:61.1%">+</button><button type="button" data-h="2" aria-pressed="false" aria-label="Узел 3" style="left:66.3%;top:16.3%">+</button><button type="button" data-h="3" aria-pressed="false" aria-label="Узел 4" style="left:43.3%;top:79.3%">+</button><button type="button" data-h="4" aria-pressed="false" aria-label="Узел 5" style="left:36.5%;top:40.7%">+</button><button type="button" data-h="5" aria-pressed="false" aria-label="Узел 6" style="left:7.7%;top:55.6%">+</button></div><figcaption class="hot-cap" id="hotCap" aria-live="polite"></figcaption>
+          <ellipse cx="330" cy="318" rx="290" ry="14" fill="url(#l-sh)"/>
+          <!-- basket -->
+          <path d="M520 52l14-6" stroke="#7C8791" stroke-width="6" stroke-linecap="round"/>
+          <rect x="530" y="34" width="62" height="54" rx="5" fill="#1B2229" stroke="url(#l-boom)" stroke-width="4"/>
+          <path d="M530 52h62M530 70h62M551 34v54M572 34v54" stroke="#D99A00" stroke-width="2"/>
+          <rect x="526" y="84" width="70" height="8" rx="3" fill="#FFC21A"/>
+          <!-- boom: upper telescopic section, then lower section -->
+          <path d="M392 122L522 51" stroke="#7C8791" stroke-width="15" stroke-linecap="round"/>
+          <path d="M392 122L522 51" stroke="url(#l-steel)" stroke-width="11" stroke-linecap="round"/>
+          <path d="M250 200L412 111" stroke="#8F6400" stroke-width="26" stroke-linecap="round"/>
+          <path d="M250 200L412 111" stroke="url(#l-boom)" stroke-width="21" stroke-linecap="round"/>
+          <path d="M262 187L404 109" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+          <path d="M268 204l140-77" stroke="#1B2229" stroke-width="2.5" stroke-dasharray="7 5"/>
+          <rect x="420" y="92" width="18" height="12" rx="3" fill="#1B2229" stroke="#FFC21A" stroke-width="1.5" transform="rotate(-29 429 98)"/>
+          <!-- hydraulic cylinder -->
+          <path d="M305 226L330 180" stroke="#39434D" stroke-width="15" stroke-linecap="round"/>
+          <path d="M330 180L346 150" stroke="url(#l-steel)" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="346" cy="150" r="5" fill="#1B2229"/><circle cx="305" cy="226" r="6" fill="#1B2229"/>
+          <!-- turntable and control console -->
+          <path d="M222 232l10-40h44l12 40z" fill="url(#l-deck)" stroke="#59636D"/>
+          <circle cx="250" cy="200" r="9" fill="#1B2229" stroke="#AEB7C0" stroke-width="2"/>
+          <rect x="190" y="198" width="34" height="34" rx="4" fill="#1B2229" stroke="#59636D"/>
+          <path d="M198 198v-9M207 198v-12M216 198v-8" stroke="#AEB7C0" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="198" cy="188" r="3" fill="#E5482F"/><circle cx="207" cy="185" r="3" fill="#FFC21A"/><circle cx="216" cy="189" r="3" fill="#4CC27D"/>
+          <rect x="196" y="210" width="22" height="12" rx="2" fill="#17364F"/>
+          <!-- deck and frame -->
+          <rect x="78" y="232" width="384" height="20" rx="4" fill="url(#l-deck)"/>
+          <path d="M82 236h376" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+          <rect x="70" y="252" width="500" height="12" rx="2" fill="#15191D"/>
+          <!-- outriggers -->
+          <rect x="96" y="240" width="22" height="18" rx="3" fill="#39434D"/><rect x="102" y="258" width="10" height="48" fill="url(#l-steel)"/><rect x="88" y="304" width="38" height="8" rx="3" fill="#FFC21A"/>
+          <rect x="430" y="240" width="22" height="18" rx="3" fill="#39434D"/><rect x="436" y="258" width="10" height="48" fill="url(#l-steel)"/><rect x="422" y="304" width="38" height="8" rx="3" fill="#FFC21A"/>
+          <!-- tanks and battery box -->
+          <rect x="300" y="266" width="40" height="32" rx="4" fill="#1B2229" stroke="#4A545E"/><rect x="300" y="266" width="40" height="8" rx="3" fill="#39434D"/><rect x="306" y="261" width="7" height="6" rx="1.5" fill="#E5482F"/><rect x="327" y="261" width="7" height="6" rx="1.5" fill="#2D7DD2"/><path d="M323 277l-6 9h5l-2 8 7-10h-5z" fill="#FFC21A"/>
+          <rect x="350" y="264" width="60" height="36" rx="12" fill="url(#l-steel)"/><rect x="366" y="264" width="5" height="36" fill="#59636D"/><rect x="390" y="264" width="5" height="36" fill="#59636D"/>
+          <!-- cab -->
+          <path d="M470 264V170q0-14 14-14h50q10 0 15 9l21 42q5 9 5 20v37z" fill="url(#l-cab)"/>
+          <path d="M470 228h105v8H470z" fill="#FFC21A"/>
+          <path d="M486 168h44q6 0 9 6l15 30h-68z" fill="url(#l-glass)"/>
+          <path d="M496 168h14l-14 36h-10v-14z" fill="#fff" opacity=".28"/>
+          <rect x="484" y="214" width="16" height="5" rx="2.5" fill="#39434D"/>
+          <rect x="506" y="148" width="18" height="9" rx="3" fill="#FFA41A"/>
+          <path d="M566 176l18-7" stroke="#14181C" stroke-width="3"/><rect x="582" y="160" width="8" height="28" rx="3" fill="#14181C"/>
+          <rect x="562" y="234" width="12" height="14" rx="3" fill="#FFE9A8"/>
+          <rect x="556" y="252" width="40" height="18" rx="5" fill="#23292F"/><circle cx="586" cy="261" r="3" fill="#FFD98A"/>
+          <path d="M476 264a42 42 0 0 1 84 0z" fill="#14181C"/>
+          <path d="M132 264a42 42 0 0 1 84 0z" fill="#14181C"/>
+          <circle cx="174" cy="280" r="30" fill="#111519"/><circle cx="174" cy="280" r="30" fill="none" stroke="#2A3138" stroke-width="5" stroke-dasharray="4 5"/><circle cx="174" cy="280" r="17" fill="url(#l-rim)"/><circle cx="174" cy="280" r="6" fill="#59636D"/><circle cx="518" cy="280" r="30" fill="#111519"/><circle cx="518" cy="280" r="30" fill="none" stroke="#2A3138" stroke-width="5" stroke-dasharray="4 5"/><circle cx="518" cy="280" r="17" fill="url(#l-rim)"/><circle cx="518" cy="280" r="6" fill="#59636D"/>
+        </svg><button type="button" data-h="0" aria-pressed="true" style="left:47.5%;top:86.0%">1</button><button type="button" data-h="1" aria-pressed="false" style="left:27.2%;top:62.7%">2</button><button type="button" data-h="2" aria-pressed="false" style="left:67.6%;top:24.7%">3</button><button type="button" data-h="3" aria-pressed="false" style="left:86.7%;top:13.3%">4</button><button type="button" data-h="4" aria-pressed="false" style="left:48.7%;top:52.0%">5</button><button type="button" data-h="5" aria-pressed="false" style="left:80.9%;top:68.7%">6</button></div><figcaption class="hot-cap"><span class="taphint"><svg class="i" aria-hidden="true"><use href="#i-tap"/></svg>Нажмите на номер узла</span><div id="hotCap" aria-live="polite"></div></figcaption>
       </figure>
-    </div>
-  </section>
-
-  <div class="marquee" aria-label="Марки, с которыми работаем"><div class="mq" id="mq"><span>HOWO</span><span>SITRAK</span><span>Shacman</span><span>Dongfeng</span><span>FAW</span><span>Foton</span><span>JAC</span><span>SANY</span><span>XCMG</span><span>LiuGong</span><span>Shantui</span><span>Zoomlion</span><span>Weichai</span><span>Yuchai</span></div></div>
-
-  <section class="band">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow">Группы работ</p><h2>Что делаем</h2></div>
-      <div class="rail r3" data-rail>
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-engine"/></svg></span><h3>Двигатель и электронные блоки</h3><p class="muted">Диагностика двигателя и блоков управления.</p></div>
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-cable"/></svg></span><h3>Питание, проводка, связь</h3><p class="muted">Неисправности питания, проводки, разъёмов и связи между блоками.</p></div>
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span><h3>Ошибки и тесты</h3><p class="muted">Чтение ошибок, анализ текущих данных, тесты исполнительных механизмов.</p></div>
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg></span><h3>Программирование</h3><p class="muted">Адаптации и калибровки поддерживаемых блоков.</p></div>
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></span><h3>Двигатель, коробка, приборы, выхлоп</h3><p class="muted">Блоки двигателя, трансмиссии, приборной панели и системы очистки выхлопа.</p></div>
-        <div class="card"><div class="ch"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-battery"/></svg></span><span class="pill">24 вольта</span></div><h3>Запуск и выездная помощь</h3><p class="muted">Запускаем технику с севшими батареями прямо на объекте.</p></div>
-      </div>
-      <div class="rail-hint" aria-hidden="true"></div>
-    </div>
-  </section>
-
-  <section class="band alt">
-    <div class="wrap split">
-      <div class="stack">
-        <p class="eyebrow">Оборудование</p>
-        <h2>Сканер видит больше, чем ошибки</h2>
-        <p>Оборудование позволяет не только читать ошибки, но и видеть рабочие параметры, проверять исполнительные механизмы и выполнять сервисные настройки. Доступные операции зависят от модели техники и установленного блока.</p>
-        <ul class="ilist">
-          <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg></span><span><b>Холостой ход</b><small>настройка оборотов</small></span></li>
-          <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-pedal"/></svg></span><span><b>Педаль газа</b><small>адаптация</small></span></li>
-          <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-fan"/></svg></span><span><b>Вентилятор охлаждения</b><small>проверка и управление</small></span></li>
-          <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></span><span><b>Отбор мощности</b><small>настройка работы</small></span></li>
-          <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-engine"/></svg></span><span><b>Двигатель</b><small>сервисные параметры</small></span></li>
-        </ul>
-        <p class="muted" style="font-size:.9rem">Это примеры для поддерживаемых систем.</p>
-        <p class="note"><mark class="a" title="Нужны реальные фото и кейсы от заказчика">Сюда встанут фото оборудования, техники и 3–5 примеров решённых задач.</mark></p>
-      </div>
-      <div class="stack">
-        <p class="eyebrow">Поддержка из Китая</p>
-        <h2>Специалист на связи</h2>
-        <ol class="steps" style="grid-template-columns:minmax(0,1fr)">
-          <li><h3>Подключаем оборудование</h3><p class="muted">К технике на месте, на объекте или в парке.</p></li>
-          <li><h3>Подключаем специалиста</h3><p class="muted">При необходимости он удалённо участвует в диагностике и программных работах.</p></li>
-          <li><h3>Берём общение на себя</h3><p class="muted">Переводим, организуем работы, объясняем результат.</p></li>
-        </ol>
-      </div>
     </div>
   </section>
 
   <section class="band dark">
     <div class="wrap">
-      <div class="head"><p class="eyebrow">Марки</p><h2>С какой техникой работаем</h2></div>
-      <div class="brands">
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg></span><h3>Грузовики</h3><div class="chips"><span>HOWO / Sinotruk</span><span>SITRAK</span><span>Shacman</span><span>Dongfeng</span><span>FAW</span><span>Foton</span><span>JAC</span></div></div>
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-digger"/></svg></span><h3>Спецтехника</h3><div class="chips"><span>SANY</span><span>XCMG</span><span>LiuGong</span><span>Shantui</span><span>Zoomlion</span><span>Lovol</span><span>Sunward</span></div></div>
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-engine"/></svg></span><h3>Двигатели</h3><div class="chips"><span>Weichai</span><span>Yuchai</span><span>Yunnei</span><span>Xichai</span><span>SDEC</span></div></div>
+      <div class="head"><p class="eyebrow">Марки</p><h2>С какой техникой работаем</h2><p class="muted"><mark class="a" title="Список марок заказчик уточнит. Логотипы взяты из открытого набора car-logos-dataset (GitHub); для боевого сайта лучше запросить официальные SVG и проверить права на использование.">Перечень предварительный, уточняется.</mark></p></div>
+      <div class="brandgroups">
+        <div><h3><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg>Грузовики</h3><div class="logos"><span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEcAAABICAMAAACTOBj4AAAAkFBMVEX+6wAAAADcARb++gD//gDnSA/gFxTrZgz71gLiJRLqWQ3ueQr96AD0pwblNxH/qgD5xgP3uAXylwfwhwn+6gD/7AD/6gD+6gD+6wD/vwDgDBX/6AD/8QD/8AD/2QD/8QDfEhX/8AD/fwD/8AD/+QD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB1NdQgAAAAMHRSTlP+AP/+A////v7+/v20/v8D/v7+/s9Iao4yBP8TKI0Ksv9yAkbVAQAAAAAAAAAAAACTRQy6AAAEiklEQVR42q2YiZbbKgyGZYQx2GPHWzKevdP2vv8rXklegjGkmWl1TjOmgQ/BjyQcyBKms8sbf17b2dvFawcGKYx+GfHjZRuos/cPhBetv8rJLkh2zmQkfZy5+Zh9kaO1BuwsoqyNBn8C2g7xNeVQipM9oFWuxXltLx+IrVMWH7IvcXQ2IZZKqZ4W8yv7RZ89tUpZ6Fc4esRWKaNUAQgP9K+gllEtjjq+sijniXc1VzmPbmht2DaKWoPKERPaQ2qTa0WzY214bbymChGcqlPaQ9SdRx5TIZBIOblEa+q4USsHCe0h5s4EOCgDbLw+wliURq4GhKj2kNDc0HJmUMEcmJ9bJka1h7jmhWoQfM4GTWgPKc27KIf87KLaQzSwcpoWIhzeN9H+6U+cVXO7cUqfA7P2R4cOnKvmUU5KewjdeWXfHUCCw9rTJFPoENzSPMpp1Y+I9hCL8wbT/iS0h4Pm3VXzOGfR/qSTnFDzKIf3rznEPdzSPM5h7WkD9c+fKU6oeYIT0x6COK/CuWP+zNrv4h5uaZ7ktCrM+eBhzqHmKU5E+41DOh40T3MOcQ87zRuKZriDs2n/FHKongPn8/Y+zqr95hDsNS8O/ROcUHvw4ryKzZvyR7THKTvtObPmw6F7mrPXHq6aF37aCTmRL3bawxJYonmNke553J9Ae5gLqMR5HumMPVVmKu5Uow/f+XEPu3p+oHSNWqywR5CX8+GG5mhLdTUzhC6t2j/NnCW3m2BChGohuOVvUwekNeefZk5Mc7qyLMNdDeujKm0Y95LzhRPTnG5O+TK0IseQrlBe0+tX0W6I9qBP71LP/bSDtggcuG6V673FIchd7/2kQTTfpR2a3Swb0m1jPOny6/9yaM/1HjjO/bRz3RjT77Z1PUrBGWhm7YE0lyOI4cYUxxjfFDTDepEhh0R7mMQdU4qz142JHWB/FsdngHznNjk0wUjtmpee17BtjKsjlP2qVdlCv47DEaY3fgHpWA63dhkgTtmrwNd0xeugt5CJz+En+YS2MvHDFgn0dfGm4kv6+EkBBhxl+kxX/2UiT+skaDkDA70PwcOZAZr94Th7fQMuF8dgTJDoDFDSgMdXTjt6yT//sVPTUgPuMxKZ9D5L0vHz87ue5kN+L6flJHneCg94VdkGV5bbm/1MnS/ZsX5daAoH95sj5/ccyoe/x5GX3ODdGJTAGsffcy1kzokSGVvNYXa3lcRhkzS2ceqiKBrlinusZMtJeHquA06lvmfVgfP8jzhrzDiKjqY08uie+UOe6W1ZPVPDGemhpGWiHFfVFjjnU/RRAXEiipXKXAB0S72lra1oI6XrEONUHIBDMd/D0f6g+LEyllzoJPHlOUVmnzfStR2KMuYPj55TOZ2Llg5+zydh4KwnqXK5d5CLXtcIp1+/NOSxK3gwLZHyf9sPXAWc/DABFA9cRG2Swz+KoO06x/mAyyuZMZJNuNGq+eeOWsnbvHTN43rlQ91aa3Jr5QcE29Jbs207Uqe2VgTt7VIPm4q7Nv/q/Dynz89fnsM+/571Aef7tufAd23h/A/ynUJjwSqHeQAAAABJRU5ErkJggg==" alt="Sinotruk" width="71" height="72" loading="lazy" decoding="async"><b>Sinotruk</b></span><span><img src="data:image/png;base64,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" alt="SITRAK" width="73" height="72" loading="lazy" decoding="async"><b>SITRAK</b></span><span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAMAAABiM0N1AAAAkFBMVEUAAAAAVZYAPn4AVJUAVZUAf38AVJQAVaoAVJQAVZUAW6AAAP8AVZUAVpMAS5IAVVUAAH8AV38AZJoAT48AM5kAf78AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADlsdAqAAAAMHRSTlMA/ARq0QJRAy6z/wGQEwwDAgYJIAUEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADfJhiIAAAD20lEQVR42q1Y2ZakIAxFCJssltUz//+rw6YCBvHMTB6qT6uE5Ca5kBCCCuXh56uY1bAkAW2Z+oaHnJLXYmT4UUwvN9FMhVfSvNMT1FChl3VBZF20oOmTqQSfPIN6aS/AfPpsZs6H1b5YJpIEtC7dwD4To7ghCipAfP3SVbCBejQq7GJP+1XSTCmVQcKftM6dXtsHoyhxOkMCQkYlvA0PT8qELv45Qkd6VLFGHJkUV0drTvnuv4MqyNspXBMlohjtcyYdQUSkxENgmk49gjSvlWB3EXao6dATwkEvZPhuFzwvl4GmLeOzal+/kcSi+V2JamPHict6tqCyeqqWqbgGRmlSTDU3vHEXNQhOSWto4wKLK8CbNkgOUWPVCaGLu6/2cq4AtPzUflVxbPRc7z/EQ4bpWLZJwCKwEYSRPJd9BoOU585r2ot2fIJArZsgFRBZeWiyhZ5/usxid6hFo8hIl5Y6UxYsSW2XWuYL94BR09FFhHHNa7NBQDlBvukS+rabJGmxvGIj7p/oWfa1q/OCkEI9dTsM6q2v0c8GxwuH2vwC6vo7FxkvJ1Vns6EI1P7OPp/DEJI9I2+gthiP8aRAB88Aj4bGKINjhBh9CwSuEFYZQc3RA7VoYDms5g3UGNebvCdLBxmQ/lrAAalXYvAzHlKlZqhohxBSr9bsPIq5gWSTCkDCIYnFygM/oQraBClYg1IjCJXE38MWX2OKKGFPdC/aQikpR5B4cCyJai4hLxWFbFz/ThHrLXo8z2y/7anoXiHhUpVEwDKtlEJJaPivL8W8UkoVlITsecak3Ns5W6aVQktx4CUyJqXEYRiPsHEZvSSlUrRqwKFvSemkET/kPvOKlC7STlRrzIj7ZqS0HVSbQVL3gybwOgq1GZG/G/i2Ifl9/+7yrFSoNwhhrXP+/0goyNH6HtBA7ZF6fTiyjwue54ZM72sI1HCenJnGbiahpNQnbknZstZkk1xzE+VvoDZGVhetA/j2KEGTqIVaUi9jPC5neK7N2jkpN3iGOkdZNHe04xhrNrRTqIXVLDacVTKXngNOhuAKa2a+F9Qm39YDHl7UAZDl4tk0B09c/ZFHr9nePzj5mbcvlecVU6n2FiunjVCI/dbRK1rtVSKv6KFmZZX6O9cPLWQhel16T1EmB/kf1Xb1Jcuem1q7D0YdRQ0nuxWpgMRzm70uLFy/971u0w9ETVwZ23W3w6hdT20TtAMEMhwggFdDPdH5X69HGuJxOMKvMcNsyGIkn4x9dlbNjNCxT6jv7dU8yzF4vGi9GkQlzIln/z4a+4/DupQuPKNrDyIAsBn70fjwDxxOIzvzu+W9AAAAAElFTkSuQmCC" alt="Shacman" width="72" height="72" loading="lazy" decoding="async"><b>Shacman</b></span><span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAMAAABiM0N1AAAAkFBMVEX/JAIAAAD/AAD/PQD/IwH/IwH/IwD/IwH/JgD/IwH/IwL/HAD/VQD/HgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABE1nzXAAAAMHRSTlP8AAIE0a8uUBGOcAwDIwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQVmFlAAAEkklEQVR42q1Y2bLkIAhV3DX9/787KqBgkp6eqslD37qJHuGAbMY+PeCg/+ZUizf4eF9qzOvT/TFPMFf/iTWY2xNqHN/hJ6CxLFdvXp6QWl/zA1Bf04r59viaH6DMTZxW1a5Q5hO8goIbkjnFSWuHL2nSS0+WrPl4MmU0ztYqpEwrITdHpsppYdVDPaNwPixOwdOX0TsQoOEjHxWyQjISJzFMHodL4cjmMH4ZqqvnnoAc44Q4JehY23rlw5qA4DEJJLNx6lJ+wMzDJVRmemFTKZDMqVfa5gAnjSjoHUKt1RqIcbTeA6ptm296+/uI7yK/MoSD730WOHw9k/KexQTvIAUMap2nBr5ti87vLvYAUIRTb1IYKRAVCGSLlnP+7Z6MECl9Q6p2AbFia1E/A7YPJ6mdoJftjMebrVglnBGOhLGKdcs1tNgOFQkMRMs8Kdt/o2AlDK9yVtxXprevbB6FvAZQ/1ee1LVS4Whu60IbKaJ2vgltWCD67GxWwZEocW80BSbX8GEoMPMuFFNbWLnlI3O579obOguZdgeO2XzIL1W4LbEEBvAopOLE2XR0Ph/4huWVl7EZd1wPOFugpYV2y8EvytHJnlTH4YOQjyQUBvyOe1584IjiTUVkMyX2bq48U2ICAeRAeOXHAksZUSPTmItLWhifJqMy2HzSPY/OKAkCdp3ZL5VmoHNM0J/QHx1ygyrGccFu+bWqIKd1G4H3gsEaGiGZwq/zLTfHU6KkvtGVwI3FeLyv7i6QySeQcoCM/3rrBkSYQOMi3AXycAI1qTZHVXRuTw7c7iYbcp6FiohSTH2w6EAEn+29rAp3IGm2spJUkRkrm38EKjsQK6CV9sNvQMJpNVA5JP4VyFtp72JpiW8izvpfgIadkGw0P3gKGyJf9JsMr1bbjunI/AiUl5elLw4J/slFyCGnKkCxwCnvvV2Ru2kTu3LBS5sjBdCOL7wX3OsVYe2BYn6iMBI5fl721f7q9rNAF72NFNjyuFojQKvsrALbg9HGSUAhlkJt5LSnr7jU7YGiOM6m5EHBv+vpKPUr3WTMtvWmWKcUEgd/NJjnTSo5q3R05piC4TYgCYa8zLMaL/WCPmCVapTtRoJkiRexSgVRwhwChWkbivTdekcRcW4pu4iop16giwi+vbeqx+iqKZ48w65RRroxixRZiYp6AfBkdc3CgpeFFksdtkhU0m3lVI7xiVqAXfo5Kkad1/nwSDwgLeZr4yaD4D0Xo4uUKGpoRdPGla2xW9vgLNizoEkWxNQthEo94FvBvpQVLYRCCiH0/rZx5/feQuympomCVWt3DCFWtamaGtFmZdlrBBHjbAbVfj23WcJzdx/e/1TpOoudsSKdPc5rK4rrP0KoTB+6OO69FRVI4nDRU9Mow17jnT9bgJd2fQ4/qD8fE5clVomyY35p1ye9Xh7uYEacOYHg4UioDOM/bwOEGZaLOnwQ4lzLPNuIexxU3PtI42HIIta2mHZ329tkC38Z++Sipz51PMfcp7rbWOtpEJX/wyDq19EY/Dasg+/DOvfbsI6nInN8uJnpQSR9Gx/+ATO4IHWqTIhUAAAAAElFTkSuQmCC" alt="Dongfeng" width="72" height="72" loading="lazy" decoding="async"><b>Dongfeng</b></span><span><img src="data:image/png;base64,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" alt="FAW" width="108" height="72" loading="lazy" decoding="async"><b>FAW</b></span><span><img src="data:image/png;base64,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" alt="Foton" width="236" height="72" loading="lazy" decoding="async"><b>Foton</b></span><span><img src="data:image/png;base64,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" alt="JAC" width="189" height="72" loading="lazy" decoding="async"><b>JAC</b></span><span class="tx"><b>HOWO</b></span></div></div>
+        <div><h3><svg class="i" aria-hidden="true"><use href="#i-digger"/></svg>Спецтехника</h3><div class="logos"><span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAABACAMAAAATQQrVAAAAkFBMVEUAAADIAAv+AACxAADFAArGAArGAArKAAbGAAnFAAnGAAp+AAC9AAjgAAyZAABVAAC/AAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAybwSzAAAAMHRSTlMA/QEErJDODyxuTwIr/wUDXQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACvMlOMAAAHq0lEQVR42t1b2ZbkJgzFiJ3uSf7/ayOBFwnkpU6ShzIPM9UGY190tYKN0ZutFqJJizcWAKx5d0OM/Udelth+gK3vhdvRxpJ9dMtSoi8J2iq8U84kylh8WJbFRfzXx/YzJ+p7H+SKkJJHhMEXUmFsYGJ2hLmgnOFt4kW4HRzJEgoBbj9jpkXIYGp9IVyfVsNFol4cMtkSZKR2KG8SMjSrvIRkOkQDpL3E6dqoHgm/S8a+Rr5A4kXadttkuwrjFduNNMqfVqCYd5hraHBIvLBdKB2wW2WKkIGEnF+B2DZ4Dg4wqwpjS6YK0vsXsBp2vIeHMm4FnPerto/7fsRdXz2PLKyJK96d08fKfDtiBIf66yp3srsKN06PiPMV4orZxmmb/LjoNVe9Jz1VDNPsCwyT4H9kr6KYEpq6jpymGKR1pFN//GH8af+Xodf32QYhyg7YVRjXYtB335annnnzlL07bQM38NmsM01i9PzOvzgn2XVT2BzR1BEem8TvClzGhUCWB43TmF60pEIVMb5wOhZKa048B2zindOkNbBe9orVJDYjxCAeYGdxHnPgFcoCx0cBJf/x4LQd+nRSWxCzPwBs5PKM4gEOmK27BPzH/LBRQgHxt+yje8kKxYFMaJsc2O1tAtiJ1E7RqcN3PwPMXIEuYgn4MDMSsJVS5HzsdGRkwME0aZnEhcJyuRxzgEgioypieyvfAfC8QMPCS8DHeoyABVNCrFZ9QjM8zc2EWVo48tfF40mzXkwiHhTyHnBfONEGmzYA3gUzAB4EefCEO9dVRC2gKqNlW1cm7py2g22i+cfEyRr3GWCNEdL6j4A3BoyAV7symrcqrq7KnSYXfHjhcsLp3j+IvZq4fAS4L9skYrgCvN4+ATagqDHm9IETGrbKZB610a5M4JyGCVwA9abHgFWTjot/BXh91xmwNPihRVzSRGyEdDM3D35Ev7+HmekrxW7Z9OFR4GGDsiIiIJgBb4o4AbbCIJCApAJv8+IoNwRN1exUy+mK06PH88vJ8lxkpLOIbwA3U6sAnvBFEzUDXyZGd0e1zX5qpxM9qp4A1sPeCDx54Bocsi5iBXBzphrggcERotNcuFeExwZyTkvEGJXIazeUprqv9MFMIDlyQPUSMAlIBcwlRZf1YMSNaYNYp9+D08XM0ZaIBOHOaFGZF3QnFvlDmUlRAbcBCmBxFa/r7j3gDeYkLURB+Z13fgRcBm7Ye7cUfvZJRJTiDX9VpwEOPGICUAGbs1DesfcM0uMMRKMETed0e6SUur2PpA/pWSlToUdHlsitiQilrAr4JJjHWPNgorRZImDxbQOt6JxunngA/CC03J5dpUirWOiDTAzwEErpgC0osYwkokgcBCsdVTBFaUt63Tjb9wfJg9/CBCaKAmi/+ZvutoFLWEwe41k6khQjx50JB1yFp7AUilkWHQw2GcfmKYt+SGqRNoR9M3pymgwwCNa7eJphj4vurHhJBtgKwwkeRQqxFl4tsBLwlFXeFwA6GKHBwbfmRCHAzhIWJPBBBzzVFMbaFQMs5BNLr4ew2x0GL2Al4DHCqObnRsiBog97Y9CzBvjE77kxQIjnoWqz0htgIZ2fpgoulxShZLduqwVWkyfASpkHaKPRT41Th0xUvrNt3VBLCeu3uSkTKFdlMrcBFuNKZL44lxhjyj4UT0tvOeA65Mm1gl6/zdxmanmhmulLwLoNHgFL+uQ6kNArCdeS/wwTE+rULKA31W5Wegw3r5pnOhXvNX3NEiXgIZQ6Azxk/cMrlg54cMBq6QLjrmNDhqaVyQNxJLhw0rgRAQi3xryLeACsqvGHgNOafTCyuGvn4mnOltxlJWW8Dz3MnyeVgr6YI2AtmvsQsA2h0Z7tM8QbO+uAds8R3ZRmPSl5UK4THoxrk8+A4azq8xQwrliUDumecK65JzfvzjwBnFRFPFHNCbCixp8CTnROh2dI5Ip2T3RmUpAU06bpI8B+KD6hA4CtxTgWVWfAc/z6KaVtcPMU21m8cBo9ILg0BZb3gEOU1etiTncavA54CqU+BWxKESRxOcUKW/xJ/tepmW1y+jGCG7wmyr2AyneAh1qrLDYdhQ3pjT+lNNofgZalWltaGlPxE8Xn80v3gEn5RZlg2jwd6m4a4DEj+hDw4ZDaaUOOc60TrX9OqCfEd26JjrXhdO73fA70OqKXyTKeFDZ+PwXcTmcR2ubo1W3u46gCoj7M2fy2yZ+3kvrpgMiuKcvPp8AH7GF5FjvU9mISKx4x5zfIGpdbHfn6IDjKeu23K+ry6TFE+M9OMfy7Ay3IHI/x/JOH00F5GpeiTT/6opy2upfvtisWLqcgPmyDx6EgRk0re/SqBzMq5gH1sbhsD7K++NBSJbMX4CHiSp4/k6y//CBe+Hl0hhIoGHVffzjemr9b1HMnZCRDdL8ufv83Hy1o8PEaMsLFlJeypReci28V91DoLLg9NVbtewj/CrzbgWmXmlWvc+hh1s8/snnLmXjbz3+HHmCi/+txfbXrd1v9a5dk6ms+5ukaugfVoivlFlB6+6oveeiQfwe2OJ9Twtw8xnSEzz697sslKqMXXpDgGyIE93Xfpq3Gacz5O8vf+cVlzw5aVYuqySEQu3vq+AZ4/wDcmz9fCJE2xgAAAABJRU5ErkJggg==" alt="SANY" width="240" height="64" loading="lazy" decoding="async"><b>SANY</b></span><span><img src="data:image/png;base64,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" alt="XCMG" width="240" height="52" loading="lazy" decoding="async"><b>XCMG</b></span><span class="tx"><b>LiuGong</b></span><span class="tx"><b>Shantui</b></span><span class="tx"><b>Zoomlion</b></span><span class="tx"><b>Lovol</b></span><span class="tx"><b>Sunward</b></span></div></div>
+        <div><h3><svg class="i" aria-hidden="true"><use href="#i-engine"/></svg>Двигатели</h3><div class="logos"><span class="tx"><b>Weichai</b></span><span class="tx"><b>Yuchai</b></span><span class="tx"><b>Yunnei</b></span><span class="tx"><b>Xichai</b></span><span class="tx"><b>SDEC</b></span></div></div>
       </div>
-      <p class="muted" style="margin-top:20px">И другие поддерживаемые модели. Пришлите марку, модель и данные двигателя, скажем, работаем ли с вашей техникой.</p>
+      <div class="after">
+        <div><h3>Нужна работа по AdBlue?</h3><p class="muted">Отключение мочевины на китайских грузовиках и спецтехнике.</p></div>
+        <a class="btn btn-main" href="#otklyuchenie-mocheviny">Отключение мочевины</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Программные работы</p><h2>Настройка электронных систем и параметров</h2><p class="muted">Возможность зависит от марки, модели, комплектации и программного обеспечения техники.</p></div>
+      <ul class="tagcloud"><li title="настройка ограничений максимальной скорости и мощности двигателя">Ограничения скорости и мощности</li><li title="регулировка оборотов холостого хода">Холостой ход</li><li title="настройка и калибровка КОМ (PTO)">Коробка отбора мощности</li><li title="настройка работы">Круиз-контроль и выхлопной тормоз</li><li title="настройка систем запуска двигателя и подогрева">Запуск и предпусковой подогрев</li><li title="калибровка параметров">Педаль акселератора</li><li title="настройка режимов">Экономия топлива</li><li title="управление кондиционером и вентилятором охлаждения двигателя">Кондиционер и вентилятор</li><li title="подрулевые и многофункциональные переключатели">Датчики и переключатели</li><li title="настройка параметров обмена данными">CAN-шина</li><li title="активация и настройка функций электронных блоков управления">Дополнительные функции</li></ul>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Поддержка из Китая</p><h2>Удалённый специалист на связи</h2></div>
+      <ol class="steps4 s3">
+        <li><b>01</b><h3>Подключаем оборудование</h3><span>К технике на месте, на объекте или в парке.</span></li>
+        <li><b>02</b><h3>Подключаем специалиста</h3><span>Он удалённо участвует в диагностике и программных работах.</span></li>
+        <li><b>03</b><h3>Общение берём на себя</h3><span>Переводим, организуем работы, объясняем результат.</span></li>
+      </ol>
+      <div class="after">
+        <div><h3>Нет схемы или руководства?</h3><p class="muted">Пришлите модель, серийный номер и описание неисправности. Оценим диагностику и поиск документации.</p></div>
+        <button class="btn btn-main" type="button" data-sheet data-type="china">Прислать данные</button>
+      </div>
     </div>
   </section>
 
@@ -1163,22 +1366,41 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
         <ul class="checks">
           <li>одна точка контакта для всего парка;</li>
           <li>результаты диагностики по каждой единице техники;</li>
-          <li>документы об оплате согласно форме работы.</li>
+          <li>карточка клиента с историей обращений и работ.</li>
         </ul>
       </div>
       <div data-form="china"></div>
     </div>
   </section>
+  <section class="band alt manual">
+    <div class="wrap">
+      <details class="manual-box">
+        <summary>
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></span>
+          <span class="stack" style="gap:4px"><span class="eyebrow">Для инженеров и механиков</span><b>Подробно о работах с китайской техникой</b><small>Удалённый специалист, согласование блоков, AdBlue и DPF</small></span>
+        </summary>
+        <div class="manual-body">
+          <h3>Подключение и удалённый специалист</h3>
+          <p class="muted">В зависимости от задачи может потребоваться подключение непосредственно к электронному блоку или его разъёмам, а также согласование процессов с удалённым специалистом из Китая. Порядок работ, необходимое оборудование и условия уточним заранее.</p>
+          <h3>Согласованная работа блоков</h3>
+          <p class="muted">Диагностируем системы и настраиваем согласованную работу поддерживаемых блоков управления. После ремонта проверяем работу функций и отсутствие активных ошибок, связанных с устранённой неисправностью.</p>
+          <h3>AdBlue / мочевина и сажевый фильтр DPF</h3>
+          <p class="muted">Работы по системе AdBlue/SCR и сажевому фильтру DPF рассматриваем отдельно. Состав работ определяем по конфигурации техники, состоянию систем и результатам диагностики.</p>
+          <p class="note"><mark class="a" title="Нужны реальные фото и кейсы от заказчика">Сюда встанут фото техники и 3–5 примеров решённых задач.</mark></p>
+        </div>
+      </details>
+    </div>
+  </section>
 </article>
 
-<!-- ================= БЕЗ МОЧЕВИНЫ ================= -->
-<article data-page="bez-mocheviny" hidden>
+<!-- ================= ОТКЛЮЧЕНИЕ МОЧЕВИНЫ ================= -->
+<article data-page="otklyuchenie-mocheviny" hidden>
   <section class="hero">
     <div class="wrap">
       <div class="stack" style="gap:20px">
-        <p class="crumbs"><a href="#start">Главная</a> / <a href="#kitajskaya-tehnika">Китайская техника</a> / Без мочевины</p>
-        <h1>Перевод китайской техники на работу <span class="hl">без мочевины</span></h1>
-        <p class="lead">Подбираем решение по модели двигателя и установленным электронным блокам. Состав работ и стоимость определяем после проверки данных техники. Работаем только с китайскими марками: HOWO, SITRAK, Shacman, Dongfeng, FAW, SANY, XCMG, двигатели Weichai и Yuchai.</p>
+        <p class="crumbs"><a href="#start">Главная</a> / <a href="#remont-spectehniki">Ремонт спецтехники</a> / Отключение мочевины</p>
+        <h1>Отключение <span class="hl">мочевины</span> (AdBlue) на китайских грузовиках и спецтехнике</h1>
+        <p class="lead">Переводим технику на работу без AdBlue. Решение подбираем по модели двигателя и блокам управления, цену называем после проверки данных. Только китайские марки: <mark class="a" title="Список марок заказчик уточнит">HOWO, SITRAK, Shacman, Dongfeng, FAW, SANY, XCMG, двигатели Weichai и Yuchai</mark>.</p>
         <div class="btn-row">
           <button class="btn btn-main" type="button" data-sheet data-type="urea">Отправить данные на оценку</button>
         </div>
@@ -1233,33 +1455,22 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
 
   <section class="band">
     <div class="wrap">
-      <div class="head"><p class="eyebrow">Состав работ</p><h2>Что входит в услугу</h2></div>
+      <div class="head"><p class="eyebrow">Состав работ</p><h2>Что входит в услугу</h2><p class="muted">Мочевина и сажевый фильтр – разные системы: одно не означает автоматической необходимости другого.</p></div>
       <ul class="checks c2">
         <li>диагностика системы SCR / AdBlue</li>
         <li>программная настройка двигателя для работы без мочевины</li>
         <li>настройка связанных блоков на изменённую конфигурацию</li>
         <li>работы с насосом и системой дозирования мочевины</li>
-        <li>работы с сажевым фильтром DPF, включая удаление, если оно входит в согласованное решение</li>
         <li>проверка работы техники после изменений</li>
       </ul>
-    </div>
-  </section>
-
-  <section class="band dark">
-    <div class="wrap split">
-      <div class="stack">
-        <p class="eyebrow">Важно</p>
-        <h2>Мочевина и сажевый фильтр – это разные системы</h2>
-        <p class="muted">SCR с мочевиной снижает выбросы оксидов азота. Сажевый фильтр DPF задерживает сажу. Работа без мочевины не означает автоматически работы с DPF: решение по фильтру принимаем отдельно, после проверки его состояния.</p>
-      </div>
-      <div class="stack" style="gap:12px">
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-drop"/></svg></span><h3>Система мочевины (SCR, AdBlue)</h3><p class="muted">Бак, насос, дозатор, катализатор и датчики.</p></div>
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-filter"/></svg></span><h3>Сажевый фильтр (DPF)</h3><p class="muted">Отдельный узел и отдельное решение.</p></div>
+      <div class="vs2">
+        <div class="in"><svg class="i" aria-hidden="true"><use href="#i-drop"/></svg><span><b>Система мочевины (SCR, AdBlue)</b><small>бак, насос, дозатор, катализатор, датчики</small></span><em>входит в услугу</em></div>
+        <div class="out"><svg class="i" aria-hidden="true"><use href="#i-filter"/></svg><span><b>Сажевый фильтр (DPF)</b><small>отдельный узел, решаем по результатам диагностики</small></span><em>отдельно</em></div>
       </div>
     </div>
   </section>
 
-  <section class="band">
+  <section class="band alt">
     <div class="wrap split">
       <div class="stack">
         <p class="eyebrow">Что прислать для оценки</p>
@@ -1286,7 +1497,8 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
       <div class="stack" style="gap:20px">
         <p class="crumbs"><a href="#start">Главная</a> / Цены</p>
         <h1>Цены и условия</h1>
-        <p class="lead">Одно правило оплаты для всех выездов. Стоимость работ сверх запуска называем до начала.</p>
+        <p class="lead">Предварительную цену называем по телефону. Дополнительные работы и запчасти согласуем до их выполнения.</p>
+        <div class="btn-row"><a class="btn btn-main" href="tel:+375290000000" data-call data-off="Оставить заявку"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg> Узнать стоимость</a></div>
       </div>
     </div>
   </section>
@@ -1294,31 +1506,32 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
     <div class="wrap stack" style="gap:32px">
       <div class="rule">
         <p class="eyebrow">Правило оплаты</p>
-        <p><mark class="a" title="Бриф требует одно правило, но не задаёт его. Это предложение">Цена запуска уже включает выезд по Минску. Если запустить не удалось, вы платите только выезд. Диагностику и ремонт начинаем только после согласования стоимости.</mark></p>
+        <p><mark class="a" title="Бриф требует одно правило, но не задаёт его. Это предложение, заказчик подтвердит">Цена запуска уже включает выезд по Минску. Если запустить не удалось, вы платите только выезд. Диагностику и ремонт начинаем только после согласования стоимости.</mark></p>
       </div>
-      <div class="chips-f" role="group" aria-label="Раздел цен" id="priceF"><button type="button" data-f="all" aria-pressed="true">Все</button><button type="button" data-f="0" aria-pressed="false">Запуск</button><button type="button" data-f="1" aria-pressed="false">Автоэлектрик</button><button type="button" data-f="2" aria-pressed="false">На дороге</button><button type="button" data-f="3" aria-pressed="false">Китайская техника</button></div>
+      <div class="chips-f" role="group" aria-label="Раздел цен" id="priceF"><button type="button" data-f="all" aria-pressed="true">Все</button><button type="button" data-f="0" aria-pressed="false">Запуск</button><button type="button" data-f="1" aria-pressed="false">Автоэлектрик</button><button type="button" data-f="2" aria-pressed="false">Аккумулятор</button><button type="button" data-f="3" aria-pressed="false">Спецтехника</button></div>
       <div class="prices" id="prices">
         <div class="grp"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Запуск</div>
-        <div class="row"><b>Легковой автомобиль, 12 В</b><span class="p"><mark class="a" title="Цена не определена">XX BYN</mark></span><small>выезд по Минску, замер аккумулятора, запуск, проверка зарядки</small></div>
+        <div class="row"><b>Легковой автомобиль, 12 В</b><span class="p"><mark class="a" title="Цена не определена">XX BYN</mark></span><small>выезд по Минску, осмотр и замер аккумулятора, запуск, проверка зарядки</small></div>
         <div class="row"><b>Грузовик или спецтехника, 24 В</b><span class="p"><mark class="a" title="Цена не определена">XX BYN</mark></span><small>выезд по Минску, запуск, проверка зарядки</small></div>
-        <div class="row"><b>Гибрид или электромобиль</b><span class="p"><mark class="a" title="Цена не определена">XX BYN</mark></span><small>для поддерживаемых моделей</small></div>
-        <div class="grp"><svg class="i" aria-hidden="true"><use href="#i-diag"/></svg>Автоэлектрик</div>
-        <div class="row"><b>Выездная диагностика</b><span class="p"><mark class="a" title="Цена не определена">XX BYN</mark></span><small>чтение ошибок, замеры, проверка аккумулятора, стартера, генератора</small></div>
-        <div class="row"><b>Поиск утечки тока</b><span class="p"><mark class="a" title="Цена не определена">от XX BYN</mark></span><small>зависит от количества цепей</small></div>
-        <div class="row"><b>Мелкий ремонт на месте</b><span class="p">по согласованию</span><small>называем цену после проверки</small></div>
-        <div class="grp"><svg class="i" aria-hidden="true"><use href="#i-fuel"/></svg>Помощь на дороге</div>
-        <div class="row"><b>Замена аккумулятора</b><span class="p"><mark class="a" title="Цена не определена">XX BYN + батарея</mark></span><small>доставка, установка, утилизация старой батареи</small></div>
-        <div class="row"><b>Подвоз топлива</b><span class="p"><mark class="a" title="Цена не определена">XX BYN + топливо</mark></span><small>бензин или дизель</small></div>
-        <div class="row"><b>Замена колеса на запасное</b><span class="p"><mark class="a" title="Цена не определена">XX BYN</mark></span><small>при исправной запаске</small></div>
+        <div class="row"><b>Гибрид: вспомогательная система 12 В</b><span class="p">по модели</span><small>возможность и стоимость подтверждаем до выезда; с тяговой батареей не работаем</small></div>
         <div class="row"><b>Выезд за МКАД</b><span class="p"><mark class="a" title="Цена не определена">+X BYN/км</mark></span><small>по Минскому району</small></div>
-        <div class="grp"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg>Китайская техника</div>
-        <div class="row"><b>Диагностика, программирование, без мочевины</b><span class="p">после оценки</span><small>стоимость зависит от двигателя и блоков</small></div>
+        <div class="grp"><svg class="i" aria-hidden="true"><use href="#i-diag"/></svg>Автоэлектрик</div>
+        <div class="row"><b>Выездная компьютерная диагностика</b><span class="p"><mark class="a" title="Цена не определена">XX BYN</mark></span><small>коды ошибок, текущие параметры, измерения</small></div>
+        <div class="row"><b>Поиск источника разряда АКБ</b><span class="p"><mark class="a" title="Цена не определена">от XX BYN</mark></span><small>стоимость зависит от объёма проверки; согласуем до начала работ</small></div>
+        <div class="row"><b>Ремонт на месте</b><span class="p">по согласованию</span><small>называем цену после проверки и до начала работ</small></div>
+        <div class="grp"><svg class="i" aria-hidden="true"><use href="#i-battery"/></svg>Аккумулятор и помощь на дороге</div>
+        <div class="row"><b>Выездная замена АКБ</b><span class="p"><mark class="a" title="Цена не определена">XX BYN + батарея</mark></span><small>подбор и установка; условия доставки и передачи старой батареи согласуем при заказе</small></div>
+        <div class="row"><b>Регистрация («прописка») АКБ</b><span class="p">по согласованию</span><small>если предусмотрена производителем</small></div>
+        <div class="row"><b>Зарядка после глубокого разряда</b><span class="p">по согласованию</span><small>после оценки состояния батареи</small></div>
+        <div class="row"><b>Подвоз топлива</b><span class="p"><mark class="a" title="Цена не определена">XX BYN + топливо</mark></span><small>бензин или дизель</small></div>
+        <div class="grp"><svg class="i" aria-hidden="true"><use href="#i-digger"/></svg>Ремонт спецтехники</div>
+        <div class="row"><b>Диагностика, настройка, отключение мочевины</b><span class="p">после оценки</span><small>стоимость зависит от техники, двигателя и блоков</small></div>
       </div>
       <div class="terms">
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-card"/></svg></span><h3>Оплата</h3><p class="muted"><mark class="a" title="Способы оплаты не указаны">Наличные, карта, ЕРИП, безнал для организаций.</mark></p></div>
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></span><h3>Документы</h3><p class="muted">Документ об оплате выдаём согласно форме работы.</p></div>
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Гарантия</h3><p class="muted"><mark class="a" title="Условия гарантии не определены">На работы и установленные детали, срок указываем в документе.</mark></p></div>
-        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></span><h3>Ночью и в праздники</h3><p class="muted"><mark class="a" title="Часы и ночной тариф не определены">Уточняйте по телефону.</mark></p></div>
+        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-card"/></svg></span><h3>Оплата</h3><p class="muted"><mark class="a" title="Способы оплаты заказчик подтвердит">Наличные, карта, ЕРИП, безнал для организаций.</mark></p></div>
+        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></span><h3>Чек и документы</h3><p class="muted"><mark class="a" title="Вид расчётного документа заказчик подтвердит">Выдаём чек или другой расчётный документ.</mark></p></div>
+        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Гарантия</h3><p class="muted"><mark class="a" title="Гарантийные условия заказчик подтвердит до запуска">На выполненные работы. Условия сообщаем до начала работ.</mark></p></div>
+        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><h3>Режим работы</h3><p class="live" data-status><i></i><span></span><small></small></p></div>
       </div>
     </div>
   </section>
@@ -1332,10 +1545,11 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
         <p class="crumbs"><a href="#start">Главная</a> / Контакты</p>
         <h1>Контакты и зона выезда</h1>
         <a class="mono" href="tel:+375290000000" style="font-size:clamp(1.6rem,6vw,2.4rem);font-weight:700;text-decoration:none;color:#fff"><mark class="a" title="Номер-заглушка">+375 29 000-00-00</mark></a>
-        <p class="lead"><mark class="a" title="Часы и мессенджеры не указаны">Ежедневно 7:00–23:00 · Viber · Telegram</mark></p>
+        <p class="lead">Ежедневно 8:00–22:00 · <mark class="a" title="Мессенджеры не указаны">Viber · Telegram</mark></p>
+        <p class="live on-dark" data-status><i></i><span></span><small></small></p>
         <div class="btn-row">
-          <a class="btn btn-main" href="tel:+375290000000">Позвонить</a>
-          <a class="btn btn-ghost" href="https://t.me/" target="_blank" rel="noopener">Написать в Telegram</a>
+          <a class="btn btn-main" href="tel:+375290000000" data-call data-off="Оставить заявку">Позвонить</a>
+          <div class="msgs"><a class="btn btn-ghost" href="viber://chat?number=%2B375290000000">Viber</a><a class="btn btn-ghost" href="https://t.me/" target="_blank" rel="noopener">Telegram</a></div>
         </div>
       </div>
       <div class="geo-map">
@@ -1381,27 +1595,29 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
 <footer class="foot">
   <div class="wrap grid">
     <div>
-      <b><mark class="a" title="Название не указано">Выезд 12/24</mark></b>
+      <b>Avto5 · avto5.by</b>
       <p>Выездная помощь автомобилям, грузовикам и спецтехнике в Минске и Минском районе.</p>
       <a class="phone" href="tel:+375290000000" style="margin-top:12px"><mark class="a" title="Номер-заглушка">+375 29 000-00-00</mark></a>
     </div>
-    <div><b>Услуги</b><a href="#start">Прикурить автомобиль</a><a href="#avtoelektrik">Автоэлектрик с выездом</a><a href="#kitajskaya-tehnika">Китайские грузовики</a><a href="#bez-mocheviny">Работа без мочевины</a></div>
+    <div><b>Услуги</b><a href="#start">Прикурить автомобиль</a><a href="#avtoelektrik">Автоэлектрик с выездом</a><a href="#remont-spectehniki">Ремонт спецтехники</a><a href="#otklyuchenie-mocheviny">Отключение мочевины</a></div>
     <div><b>Информация</b><a href="#ceny">Цены и условия</a><a href="#kontakty">Контакты и зона выезда</a></div>
   </div>
   <div class="wrap bottom">
-    <span>Черновик сайта · ноябрь 2026</span>
+    <span>Черновик сайта · редакция 3 · ноябрь 2026</span>
+    <span class="demo-st" role="group" aria-label="Демонстрация статуса">Статус, демо: <button type="button" data-st="auto" aria-pressed="true">по часам</button><button type="button" data-st="busy" aria-pressed="false">занят</button><button type="button" data-st="off" aria-pressed="false">не принимаем</button></span>
     <button class="toggle-a" id="toggleA" type="button" aria-pressed="false">Показать допущения</button>
   </div>
 </footer>
 
-<div class="actionbar">
-  <a class="btn btn-main" href="tel:+375290000000">
+<div class="actionbar v4">
+  <a class="btn btn-main" href="tel:+375290000000" data-call data-off="Заявка на утро">
     <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg>
     Позвонить
   </a>
   <a class="btn msg" href="https://t.me/" target="_blank" rel="noopener" aria-label="Написать в Telegram">
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2L2.9 11.4c-1.1.4-1.1 1.2-.2 1.5l4.6 1.4 1.8 5.5c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.3-.5-1.8-1.3-1.5zM8.7 13.9l9.6-6.1c.5-.3.9-.1.5.2l-8 7.2-.3 3.3-1.8-4.6z" fill="currentColor"/></svg>
   </a>
+  <a class="btn msg vb" href="viber://chat?number=%2B375290000000" aria-label="Написать в Viber"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-5 0-8.6 2.6-8.6 7.9 0 3 1.1 5 3 6.2V21l3.2-2.9c.8.1 1.6.2 2.4.2 5 0 8.6-2.7 8.6-7.9S17 2.5 12 2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.3 7.2c.3-.2.7-.2.9.1l.9 1.3c.2.3.2.7-.1.9l-.5.4c.4 1.1 1.3 2 2.4 2.5l.4-.5c.2-.3.6-.3.9-.1l1.3.9c.3.2.3.6.1.9l-.5.6c-.5.5-1.2.6-1.8.4-2.1-.8-3.7-2.4-4.5-4.5-.2-.6-.1-1.3.4-1.8z" fill="currentColor"/></svg></a>
   <button class="btn btn-ghost" type="button" data-sheet>Заявка</button>
 </div>
 
@@ -1418,9 +1634,11 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
   var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- routing ---------- */
-  var pages=["start","avtoelektrik","kitajskaya-tehnika","bez-mocheviny","ceny","kontakty"];
+  var pages=["start","avtoelektrik","remont-spectehniki","otklyuchenie-mocheviny","ceny","kontakty"];
+  var alias={"kitajskaya-tehnika":"remont-spectehniki","bez-mocheviny":"otklyuchenie-mocheviny"};
   function route(){
     var h=(location.hash||"").slice(1);
+    if(alias[h]) h=alias[h];
     if(pages.indexOf(h)<0) h="start";
     $$("main > article").forEach(function(a){a.hidden=a.dataset.page!==h});
     $$("nav a").forEach(function(a){ if(a.getAttribute("href")==="#"+h) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
@@ -1436,24 +1654,44 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
   $("#menuClose").addEventListener("click",closeMenu);
   $$("#menu nav a").forEach(function(a){a.addEventListener("click",closeMenu)});
 
-  /* ---------- open status (assumed hours 7–23, Minsk UTC+3) ---------- */
-  (function(){
-    var h=(new Date().getUTCHours()+3)%24, open=h>=7&&h<23, s=$("#status");
-    s.classList.toggle("off",!open); $("span",s).textContent=open?"Работаем сейчас":"Откроемся в 7:00";
-  })();
+  /* ---------- live status ----------
+     Hours and the manual override live in one config object. On the production site this object is
+     loaded from a small settings file the owner edits without a developer. */
+  var CFG={open:8,close:22,mode:"auto"}; // mode: "auto" by hours | "busy" | "off"
+  function statusNow(){
+    var h=(new Date().getUTCHours()+3)%24, inHours=h>=CFG.open&&h<CFG.close, hrs="Ежедневно с "+CFG.open+":00 до "+CFG.close+":00";
+    if(CFG.mode==="off") return {c:"off",t:"Сейчас выезды не принимаем",s:"Оставьте заявку, перезвоним, как только сможем"};
+    if(!inHours) return {c:"off",t:"Откроемся в "+CFG.open+":00",s:hrs+". Оставьте заявку, перезвоним утром"};
+    if(CFG.mode==="busy") return {c:"busy",t:"Специалист занят",s:"Приедем позже обычного, время назовём при звонке"};
+    return {c:"",t:"Работаем сейчас",s:hrs};
+  }
+  function paintStatus(){
+    var st=statusNow();
+    $$("[data-status]").forEach(function(el){ el.classList.remove("off","busy"); if(st.c) el.classList.add(st.c); $("span",el).textContent=st.t; var sm=$("small",el); if(sm) sm.textContent=st.s; });
+    // after hours nobody answers the phone: primary buttons collect a request instead
+    $$("[data-call]").forEach(function(b){
+      if(!b.dataset.on) b.dataset.on=b.innerHTML;
+      if(st.c==="off"){ b.textContent=CFG.mode==="off"?"Оставить заявку":b.dataset.off; b.setAttribute("data-sheet",""); }
+      else { b.innerHTML=b.dataset.on; b.removeAttribute("data-sheet"); }
+    });
+  }
+  paintStatus(); setInterval(paintStatus,60000);
+  $$(".demo-st button").forEach(function(b){b.addEventListener("click",function(){
+    CFG.mode=b.dataset.st; $$(".demo-st button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")}); paintStatus();
+  })});
 
   /* ---------- forms ---------- */
   var types={start:"Легковой",diag:"Легковой",china:"Грузовик 24 В",urea:"Грузовик 24 В",sheet:"Легковой"};
   function formHTML(kind,id){
     var title={start:"Вызвать на запуск",diag:"Вызвать автоэлектрика",china:"Описать задачу",urea:"Отправить на оценку",sheet:"Заявка"}[kind];
-    var sub={start:"Перезвоним за пару минут и уточним адрес.",diag:"Опишите симптомы, перезвоним и назовём стоимость диагностики.",china:"Марка, модель и что происходит. Ответим, работаем ли с вашей техникой.",urea:"Пришлите данные техники, назовём состав работ и стоимость.",sheet:"Перезвоним за пару минут."}[kind];
+    var sub={start:"Перезвоним за пару минут и уточним адрес.",diag:"Опишите симптомы, перезвоним и назовём стоимость диагностики.",china:"Модель, серийный номер и описание неисправности. Оценим возможность работ.",urea:"Пришлите данные техники, назовём состав работ и стоимость.",sheet:"Перезвоним за пару минут."}[kind];
     var tech = (kind==="china"||kind==="urea")
-      ? '<label for="'+id+'-m">Техника и двигатель<input id="'+id+'-m" placeholder="Например, Shacman X3000, Weichai WP12" autocomplete="off"></label>'
+      ? '<label for="'+id+'-m">'+(kind==="china"?"Техника":"Техника и двигатель")+'<input id="'+id+'-m" placeholder="'+(kind==="china"?"Марка, модель, серийный номер":"Например, Shacman X3000, Weichai WP12")+'" autocomplete="off"></label>'
         +'<label for="'+id+'-d">Ошибки и описание<textarea id="'+id+'-d" placeholder="Коды ошибок, симптомы, что уже проверяли"></textarea></label>'
         +(kind==="urea"?'<label for="'+id+'-f">Фото шильдиков и панели<input id="'+id+'-f" type="file" multiple accept="image/*" style="padding-top:14px"></label>':'')
       : '<div><span style="font-size:.85rem;font-weight:700;display:block;margin-bottom:6px">Что запускаем</span><div class="seg" role="group" aria-label="Тип техники">'
-        +['Легковой','Грузовик 24 В','Гибрид / EV'].map(function(t){return '<button type="button" aria-pressed="'+(t===types[kind]?'true':'false')+'">'+t+'</button>'}).join('')+'</div></div>'
-        +'<label for="'+id+'-a">Где находитесь<input id="'+id+'-a" placeholder="Улица, район или ориентир" autocomplete="street-address"></label>';
+        +['Легковой','Грузовик 24 В','Гибрид'].map(function(t){return '<button type="button" aria-pressed="'+(t===types[kind]?'true':'false')+'">'+t+'</button>'}).join('')+'</div></div>'
+        +'<label for="'+id+'-a">Где находитесь<span class="addr"><input id="'+id+'-a" placeholder="Улица, район или ориентир" autocomplete="street-address"><button type="button" class="geo-btn" data-geo aria-label="Определить моё местоположение"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>Я здесь</span></button></span></label><p class="geo-msg" hidden></p>';
     return '<form class="req" novalidate data-kind="'+kind+'">'
       +'<div class="stack" style="gap:4px"><h3>'+title+'</h3><p class="muted" style="font-size:.92rem">'+sub+'</p></div>'
       +'<label for="'+id+'-p">Телефон<input id="'+id+'-p" type="tel" inputmode="tel" autocomplete="tel" placeholder="+375 (29) 000-00-00" value="+375 "></label>'
@@ -1485,18 +1723,53 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
     var f=e.target; if(!f.matches("form.req")) return; e.preventDefault();
     var tel=$('input[type="tel"]',f), digits=tel.value.replace(/\D/g,"");
     if(digits.length!==12){ tel.setAttribute("aria-invalid","true"); $(".err",f).hidden=false; tel.focus(); return; }
-    f.innerHTML='<div class="done"><span class="tick"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Заявка принята</h3><p class="muted">Перезвоним на '+tel.value+'. В прототипе заявка никуда не отправляется.</p></div>';
+    track("lead",{kind:f.dataset.kind});
+    f.innerHTML='<div class="done"><span class="tick"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Заявка принята</h3><p class="muted">Перезвоним на '+tel.value+'. В прототипе заявка никуда не отправляется.</p><a class="btn btn-ghost" href="tel:+375290000000" style="margin-top:6px">Срочно? Позвоните сами</a></div>';
   });
+
+  /* ---------- "I am here" geolocation ---------- */
+  document.addEventListener("click",function(e){
+    var b=e.target.closest("[data-geo]"); if(!b) return; e.preventDefault();
+    var form=b.closest("form"), inp=$("input",b.parentNode), msg=$(".geo-msg",form);
+    function say(t){ if(msg){msg.hidden=false;msg.textContent=t;} }
+    if(!navigator.geolocation){ say("Браузер не умеет определять место. Впишите улицу или ориентир."); return; }
+    b.classList.add("busy"); say("Определяем…");
+    navigator.geolocation.getCurrentPosition(function(pos){
+      b.classList.remove("busy");
+      inp.value="Точка: "+pos.coords.latitude.toFixed(4)+", "+pos.coords.longitude.toFixed(4);
+      say("Точность около "+Math.round(pos.coords.accuracy)+" м. Добавьте ориентир, если стоите во дворе или на парковке.");
+      track("geo_ok");
+    },function(){
+      b.classList.remove("busy"); say("Не получилось определить. Впишите улицу, дом или ориентир.");
+    },{enableHighAccuracy:true,timeout:9000,maximumAge:60000});
+  });
+
+  /* ---------- conversion goals (Yandex Metrica / GA4 stub) ---------- */
+  function track(goal,params){
+    try{ if(window.ym&&window.YM_ID) window.ym(window.YM_ID,"reachGoal",goal,params); }catch(err){}
+    (window.dataLayer=window.dataLayer||[]).push({event:goal,params:params||{}});
+  }
+  document.addEventListener("click",function(e){
+    var a=e.target.closest("a,button"); if(!a) return;
+    var h=a.getAttribute("href")||"", box=a.closest("section,header,.actionbar,footer");
+    if(a.hasAttribute("data-sheet")) track("form_open",{type:a.dataset.type||"sheet"});
+    else if(h.indexOf("tel:")===0) track("call_click",{place:box?box.className:""});
+    else if(h.indexOf("t.me")>-1) track("tg_click");
+    else if(h.indexOf("viber:")===0) track("viber_click");
+  },true);
 
   /* ---------- bottom sheet ---------- */
   var sheetBox=$('#sheet [data-form]');
-  function openSheet(type){
+  function openSheet(type,v,note){
     sheetBox.innerHTML=formHTML(type||"sheet","fs"+(n++));
+    // carry the picker answer into the request so the client does not repeat it
+    if(v) $$("#sheet .seg button").forEach(function(x){x.setAttribute("aria-pressed",x.textContent===v?"true":"false")});
+    if(note){ var h=$("#sheet form.req > .stack"); if(h) h.insertAdjacentHTML("beforeend",'<p class="from-pick">'+note+'</p>'); }
     document.body.classList.add("sheet-open"); document.body.style.overflow="hidden";
     setTimeout(function(){var i=$('#sheet input[type="tel"]'); if(i&&window.innerWidth>=900) i.focus();},250);
   }
   function closeSheet(){document.body.classList.remove("sheet-open");document.body.style.overflow=""}
-  document.addEventListener("click",function(e){var t=e.target.closest("[data-sheet]"); if(t){e.preventDefault();closeMenu();openSheet(t.dataset.type);}});
+  document.addEventListener("click",function(e){var t=e.target.closest("[data-sheet]"); if(t){e.preventDefault();closeMenu();openSheet(t.dataset.type,t.dataset.v,t.dataset.note);}});
   $("#sheetBg").addEventListener("click",closeSheet); $("#sheetClose").addEventListener("click",closeSheet);
   document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeSheet();closeMenu();}});
   // swipe down to close on phones
@@ -1506,51 +1779,42 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
     sh.addEventListener("touchend",function(e){ if(y0===null) return; var dy=e.changedTouches[0].clientY-y0; sh.style.transform=""; y0=null; if(dy>90) closeSheet(); });
   })();
 
-  /* ---------- multimeter ---------- */
-  var states=[[12.6,"заряжен · запустится"],[12.35,"около 75% · в мороз на грани"],[12.1,"около половины · лучше подзарядить"],[0,"разряжен · может не запустить"]];
-  var bar=$("#mBar"); for(var i=0;i<20;i++) bar.appendChild(document.createElement("i"));
-  var cur=11.9, anim=null;
-  function fmt(v){return v.toFixed(1).replace(".",",")}
-  function paint(v,label){
-    $("#mVal").textContent=fmt(v);
-    var lvl=Math.max(0,Math.min(20,Math.round((v-11.6)/(14.4-11.6)*20)));
-    $$("i",bar).forEach(function(x,k){x.classList.toggle("on",k<lvl)});
-    if(label) $("#mState").textContent=label;
-    else for(var s=0;s<states.length;s++) if(v>=states[s][0]){$("#mState").textContent=states[s][1];break;}
-  }
-  function tween(to,ms,label,done){
-    cancelAnimationFrame(anim); var from=cur, t0=null;
-    if(reduce){cur=to;paint(to,label);done&&done();return;}
-    (function step(t){ if(!t0) t0=t; var k=Math.min(1,(t-t0)/ms), e=1-Math.pow(1-k,3); cur=from+(to-from)*e; paint(cur,label); if(k<1) anim=requestAnimationFrame(step); else done&&done(); })(performance.now());
-  }
-  $$(".meter-scale button").forEach(function(b){
-    b.addEventListener("click",function(){ $$(".meter-scale button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")}); tween(parseFloat(b.dataset.v),500); });
-  });
-  var jump=$("#jump");
-  jump.addEventListener("click",function(){
-    jump.disabled=true;
-    tween(9.8,350,"стартер крутит · просадка",function(){
-      tween(14.2,900,"двигатель запущен · генератор заряжает",function(){
-        setTimeout(function(){jump.disabled=false;},600);
-      });
-    });
-  });
-  paint(11.9);
-
   /* ---------- symptom picker ---------- */
   var S={
     click:{tag:"Скорее всего: аккумулятор",h:"Щелчки без вращения стартера",p:"Типичный признак сильно разряженной батареи. Реже это окисленные клеммы, плохая масса или реле стартера.",l:["замеряем напряжение и смотрим клеммы","запускаем с пускового устройства","проверяем зарядку после запуска"],t:"start"},
     slow:{tag:"Скорее всего: аккумулятор",h:"Стартер крутит медленно",p:"Батарея не отдаёт ток, особенно в мороз. Возможно, она подсела или уже изношена.",l:["замеряем напряжение под нагрузкой","запускаем и проверяем генератор","подскажем, нужна ли замена аккумулятора"],t:"start"},
-    dead:{tag:"Аккумулятор или контакт",h:"Панель не горит совсем",p:"Батарея разряжена в ноль или пропал контакт: клемма, масса, силовой предохранитель.",l:["проверяем клеммы и массу","запускаем от пускового устройства","ищем утечку, если аккумулятор садится за ночь"],t:"start"},
-    crank:{tag:"Скорее всего: не аккумулятор",h:"Крутит бодро, но не заводится",p:"Если стартер крутит нормально, батарея в порядке. Причина в топливе, зажигании, датчиках или иммобилайзере.",l:["читаем ошибки сканером","смотрим параметры датчиков","если не решить на месте, поможем с СТО"],t:"diag",cta:"Вызвать автоэлектрика"},
-    hybrid:{tag:"Вспомогательная батарея 12 В",h:"Гибрид или EV не включается",p:"У гибридов и электромобилей есть обычная 12-вольтовая батарея. Когда она садится, машина не переходит в режим готовности.",l:["уточняем модель по телефону","подключаемся к штатным точкам","проверяем систему после включения"],t:"start"}
+    dead:{tag:"Аккумулятор или контакт",h:"Панель не горит совсем",p:"Батарея разряжена в ноль или пропал контакт: клемма, масса, силовой предохранитель.",l:["проверяем клеммы и массу","запускаем от пускового устройства","ищем причину разряда, если аккумулятор садится за ночь"],t:"start"},
+    crank:{tag:"Нужно уточнить",h:"Причина не всегда видна по симптомам",p:"По одним симптомам причину не всегда можно определить. Опишите, что происходит при запуске: уточним, нужна ли помощь с аккумулятором или первичная диагностика.",l:["задаём несколько вопросов по телефону","при необходимости проверяем сканером до запуска","стоимость называем до выезда"],t:"diag",cta:"Позвонить и описать"},
+    hybrid:{tag:"Гибрид · система 12 вольт",h:"Помощь 12-вольтовой системе гибрида",p:"Помощь вспомогательной 12-вольтовой системе гибрида возможна после уточнения модели и возможности безопасного подключения. С тяговой батареей не работаем.",l:["уточняем марку, модель и год по телефону","подтверждаем возможность до выезда","электромобили пока не обслуживаем"],t:"start",cta:"Уточнить по модели"}
   };
+  var PV={car:{p:'<mark class="a" title="Цена не определена">от XX BYN</mark>',n:"легковой, выезд по Минску включён"},
+          truck:{p:'<mark class="a" title="Цена не определена">от XX BYN</mark>',n:"грузовик или спецтехника 24 В"},
+          hybrid:{p:"По модели",n:"возможность и цену подтвердим до выезда"}};
+  var cur={v:"car",s:"click"};
   function pick(k){
-    var d=S[k]; $$(".opt").forEach(function(o){o.setAttribute("aria-pressed",o.dataset.s===k?"true":"false")});
-    $("#verdict").innerHTML='<span class="tag">'+d.tag+'</span><h3>'+d.h+'</h3><p>'+d.p+'</p><ul>'+d.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'
-      +'<div class="btn-row"><a class="btn btn-main" href="tel:+375290000000">'+(d.cta||"Вызвать на запуск")+'</a><button class="btn btn-ghost" type="button" data-sheet data-type="'+d.t+'">Заявка</button></div>';
+    if(k) cur.s=k;
+    var hy=cur.v==="hybrid", d=hy?S.hybrid:S[cur.s], pv=PV[cur.v];
+    $$(".opt").forEach(function(o){o.setAttribute("aria-pressed",(!hy&&o.dataset.s===cur.s)?"true":"false")});
+    var op=$("#symptoms .opts"); if(op){op.classList.toggle("off",hy); op.setAttribute("aria-disabled",hy?"true":"false");}
+    var l=d.l.slice(); if(cur.v==="truck"&&!hy&&cur.s!=="crank") l[1]="запускаем оборудованием на 24 вольта";
+    $("#verdict").innerHTML='<span class="tag">'+d.tag+'</span><h3>'+d.h+'</h3><p>'+d.p+'</p><ul>'+l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'
+      +'<div class="price"><b>'+pv.p+'</b><span>'+pv.n+'</span></div>'
+      +'<div class="btn-row"><a class="btn btn-main" href="tel:+375290000000" data-call data-off="Оставить заявку на утро">'+(d.cta||"Вызвать на запуск")+'</a><button class="btn btn-ghost" type="button" data-sheet data-type="'+d.t+'" data-v="'+VN[cur.v]+'" data-note="'+VN[cur.v]+(hy?"":" · "+SN[cur.s])+'">Заявка</button></div>';
+    paintStatus();
   }
-  $$(".opt").forEach(function(o){o.addEventListener("click",function(){pick(o.dataset.s)})});
+  var VN={car:"Легковой",truck:"Грузовик 24 В",hybrid:"Гибрид"},
+      SN={click:"щёлкает, стартер не крутит",slow:"крутит медленно",dead:"панель не горит",crank:"не уверен, что дело в аккумуляторе"};
+  function showVerdict(){
+    track("picker",{v:cur.v,s:cur.s});
+    if(window.innerWidth>=900) return;
+    var r=$("#verdict").getBoundingClientRect();
+    if(r.top>window.innerHeight*.55) window.scrollBy({top:r.top-140,behavior:"smooth"});
+  }
+  $$(".opt").forEach(function(o){o.addEventListener("click",function(){pick(o.dataset.s);showVerdict()})});
+  $$("#symptoms .vt button").forEach(function(b){b.addEventListener("click",function(){
+    cur.v=b.dataset.v; $$("#symptoms .vt button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")}); pick();
+    if(cur.v==="hybrid") showVerdict();
+  })});
   pick("click");
 
   /* ---------- rails: dots ---------- */
@@ -1568,47 +1832,34 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
   $$("[data-tabs]").forEach(function(t){
     function sel(k){ $$('[role="tab"]',t).forEach(function(b){b.setAttribute("aria-selected",b.dataset.tab===k?"true":"false")}); $$("[data-panel]",t).forEach(function(p){p.hidden=p.dataset.panel!==k}); }
     $$('[role="tab"]',t).forEach(function(b){b.addEventListener("click",function(){sel(b.dataset.tab)})});
-    sel("car");
+    sel(($('[role="tab"][aria-selected="true"]',t)||$('[role="tab"]',t)).dataset.tab);
   });
 
-  /* ---------- season chart ---------- */
-  (function(){
-    var D=[["окт","Октябрь 2025",340],["ноя","Ноябрь 2025",254],["дек","Декабрь 2025",224],["янв","Январь 2026",757],["фев","Февраль 2026",466],["мар","Март 2026",178],["апр","Апрель 2026",184],["май","Май 2026",166],["июн","Июнь 2026",119],["июл","Июль 2026",208],["авг","Август 2026",144],["сен","Сентябрь 2026",185]];
-    var MAX=800, bars=$("#seasonBars"), out=$("#seasonOut"); if(!bars) return;
-    var plot=bars.parentNode;
-    [0,200,400,600,800].forEach(function(v){var g=document.createElement("div");g.className="gl";g.style.bottom=(v/MAX*100)+"%";g.innerHTML="<span>"+v+"</span>";plot.insertBefore(g,bars);});
-    function show(i){ out.textContent=D[i][1]+": "+D[i][2]+" запросов"; $$(".bar",bars).forEach(function(b,k){b.classList.toggle("on",k===i)}); }
-    D.forEach(function(d,i){
-      var b=document.createElement("button"); b.type="button"; b.className="bar"+(d[2]>=300?" hi":""); b.style.setProperty("--h",(d[2]/MAX*100)+"%");
-      b.setAttribute("aria-label",d[1]+": "+d[2]+" запросов"); b.innerHTML="<i></i>"+(d[2]>=300?"<em>"+d[2]+"</em>":"");
-      ["pointerenter","focus","click"].forEach(function(ev){b.addEventListener(ev,function(){show(i)})});
-      bars.appendChild(b);
-      var x=document.createElement("span"); x.textContent=d[0]; $("#seasonX").appendChild(x);
-    });
-    $("#seasonT").innerHTML=D.map(function(d){return "<tr><td>"+d[1]+"</td><td>"+d[2]+"</td></tr>"}).join("");
-    show(3);
-  })();
-
-  /* ---------- dashboard lamps ---------- */
+  /* ---------- dashboard lamps (several instances) ---------- */
   var L={
-    batt:{tag:"Красная лампа аккумулятора",h:"Генератор не заряжает",p:"На ходу машина едет на запасе батареи. Когда он закончится, двигатель заглохнет, поэтому далеко ехать не стоит.",l:["проверяем генератор и ремень","смотрим проводку и клеммы","говорим, можно ли доехать до СТО"]},
-    engine:{tag:"Жёлтый значок двигателя",h:"Блок управления записал ошибку",p:"Причин десятки: от датчика до пропусков зажигания. Без сканера не угадать.",l:["читаем код ошибки сканером","смотрим параметры датчиков","объясняем, срочно это или нет"]},
+    batt:{tag:"Красная лампа аккумулятора",h:"Генератор не заряжает",p:"На ходу машина едет на запасе батареи. Когда он закончится, двигатель заглохнет, поэтому далеко ехать не стоит.",l:["проверяем генератор, ремень и зарядку","смотрим проводку и клеммы","по возможности устраняем причину на месте"]},
+    engine:{tag:"Жёлтый значок двигателя, «чек»",h:"Блок управления записал ошибку",p:"Причин много: от датчика до пропусков зажигания. Стереть ошибку – не значит устранить неисправность.",l:["считываем и сохраняем коды ошибок","смотрим текущие параметры","после устранения причины удаляем ошибки, которые допускают сброс"]},
     key:{tag:"Значок ключа или замка",h:"Машина не узнаёт ключ",p:"Иммобилайзер блокирует запуск. Иногда виновата батарейка в ключе или просевшее напряжение сети.",l:["проверяем питание и ошибки","пробуем запасной ключ","если нужна привязка ключа, подскажем специалиста"]},
     coil:{tag:"Спираль на дизеле",h:"Свечи накала или их реле",p:"Зимой дизель с неисправными свечами заводится тяжело или не заводится вовсе.",l:["проверяем свечи и реле","смотрим напряжение при прокрутке","запускаем, если дело в аккумуляторе"]},
-    off:{tag:"Панель тёмная",h:"Нет питания",p:"Аккумулятор разряжен в ноль или пропал контакт на клемме, массе или предохранителе.",l:["проверяем клеммы и массу","запускаем с пускового устройства","ищем утечку тока"]}
+    ss:{tag:"Start-Stop недоступен",h:"Машина сообщает о батарее",p:"Так автомобиль может реагировать на слабый основной или дополнительный аккумулятор. Само сообщение ещё не означает, что батарею пора менять.",l:["проверяем основной и дополнительный аккумулятор","смотрим датчик батареи и зарядку","при замене выполняем регистрацию, если она предусмотрена"]},
+    off:{tag:"Панель тёмная",h:"Нет питания",p:"Аккумулятор разряжен в ноль или пропал контакт на клемме, массе или предохранителе.",l:["осматриваем аккумулятор, клеммы и массу","запускаем с пускового устройства","ищем причину разряда"]}
   };
-  function lampPick(k){
-    var d=L[k]; $$(".lamp").forEach(function(o){o.setAttribute("aria-pressed",o.dataset.l===k?"true":"false")});
-    $("#lampVerdict").innerHTML='<span class="tag">'+d.tag+'</span><h3>'+d.h+'</h3><p>'+d.p+'</p><ul>'+d.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'
-      +'<div class="btn-row"><a class="btn btn-main" href="tel:+375290000000">Вызвать автоэлектрика</a><button class="btn btn-ghost" type="button" data-sheet data-type="diag">Заявка</button></div>';
-  }
-  $$(".lamp").forEach(function(o){o.addEventListener("click",function(){lampPick(o.dataset.l)})});
-  if($("#lampVerdict")) lampPick("batt");
+  $$(".lampbox").forEach(function(box){
+    var cl=$(".cluster",box), out=$(".verdict",box);
+    function lampPick(k,user){
+      var d=L[k]; $$(".lamp",box).forEach(function(o){o.setAttribute("aria-pressed",o.dataset.l===k?"true":"false")});
+      if(user) cl.classList.remove("fresh");
+      out.innerHTML='<span class="tag">'+d.tag+'</span><h3>'+d.h+'</h3><p>'+d.p+'</p><ul>'+d.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'
+        +'<div class="btn-row"><a class="btn btn-main" href="tel:+375290000000">Вызвать автоэлектрика</a><button class="btn btn-ghost" type="button" data-sheet data-type="diag">Заявка</button></div>';
+    }
+    $$(".lamp",box).forEach(function(o){o.addEventListener("click",function(){lampPick(o.dataset.l,true)})});
+    lampPick("batt");
+  });
 
-  /* ---------- truck hotspots ---------- */
-  var H=[["Кабина","Приборная панель, блоки управления и связь между ними."],["Двигатель","Ошибки, текущие данные, тесты исполнительных механизмов, сервисные настройки."],["Выхлоп и мочевина","Система очистки выхлопа, насос и дозатор мочевины. Бак с синей крышкой стоит на раме."],["Аккумуляторы 24 вольта","Запуск техники с севшими батареями и проверка зарядки."],["Кузов и отбор мощности","Настройка работы отбора мощности для поддерживаемых блоков."],["Проводка","Питание, разъёмы, обрывы, освещение."]];
-  function hotPick(i){ $$("#hot button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.h===i?"true":"false")}); $("#hotCap").innerHTML="<b>"+H[i][0]+"</b><span>"+H[i][1]+"</span>"; }
-  $$("#hot button").forEach(function(b){ b.setAttribute("aria-label",H[+b.dataset.h][0]); b.addEventListener("click",function(){hotPick(+b.dataset.h)}); });
+  /* ---------- aerial platform hotspots ---------- */
+  var H=[["Питание и запуск","Техника не запускается или пропадает питание? Проверяем аккумуляторы, цепи питания, массы и систему запуска."],["Управление надстройкой","Надстройка не реагирует на пульт или работает с перебоями? Проверяем пульты, контроллеры и связь между блоками."],["Датчики и проводка","Ищем обрывы и плохие контакты: кабели, разъёмы, датчики, концевики."],["Системы безопасности","Диагностика концевиков, блокировок и аварийного останова. Ремонт и настройка приборов безопасности, датчиков нагрузки."],["Управление гидравликой","Проверяем электрические цепи и блоки управления гидравликой."],["Двигатель и AdBlue","Диагностика двигателя и системы AdBlue. Программные работы согласуем под конкретную технику."]];
+  function hotPick(i){ $$("#hot button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.h===i?"true":"false")}); $("#hotCap").innerHTML="<b>"+(i+1)+". "+H[i][0]+"</b><span>"+H[i][1]+"</span>"; }
+  $$("#hot button").forEach(function(b){ b.setAttribute("aria-label",(+b.dataset.h+1)+". "+H[+b.dataset.h][0]); b.addEventListener("click",function(){hotPick(+b.dataset.h)}); });
   if($("#hotCap")) hotPick(0);
 
   /* ---------- marquee: duplicate for a seamless loop ---------- */
@@ -1645,7 +1896,7 @@ body.show-a .shot::after,body.show-a .kit::after{content:"иллюстрация
       function(){return head("Диагностика · двигатель")+box("P0562","Низкое напряжение сети")+rows([["Аккумулятор",num(v)+" В","#FFC21A"],["Генератор","нет зарядки","#FF8A73"],["Обороты двигателя","0 об/мин"]],214)+wave()},
       function(){return head("Ошибка 2 из 2")+box("P0622","Генератор: цепь возбуждения")+rows([["Статус","активная","#FF8A73"],["Напряжение на ходу",num(v+.2)+" В","#FFC21A"],["Норма на ходу","13,8–14,5 В"]],214)},
       function(){return head("Текущие параметры")+rows([["Аккумулятор",num(v)+" В","#FFC21A"],["Ток зарядки","0 А","#FF8A73"],["Ток утечки на стоянке","0,03 А","#4CC27D"],["Температура двигателя","4 °C"]],170)+wave()},
-      function(){return head("Итог проверки")+box("","Генератор не заряжает аккумулятор")+rows([["Аккумулятор","разряжен, исправен","#FFC21A"],["Запуск","с пускового устройства","#4CC27D"],["Дальше","поможем с СТО"]],214)}
+      function(){return head("Итог проверки")+box("","Генератор не заряжает аккумулятор")+rows([["Аккумулятор","разряжен, исправен","#FFC21A"],["Запуск","с пускового устройства","#4CC27D"],["Дальше","на месте или в сервисе"]],214)}
     ];
     function draw(){g.innerHTML=S[i]()}
     $("#scanOk").addEventListener("click",function(){i=(i+1)%S.length;draw()});
