@@ -197,7 +197,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Layout: mobile-first. Sticky header (burger < 900px), hash-routed pages built from full-width bands
+/* Layout: mobile-first. Sticky header (burger < 900px), pages built from full-width bands
    with a 74rem inner column. Phones get a fixed bottom action bar and a bottom-sheet request form. */
 :root{
   --bg:#F3F3F4; --surface:#FFFFFF; --ink:#16171A; --muted:#5B5E66; --line:#DCDDE1;
@@ -205,8 +205,7 @@
   --gold:linear-gradient(180deg,#F4D67E 0%,#E2B13C 48%,#BE8D2C 100%);
   --gold-ink:#A87A1C;
   --band:#16171A; --band-2:#1F2024; --band-ink:#EEEEF0; --band-muted:#A3A5AD; --band-line:#2E3036;
-  --lcd:#C7D5B4; --lcd-ink:#18210F;
-  --mark-bg:#FFF0B3; --mark-line:#C99500;
+  --lcd:#C7D5B4; --lcd-ink:#18210F; 
   --f-display:"Exo 2","Arial Black",system-ui,sans-serif;
   --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -215,13 +214,11 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0E0F11; --surface:#17181B; --ink:#E9E9EC; --muted:#9C9EA6; --line:#2A2B30;
   --minus:#7FB0E0; --plus:#EF5B3F; --ok:#4CC27D; --gold-ink:#E2B13C;
-  --band:#0A0A0C; --band-2:#141518; --band-line:#26272C;
-  --mark-bg:#4A3A00; --mark-line:#E2B13C; color-scheme:dark}}
+  --band:#0A0A0C; --band-2:#141518; --band-line:#26272C;  color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0E0F11; --surface:#17181B; --ink:#E9E9EC; --muted:#9C9EA6; --line:#2A2B30;
   --minus:#7FB0E0; --plus:#EF5B3F; --ok:#4CC27D; --gold-ink:#E2B13C;
-  --band:#0A0A0C; --band-2:#141518; --band-line:#26272C;
-  --mark-bg:#4A3A00; --mark-line:#E2B13C; color-scheme:dark}
+  --band:#0A0A0C; --band-2:#141518; --band-line:#26272C;  color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -243,9 +240,6 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--minus);outline-offset:2px;border-radius:4px}
 
 /* assumptions (hidden by default now) */
-mark.a{background:transparent;color:inherit}
-body.show-a mark.a{background:var(--mark-bg);color:var(--ink);box-shadow:inset 0 -2px 0 var(--mark-line);padding:0 .15em;border-radius:3px}
-body.show-a mark.a::after{content:"допущение";font:700 .58rem/1 var(--f-body);letter-spacing:.05em;text-transform:uppercase;vertical-align:super;margin-left:.25em;color:var(--mark-line)}
 
 /* ---------- header ---------- */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--band)}
@@ -604,8 +598,6 @@ footer.foot b{color:var(--band-ink);display:block;margin-bottom:8px}
 footer.foot a{text-decoration:none;display:block;padding:6px 0}
 footer.foot .phone{font-family:var(--f-mono);font-size:1.3rem;color:var(--band-ink);font-weight:700}
 footer.foot .bottom{border-top:1px solid var(--band-line);padding-block:16px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:.8rem}
-.toggle-a{font:600 .8rem var(--f-body);border:1px dashed var(--mark-line);background:transparent;color:var(--band-ink);padding:8px 12px;border-radius:8px;cursor:pointer;min-height:40px}
-.toggle-a[aria-pressed="true"]{background:var(--mark-bg);color:var(--ink)}
 
 /* ---------- icons ---------- */
 .i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -635,7 +627,6 @@ footer.foot .bottom{border-top:1px solid var(--band-line);padding-block:16px;dis
 .shot .legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 6px 2px;font-size:.82rem;color:var(--band-muted)}
 .shot .legend span{display:inline-flex;align-items:center;gap:6px}
 .shot .legend i{width:10px;height:10px;border-radius:3px;display:block}
-body.show-a .shot::after{content:"иллюстрация · заменить на фото";position:absolute;left:12px;top:12px;font:700 .62rem var(--f-body);letter-spacing:.05em;text-transform:uppercase;background:var(--mark-bg);color:var(--ink);padding:4px 8px;border-radius:6px}
 .kit{position:relative}
 
 /* ---------- tabs ---------- */
@@ -774,7 +765,7 @@ body.show-a .shot::after{content:"иллюстрация · заменить н�
 .chips-f button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
 @media (min-width:600px){.chips-f{margin-inline:0;padding-inline:0;flex-wrap:wrap}}
 
-/* ---------- scanner demo ---------- */
+/* ---------- scanner widget ---------- */
 .scan{position:relative}
 .scan button{position:absolute;border:0;background:transparent;border-radius:999px;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;transition:background .12s}
 .scan button::after{content:"";position:absolute;inset:-13px -4px}
@@ -829,9 +820,6 @@ body.show-a .shot::after{content:"иллюстрация · заменить н�
 .live small{flex-basis:100%;font-weight:400;font-size:.88rem;color:var(--muted);line-height:1.4}
 .live.on-dark{color:var(--band-ink)}
 .live.on-dark small{color:var(--band-muted)}
-.demo-st{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
-.demo-st button{font:600 .78rem var(--f-body);min-height:36px;padding:0 10px;border-radius:8px;border:1px dashed var(--band-line);background:transparent;color:var(--band-muted);cursor:pointer}
-.demo-st button[aria-pressed="true"]{border-style:solid;border-color:var(--accent);color:var(--band-ink)}
 .fine-note{font-size:.85rem;color:var(--band-muted);max-width:52ch}
 
 /* ---------- rev 2: tap hint ---------- */

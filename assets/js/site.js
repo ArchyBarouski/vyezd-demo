@@ -282,7 +282,7 @@
     })});
   })();
 
-  /* ---------- scanner demo ---------- */
+  /* ---------- scanner widget ---------- */
   (function(){
     var g=$("#scanScr"); if(!g) return;
     var i=0, v=11.9, pts=[283,282,284,281,288,276,287,283,284], xs=[112,150,180,205,225,240,262,300,368];
@@ -305,7 +305,7 @@
     draw();
   })();
 
-  /* ---------- booster demo ---------- */
+  /* ---------- booster widget ---------- */
   (function(){
     if(!$("#boost")) return; var mode=24, on=true;
     function draw(){
