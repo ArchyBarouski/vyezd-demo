@@ -1,0 +1,159 @@
+<article data-page="start">
+  <section class="hero">
+    <div class="wrap">
+      <div class="stack" style="gap:18px">
+        <span class="kicker rise"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg> Минск и Минский район · ежедневно 8:00–22:00</span>
+        <h1 class="rise d1">Прикурим автомобиль <span class="hl">с выездом</span> по Минску</h1>
+        <p class="lead rise d2">Сел аккумулятор? Обычно приезжаем за 15–30 минут, проверяем батарею и заводим машину.</p>
+        <div class="tariffs rise d2" role="list" aria-label="Тарифы на запуск">
+          <a class="tariff" role="listitem" href="tel:+375293388568" data-track="tariff12"><span class="tv">12 В</span><span class="tt">Легковой автомобиль</span><span class="tp">40<small>BYN</small></span><span class="tn">выезд по Минску включён</span></a>
+          <a class="tariff" role="listitem" href="tel:+375293388568" data-track="tariff24"><span class="tv">24 В</span><span class="tt">Грузовик, спецтехника</span><span class="tp">80<small>BYN</small></span><span class="tn">выезд по Минску включён</span></a>
+        </div>
+        <div class="btn-row rise d3">
+          <a class="btn btn-main" href="tel:+375293388568" data-call data-off="Оставить заявку на утро"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg> Позвонить и вызвать</a>
+          <button class="btn btn-ghost" type="button" data-sheet>Заявка за 20 секунд</button>
+        </div>
+        <ul class="mini-facts rise d4">
+          <li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span><b>15–30 мин</b> обычно по Минску</span></li>
+          
+        </ul>
+        <div class="paylogos" role="list" aria-label="Способы оплаты"><span class="pl tx" role="listitem"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Наличные</span><span class="pl" role="listitem"><img src="{{asset:img/pay-visa.svg}}" alt="Visa" style="height:12px"></span><span class="pl" role="listitem"><img src="{{asset:img/pay-mastercard.svg}}" alt="Mastercard" style="height:20px"></span><span class="pl" role="listitem"><img src="{{asset:img/pay-belkart.svg}}" alt="Белкарт" style="height:17px"></span><span class="pl" role="listitem"><img src="{{asset:img/pay-erip.svg}}" alt="ЕРИП" style="height:17px"></span><span class="pl" role="listitem"><img src="{{asset:img/pay-krok.svg}}" alt="КРОК" style="height:16px"></span></div>
+      </div>
+      <figure class="hero-ph cut rise d2"><img data-ph="hero-cut" src="{{asset:img/hero-cut.webp}}" alt="Пусковое устройство 12–24 В с зажимами" width="1100" height="890"><figcaption><span><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Наше оборудование на выезде</span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- one picker: vehicle + symptom -->
+  <section class="band" id="symptoms">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Подскажем за 10 секунд</p><h2>Что случилось?</h2></div>
+      <div class="picker pick2">
+        <div class="stack" style="gap:18px">
+          <div><p class="step-l"><b>1</b>Что за машина</p>
+            <div class="vt" role="group" aria-label="Тип машины">
+              <button type="button" data-v="car" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-car"/></svg><span>Легковой<small>12 В</small></span></button>
+              <button type="button" data-v="truck" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg><span>Грузовик<small>24 В</small></span></button>
+              <button type="button" data-v="hybrid" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg><span>Гибрид<small>12 В</small></span></button>
+            </div></div>
+          <div><p class="step-l"><b>2</b>Что происходит при попытке запуска?</p>
+            <div class="opts" role="group" aria-label="Симптом">
+              <button class="opt" type="button" data-s="click" aria-pressed="true"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg></span>Щёлкает, стартер не крутит</button>
+              <button class="opt" type="button" data-s="slow"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-battery-low"/></svg></span>Крутит медленно, тяжело</button>
+              <button class="opt" type="button" data-s="dead"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-power"/></svg></span>Панель не горит совсем</button>
+              <button class="opt" type="button" data-s="crank"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span>Не уверен, что дело в аккумуляторе</button>
+            </div></div>
+        </div>
+        <div class="verdict" id="verdict" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt manual" id="akb">
+    <div class="wrap">
+      <details class="manual-box">
+        <summary>
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></span>
+          <span class="stack" style="gap:4px"><span class="eyebrow">Прежде чем подключать провода</span><b>Когда лучше не прикуривать самостоятельно</b><small class="hint">Даже если провода есть под рукой, лучше вызвать мастера, когда вы не уверены, куда их подключать. Ошибка может повредить электронику вашей машины или машины, от которой вы прикуриваете.</small></span>
+        </summary>
+        <div class="manual-body">
+          <p class="muted">Севший аккумулятор ещё не значит, что нужен дорогой ремонт. Дорого обходится ошибка при подключении.</p>
+          <div class="risk3">
+        <div><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-chip"/></svg></span><h3>Электроника</h3><p>Перепутанная полярность или скачок напряжения могут повредить блоки управления.</p></div>
+        <div><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg></span><h3>Искра у батареи</h3><p>Аккумулятор выделяет горючий газ, искра рядом с ним опасна.</p></div>
+        <div><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-snow"/></svg></span><h3>Вздулся или замёрз</h3><p>Такую батарею нельзя прикуривать и заряжать до осмотра.</p></div>
+      </div>
+          <div class="faq">
+          <details><summary>Повреждение электроники после подключения</summary><p>Перепутанная полярность, неподходящее напряжение источника или короткое замыкание могут повредить предохранители и электронные компоненты. Последствия зависят от автомобиля и его защиты. Поэтому способ подключения выбирают с учётом конкретной модели.</p></details>
+          <details><summary>Искрение возле аккумулятора</summary><p>Аккумулятор может выделять горючий газ. При его скоплении искра способна вызвать взрыв корпуса и разбрызгивание электролита. Поэтому случайные подключения и попытки запустить машину без оценки состояния батареи опасны.</p></details>
+          <details><summary>Новая батарея быстро выходит из строя</summary><p>Совпадения размеров и параметров недостаточно. Тип и характеристики новой АКБ должны соответствовать требованиям автомобиля. Неподходящая батарея может быстрее изнашиваться и снова оставить машину без запуска.</p></details>
+          <details><summary>После замены пропущена сервисная процедура</summary><p>Замена АКБ – иногда ещё и «прописка». На ряде автомобилей, в том числе со Start-Stop, нужно сообщить системе, что аккумулятор заменён. Иначе она может заряжать новую батарею как старую, ускоряя её износ. Проверим, нужна ли регистрация вашей модели, и выполним её при замене.</p></details>
+          <details><summary>Аккумулятор вздулся, повреждён или замёрз</summary><p>Вздутие, трещины, следы утечки электролита или подозрение на замерзание аккумулятора – повод прекратить попытки запуска и зарядки. При глубоком разряде на морозе электролит может замёрзнуть. Подключение внешнего источника к такой батарее опасно повреждением корпуса, выбросом электролита и взрывом. Сначала требуется оценка состояния аккумулятора специалистом.</p></details>
+          <details><summary>Когда лучше отказаться от прикуривания</summary><ul class="stoplist">
+            <li>Запах бензина или солярки под капотом, видимые течи топлива – повод отказаться от попыток запуска до выяснения причины.</li>
+            <li>Стартер не проворачивает двигатель, слышен глухой удар, резко проседает питание или быстро нагреваются провода – повторять попытки опасно, сначала требуется проверка.</li>
+            <li>Дым, запах горелой изоляции и сильный нагрев проводки могут указывать на короткое замыкание. Дальнейшие попытки запуска способны усугубить повреждения.</li>
+          </ul></details>
+        </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Как проходит вызов</p><h2>От звонка до запуска</h2></div>
+      <ol class="steps4">
+        <li><b>01</b><h3>Звонок</h3><span>Адрес и что с машиной. Цену называем сразу.</span></li>
+        <li><b>02</b><h3>Выезд</h3><span>Обычно 15–30 минут по Минску. Точное время подскажем при звонке.</span></li>
+        <li><b>03</b><h3>Осмотр и замер</h3><span>Смотрим батарею и клеммы. Если питания хватает, проверим сканером ещё до запуска.</span></li>
+        <li><b>04</b><h3>Запуск</h3><span>Заводим и проверяем зарядку от генератора.</span></li>
+      </ol>
+      <ul class="trust"><li><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Объясняем простыми словами</li><li><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>Не меняем детали без оснований</li><li><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Цену согласуем заранее</li></ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Фото с выездов</p><h2>Так выглядит вызов</h2></div>
+      <div class="rail gal" data-rail>
+        <figure><img data-ph="start-car2" src="{{asset:img/start-car2.webp}}" alt="Бустер подключён к аккумулятору под капотом" width="640" height="480" loading="lazy" decoding="async"><figcaption>Запуск</figcaption></figure>
+        <figure><img data-ph="start-wires" src="{{asset:img/start-wires.webp}}" alt="Проверка тока токовыми клещами при запуске" width="640" height="480" loading="lazy" decoding="async"><figcaption>Инструментальный замер параметров</figcaption></figure>
+        <figure><img data-ph="diag-main" src="{{asset:img/diag-main.webp}}" alt="Диагностический сканер и ноутбук в салоне автомобиля" width="720" height="960" loading="lazy" decoding="async"><figcaption>Компьютерная диагностика</figcaption></figure>
+        <figure><img data-ph="leak-clamp" src="{{asset:img/leak-clamp.webp}}" alt="Поиск утечки тока мультиметром" width="480" height="640" loading="lazy" decoding="async"><figcaption>Поиск разряда АКБ</figcaption></figure>
+        <figure><img data-ph="charger-24" src="{{asset:img/charger-24.webp}}" alt="Пусковое устройство 12 и 24 вольта" width="480" height="640" loading="lazy" decoding="async"><figcaption>Пусковое 12 и 24 В</figcaption></figure>
+      </div>
+      <div class="rail-hint" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="band alt zone-teaser">
+    <div class="wrap">
+      <div class="zt-card">
+        <div class="zt-text">
+          <p class="eyebrow">Зона выезда</p>
+          <h2>Едем по Минску и Минскому району</h2>
+          <p class="zt-sub">Выезд по Минску включён в цену. За МКАД едем в Боровляны, Колодищи, Ждановичи и ещё 12 посёлков.</p>
+          <ul class="zt-facts">
+            <li><b>9</b><span>районов Минска</span></li>
+            <li><b>15</b><span>посёлков за МКАД</span></li>
+            <li><b>15–30</b><span>минут по городу</span></li>
+          </ul>
+          <a class="zt-link" href="{{url:kontakty}}">Проверить свой адрес <span aria-hidden="true">→</span></a>
+        </div>
+        <a class="zt-map" href="{{url:kontakty}}" aria-label="Открыть карту районов выезда" data-minimap></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Ещё помогаем</p><h2>Если одного запуска недостаточно</h2></div>
+      <div class="rail r3" data-rail>
+        <div class="card ph"><div class="cimg"><img data-ph="dash-error" src="{{asset:img/dash-error.webp}}" alt="Приборная панель: автомобиль распознал диагностический прибор" width="1400" height="600" loading="lazy" decoding="async"><span class="pbadge"><b>80 BYN</b> на выезде</span></div><div class="cbody"><h3>Горит лампа или «чек»</h3><p class="muted">Выездная компьютерная диагностика: коды ошибок, стартер, генератор. Отчёт пришлём в мессенджер.</p><a class="more" href="{{url:avtoelektrik}}">Подробнее →</a></div></div>
+        <div class="card ph"><div class="cimg cut"><img data-ph="cut-auxbat" src="{{asset:img/cut-auxbat.webp}}" alt="Резервный аккумулятор 12 В" width="900" height="664" loading="lazy" decoding="async"><span class="pbadge">от <b>15 BYN</b> + АКБ</span></div><div class="cbody"><h3>Замена и регистрация АКБ</h3><p class="muted">Подберём батарею под требования автомобиля и заменим на месте.</p><a class="more" href="{{url:avtoelektrik}}">Подробнее →</a></div></div>
+        <div class="card ph"><div class="cimg cut"><img data-ph="cut-clamp" src="{{asset:img/cut-clamp.webp}}" alt="Токовые клещи для поиска утечки" width="715" height="900" loading="lazy" decoding="async"><span class="pbadge"><b>70 BYN</b>/час</span></div><div class="cbody"><h3>Аккумулятор садится за ночь</h3><p class="muted">Ищем источник разряда: замеряем ток на стоянке и проверяем зарядку.</p><a class="more" href="{{url:avtoelektrik}}">Подробнее →</a></div></div>
+        <div class="card"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-fuel"/></svg></span><h3>Подвоз топлива</h3><p class="pline">40 BYN + топливо</p><p class="muted">Бензин или дизель, если закончилось в дороге.</p><a class="more" href="{{url:ceny}}">Все цены →</a></div>
+        <div class="card on-dark" style="background:var(--band);color:var(--band-ink);border-color:var(--band)"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-digger"/></svg></span><h3>Ремонт спецтехники</h3><p class="pline">Запуск 24 В – 80 BYN</p><p style="color:var(--band-muted)">Электрика китайских грузовиков, кранов и автовышек.</p><a class="more" style="color:var(--accent)" href="{{url:remont-spectehniki}}">Раздел для техники →</a></div>
+        <div class="card on-dark" style="background:var(--band);color:var(--band-ink);border-color:var(--band)"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-drop"/></svg></span><h3>Отключение мочевины</h3><p class="pline">150 BYN за нормо-час</p><p style="color:var(--band-muted)">Диагностика, настройка и отключение AdBlue на китайской технике.</p><a class="more" style="color:var(--accent)" href="{{url:otklyuchenie-mocheviny}}">Подробнее →</a></div>
+      </div>
+      <div class="rail-hint" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <div class="head"><p class="eyebrow">Вопросы</p><h2>Частые вопросы</h2></div>
+        <div class="faq">
+          <details><summary>Сколько стоит прикурить машину?</summary><p>Запуск легкового автомобиля 12 В – 40 BYN, грузовика или спецтехники 24 В – 80 BYN. Выезд по Минску уже включён. За МКАД доплата 2 BYN за километр.</p></details>
+          <details><summary>Как быстро приедете?</summary><p>По Минску обычно приезжаем за 15–30 минут. Точное время подскажем при звонке.</p></details>
+          <details><summary>Что если прикурить не получится?</summary><p>Если запустить машину не удалось и дело не в аккумуляторе, вы оплачиваете только выезд. На месте объясним, в чём может быть причина, и предложим варианты. По согласованию проведём диагностику и, если возможно, ремонт на месте. Если нужна мастерская, запишем на СТО.</p></details>
+          <details><summary>Можно ли ехать сразу после запуска?</summary><p>Да, можно ехать. На месте проверим, заряжает ли генератор аккумулятор. Если зарядка есть, по возможности проедьте 30–40 минут без остановок. Потом проверьте аккумулятор и при необходимости подзарядите или замените его.</p></details>
+          <details><summary>Как оплатить?</summary><p>Выезд по Минску включён в цену запуска. Если запустить машину не удалось и дело не в аккумуляторе, оплачивается только выезд. Если мастер не смог установить причину неисправности, диагностика бесплатная. Диагностику и ремонт начинаем после согласования стоимости. Оплата наличными, картой, через ЕРИП или КРОК, для организаций – безналичный расчёт.</p></details>
+          <details><summary>Работаете с гибридами и электромобилями?</summary><p>Электромобили пока не обслуживаем. Гибридам помогаем только с вспомогательной 12-вольтовой системой, после уточнения модели. С тяговой батареей не работаем.</p></details>
+        </div>
+      </div>
+      <div data-form="start"></div>
+    </div>
+  </section>
+</article>

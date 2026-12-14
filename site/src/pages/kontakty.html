@@ -1,0 +1,61 @@
+<article data-page="kontakty">
+  <section class="hero">
+    <div class="wrap">
+      <div class="stack" style="gap:20px">
+        <p class="crumbs"><a href="{{url:start}}">Главная</a> / Контакты</p>
+        <h1>Контакты и зона выезда</h1>
+        <a class="mono" href="tel:+375293388568" style="font-size:clamp(1.6rem,6vw,2.4rem);font-weight:700;text-decoration:none;color:#fff">+375 29 338-85-68</a>
+        <p class="lead">Ежедневно 8:00–22:00 · Viber · Telegram</p>
+        <p class="live on-dark" data-status><i></i><span></span><small></small></p>
+        <div class="btn-row">
+          <a class="btn btn-main" href="tel:+375293388568" data-call data-off="Оставить заявку">Позвонить</a>
+          <div class="msgs"><a class="btn btn-ghost" href="viber://chat?number=%2B375293388568">Viber</a><a class="btn btn-ghost" href="https://t.me/+375293388568" target="_blank" rel="noopener">Telegram</a></div>
+        </div>
+      </div>
+      <div data-form="contact"></div>
+    </div>
+  </section>
+
+  <section class="band zmap-band">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Зона выезда</p><h2>Весь Минск и Минский район</h2><p class="muted">Нажмите на район или посёлок на карте либо впишите адрес справа.</p></div>
+      <div class="zmap">
+        <div class="zm-main">
+          <div class="zm-svg" id="zmSvg">{{partial:zone-map.svg}}</div>
+          <div class="zm-info" id="zmInfo" aria-live="polite"><span class="zt">Основная зона</span><b>Минск внутри МКАД</b><p>Все 9 районов. Обычно приезжаем за 15–30 минут, выезд уже включён в цену запуска.</p></div>
+          <p class="fine-note muted">Схема, не в масштабе.<span class="zm-hint"> Карту можно листать влево и вправо.</span></p>
+        </div>
+        <div class="zm-side">
+          <div class="zcheck" id="zcheck">
+        <h2>Приедем ли к вам?</h2>
+        <p class="muted">Начните вводить район Минска или населённый пункт</p>
+        <label class="zc-in"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><input id="zcInput" type="text" inputmode="search" autocomplete="off" placeholder="Район или посёлок" aria-label="Район или населённый пункт" aria-describedby="zcRes"></label>
+        <div class="zc-chips" role="group" aria-label="Быстрый выбор"><button type="button">Центральный</button><button type="button">Уручье</button><button type="button">Боровляны</button><button type="button">Заславль</button><button type="button">Жодино</button></div>
+        <div class="zc-res" id="zcRes" aria-live="polite"></div>
+      </div>
+          <ul class="zm-leg">
+            <li><i class="l1"></i><span><b>Внутри МКАД</b> выезд включён в цену</span></li>
+            <li><i class="l2"></i><span><b>Минский район</b> +2 BYN за км от МКАД</span></li>
+            <li><i class="l3"></i><span><b>Минская область</b> по договорённости</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap stack" style="gap:28px">
+      <div class="zones">
+        <div class="card"><span class="zone z1">Основная зона</span><h3>Минск</h3><div class="districts"><span>Заводской</span><span>Фрунзенский</span><span>Московский</span><span>Первомайский</span><span>Ленинский</span><span>Партизанский</span><span>Советский</span><span>Центральный</span><span>Октябрьский</span><span>Уручье</span><span>Шабаны</span><span>Малиновка</span></div></div>
+        <div class="card"><span class="zone z2">За МКАД · +2 BYN/км</span><h3>Минский район</h3><div class="districts"><span>Боровляны</span><span>Колодищи</span><span>Ждановичи</span><span>Сеница</span><span>Мачулищи</span><span>Заславль</span><span>Лесной</span></div></div>
+        <div class="card"><span class="zone z2">По договорённости</span><h3>Минская область</h3><p class="muted">Борисов, Жодино, Смолевичи, Молодечно, Дзержинск, Фаниполь. Для грузовиков и спецтехники.</p></div>
+      </div>
+      <div class="req-block">
+        <div class="stack">
+          <p class="eyebrow">Реквизиты</p>
+          <div class="req-lines muted"><span><b>ООО «РестартТехно»</b>, УНП 693464288</span><span>Юридический адрес: 223021, Минская обл., Минский р-н, Щомыслицкий с/с, аг. Озерцо, здание литер А2, корпус Блок 1, ком. 1</span><span>Почтовый адрес: 220068, г. Минск, Сморговский тракт, д. 9, комн. 15</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</article>

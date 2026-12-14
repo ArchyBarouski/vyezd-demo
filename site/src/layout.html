@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+{{robots}}<meta name="theme-color" content="#1A1718">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_BY">
+<meta property="og:site_name" content="AVTO5.BY">
+<meta property="og:title" content="{{og_title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{origin}}{{asset_raw:img/og.jpg}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{asset_raw:favicon.ico}}" sizes="32x32">
+<link rel="icon" href="{{asset_raw:favicon.svg}}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{asset_raw:apple-touch-icon.png}}">
+<link rel="manifest" href="{{asset_raw:site.webmanifest}}">
+<link rel="preload" href="{{asset_raw:fonts/exo-2-cyrillic.woff2}}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{asset_raw:fonts/golos-text-cyrillic.woff2}}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{asset:css/site.css}}">
+<script>window.AVTO5={{site_json}};</script>
+{{gtm_head}}<script type="application/ld+json">{{jsonld}}</script>
+</head>
+<body>
+{{gtm_body}}{{partial:sprite.svg}}
+{{partial:header.html}}
+<main>
+{{content}}
+</main>
+{{partial:footer.html}}
+<script src="{{asset:js/site.js}}" defer></script>
+</body>
+</html>

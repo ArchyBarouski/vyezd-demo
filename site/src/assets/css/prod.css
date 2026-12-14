@@ -1,0 +1,27 @@
+/* ---- Production additions on top of the prototype styles ---- */
+/* base resets the prototype got from its artifact wrapper */
+:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+
+/* honeypot field: invisible for people, bots fill it in */
+form.req .hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+form.req .err a{color:inherit;font-weight:700}
+form.req button[disabled]{opacity:.7;cursor:progress}
+
+/* footer bottom line */
+footer.foot .bottom a{display:inline;padding:0;color:inherit;opacity:.8}
+footer.foot .bottom a:hover{opacity:1}
+
+/* long legal text */
+.prose{max-width:46rem}
+.prose h2{font-size:1.25rem;margin:2em 0 .6em}
+.prose p,.prose li{color:var(--ink)}
+.prose ul{padding-left:1.2em}
+.prose li{margin:.3em 0}
+.prose table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1em 0}
+.prose th,.prose td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.prose .upd{color:var(--muted);font-size:.9rem}
+.prose .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1em 0}
+.prose .tbl table{min-width:560px;margin:0}
