@@ -1,0 +1,53 @@
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="{{url:start}}" aria-label="На главную">
+      <img src="{{asset:img/logo.webp}}" alt="AVTO5.BY" width="661" height="96">
+    </a>
+    <nav class="main" aria-label="Разделы">
+      <a href="{{url:start}}">Прикурить</a>
+      <a href="{{url:avtoelektrik}}">Автоэлектрик</a>
+      <a href="{{url:remont-spectehniki}}">Спецтехника</a>
+      <a href="{{url:otklyuchenie-mocheviny}}">Мочевина AdBlue</a>
+      <a href="{{url:ceny}}">Цены</a>
+      <a href="{{url:kontakty}}">Контакты</a>
+    </nav>
+    <div class="top-right">
+      <span class="status" id="status" data-status><i></i><b class="st-k">Свободны</b><span>Работаем сейчас</span></span>
+      <a class="top-phone" href="tel:+375293388568">+375 29 338-85-68</a>
+      <a class="icon-btn call" href="tel:+375293388568" aria-label="Позвонить">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg>
+      </a>
+      <button class="menu-btn burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span></span><b>Меню</b></button>
+    </div>
+  </div>
+</header>
+<nav class="dirs" aria-label="Направления">
+  <div class="wrap">
+    <a href="{{url:start}}"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Прикурить</a>
+    <a href="{{url:avtoelektrik}}"><svg class="i" aria-hidden="true"><use href="#i-diag"/></svg>Автоэлектрик</a>
+    <a href="{{url:remont-spectehniki}}"><svg class="i" aria-hidden="true"><use href="#i-digger"/></svg>Ремонт спецтехники</a>
+    <a href="{{url:otklyuchenie-mocheviny}}"><svg class="i" aria-hidden="true"><use href="#i-drop"/></svg>Отключение мочевины</a>
+    <a href="{{url:ceny}}"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Цены</a>
+  </div>
+</nav>
+<div class="hazard" aria-hidden="true"></div>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-head">
+    <span class="logo"><img src="{{asset:img/logo.webp}}" alt="AVTO5.BY" width="661" height="96"></span>
+    <button class="icon-btn" id="menuClose" type="button" aria-label="Закрыть меню" style="font-size:1.4rem">×</button>
+  </div>
+  <nav aria-label="Разделы">
+    <a href="{{url:start}}">Прикурить авто <small>12 и 24 В</small></a>
+    <a href="{{url:avtoelektrik}}">Автоэлектрик <small>выезд, диагностика</small></a>
+    <a href="{{url:remont-spectehniki}}">Ремонт спецтехники <small>автовышки, автокраны, грузовики</small></a>
+    <a href="{{url:otklyuchenie-mocheviny}}">Отключение мочевины <small>AdBlue, китайская техника</small></a>
+    <a href="{{url:ceny}}">Цены и условия</a>
+    <a href="{{url:kontakty}}">Контакты и зона выезда</a>
+  </nav>
+  <div class="menu-foot">
+    <a class="phone-big" href="tel:+375293388568">+375 29 338-85-68</a>
+    <span class="live on-dark" data-status><i></i><span></span><small></small></span>
+    <button class="btn btn-main" type="button" data-sheet>Оставить заявку</button>
+  </div>
+</div>
