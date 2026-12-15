@@ -6,10 +6,9 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  # one canonical host: https://avto5.by
-  RewriteCond %{HTTPS} !=on [OR]
-  RewriteCond %{HTTP_HOST} ^www\. [NC]
-  RewriteRule ^ https://avto5.by%{REQUEST_URI} [R=301,L]
+  # HTTP -> HTTPS and www -> avto5.by are set in ISPmanager (site settings: "redirect HTTP to HTTPS"
+  # and the domain redirect). Not here: Apache sits behind nginx there and sees every request as
+  # plain HTTP, so an HTTPS check in .htaccess would loop, and it would break the site while SSL is pending.
   # /ceny -> /ceny/
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^(.*[^/])$ /$1/ [R=301,L]
