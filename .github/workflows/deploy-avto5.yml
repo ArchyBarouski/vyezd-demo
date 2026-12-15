@@ -78,14 +78,14 @@ jobs:
           # The password goes through LFTP_PASSWORD (--env-password), so any character in it is safe.
           # --reverse uploads dist/ into the web root. No --delete: the server keeps files the build
           # does not make (.well-known for SSL, cgi-bin, anything added by hand).
-          lftp -e "
+          lftp -c "
             set ftp:ssl-force true;
             set ftp:ssl-protect-data true;
             set net:max-retries 3;
             set net:timeout 30;
+            open --env-password -u $FTP_USER ftp://$FTP_HOST;
             mirror --reverse --no-perms --parallel=4 --verbose=1 dist/ $REMOTE_DIR/;
-            bye
-          " --env-password -u "$FTP_USER" "ftp://$FTP_HOST"
+          "
 
       - name: Smoke test
         run: |
