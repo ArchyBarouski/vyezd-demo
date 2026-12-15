@@ -27,7 +27,8 @@ permissions:
 env:
   FTP_HOST: vh173.hoster.by
   # Site folder relative to the FTP login's home. A dedicated FTP user whose home is the site folder
-  # (ISPmanager -> FTP users) uploads to "."; the main hosting login would need www/avto5.by.
+  # (ISPmanager -> FTP users) uploads to "."; the main hosting login needs www/avto5.by.
+# The upload stops if the folder does not exist, so a wrong path never creates a stray copy.
   REMOTE_DIR: ${{ vars.REMOTE_DIR || '.' }}
   # The FTPS certificate of vh173.hoster.by is not signed by a CA known to the runner, so it is pinned
   # by its SHA-1 fingerprint instead of turning verification off. If hoster.by renews it, the upload
@@ -91,8 +92,10 @@ jobs:
             set ssl:verify-certificate/$FTP_CERT_SHA1 no;
             set net:max-retries 3;
             set net:timeout 30;
+            set cmd:fail-exit true;
             open --env-password -u $FTP_USER ftp://$FTP_HOST;
-            mirror --reverse --no-perms --parallel=4 --verbose=1 dist/ $REMOTE_DIR/;
+            cd $REMOTE_DIR;
+            mirror --reverse --no-perms --parallel=4 --verbose=1 dist/ ./;
           "
 
       - name: Smoke test
