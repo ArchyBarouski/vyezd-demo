@@ -49,8 +49,8 @@ FTP-пользователя с домашней папкой = папка са�
 | `FTP_PASSWORD` | Secrets | его пароль |
 | `TELEGRAM_TOKEN` | Secrets | токен бота заявок |
 | `TELEGRAM_CHAT_IDS` | Secrets | id чата/группы, несколько через запятую |
-| `GTM_ID` | Variables | контейнер GTM, например `GTM-ABC1234` |
-| `MAIL_TO` | Variables | ящик для копий заявок, по умолчанию `zayavki@avto5.by` |
+| `MAIL_TO` | Secrets | ящик для заявок (в секрете, чтобы адрес не попал в публичный репозиторий) |
+| `GTM_ID` | Variables | контейнер GTM, по умолчанию `GTM-5CFSFTCM` |
 
 `api/config.php` собирается из этих секретов при каждой выкладке, руками на сервере его не правят.
 

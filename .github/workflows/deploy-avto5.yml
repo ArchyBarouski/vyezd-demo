@@ -5,9 +5,9 @@
 #   FTP_USER, FTP_PASSWORD   FTP user created for the site in ISPmanager (required)
 #   TELEGRAM_TOKEN           lead bot token from @BotFather (optional until the bot exists)
 #   TELEGRAM_CHAT_IDS        where leads go, comma-separated chat ids (optional)
+#   MAIL_TO                  mailbox for lead copies (optional, default zayavki@avto5.by)
 # Repository variables:
-#   GTM_ID                   Google Tag Manager container, e.g. GTM-ABC1234 (optional)
-#   MAIL_TO                  mailbox for lead copies, default zayavki@avto5.by
+#   GTM_ID                   Google Tag Manager container, default GTM-5CFSFTCM
 #   REMOTE_DIR               site folder relative to the FTP home, default www/avto5.by (main login)
 name: Deploy avto5.by
 
@@ -50,13 +50,14 @@ jobs:
           fi
 
       - name: Build
-        run: python3 site/build.py --out dist --gtm "${{ vars.GTM_ID }}"
+        run: python3 site/build.py --out dist --gtm "${{ vars.GTM_ID || 'GTM-5CFSFTCM' }}"
 
       - name: Write api/config.php from secrets
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_IDS: ${{ secrets.TELEGRAM_CHAT_IDS }}
-          MAIL_TO: ${{ vars.MAIL_TO || 'zayavki@avto5.by' }}
+          # kept in a secret, not in this public file, so the address is not harvested for spam
+          MAIL_TO: ${{ secrets.MAIL_TO || vars.MAIL_TO || 'zayavki@avto5.by' }}
         run: |
           php -r '
             $ids = array_values(array_filter(array_map("trim", explode(",", (string) getenv("TELEGRAM_CHAT_IDS")))));
