@@ -1,13 +1,14 @@
-# Builds site/ and uploads it to the hoster.by hosting of avto5.by over FTPS.
+# Builds site/ and uploads it to the hoster.by hosting of avto5.by (ISPmanager) over FTPS.
 # Runs on every push to main that touches site/, or by hand (Actions -> Deploy avto5.by -> Run workflow).
 #
 # Repository secrets (Settings -> Secrets and variables -> Actions):
-#   FTP_USER, FTP_PASSWORD   hosting login from cp.hoster.by (required)
+#   FTP_USER, FTP_PASSWORD   FTP user created for the site in ISPmanager (required)
 #   TELEGRAM_TOKEN           lead bot token from @BotFather (optional until the bot exists)
 #   TELEGRAM_CHAT_IDS        where leads go, comma-separated chat ids (optional)
 # Repository variables:
 #   GTM_ID                   Google Tag Manager container, e.g. GTM-ABC1234 (optional)
 #   MAIL_TO                  mailbox for lead copies, default zayavki@avto5.by
+#   REMOTE_DIR               site folder relative to the FTP home, default "."
 name: Deploy avto5.by
 
 on:
@@ -25,7 +26,9 @@ permissions:
 
 env:
   FTP_HOST: vh173.hoster.by
-  REMOTE_DIR: public_html
+  # Site folder relative to the FTP login's home. A dedicated FTP user whose home is the site folder
+  # (ISPmanager -> FTP users) uploads to "."; the main hosting login would need www/avto5.by.
+  REMOTE_DIR: ${{ vars.REMOTE_DIR || '.' }}
   # The FTPS certificate of vh173.hoster.by is not signed by a CA known to the runner, so it is pinned
   # by its SHA-1 fingerprint instead of turning verification off. If hoster.by renews it, the upload
   # fails with "certificate is NOT trusted" and prints the new fingerprint: put that one here.

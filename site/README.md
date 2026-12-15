@@ -34,16 +34,19 @@ python3 build.py --preview --base /vyezd-demo/preview/ --origin https://archybar
 
 ## Выкладка на hoster.by (автодеплой)
 
-Каждый мерж в `main`, который меняет `site/`, собирает сайт и заливает `dist/` по FTPS в `public_html`
+Каждый мерж в `main`, который меняет `site/`, собирает сайт и заливает `dist/` по FTPS в папку сайта
 (workflow `.github/workflows/deploy-avto5.yml`; вручную: Actions → Deploy avto5.by → Run workflow).
-Файлы на сервере, которых нет в сборке (`.well-known`, `cgi-bin`), не трогаются.
+Панель хостинга – ISPmanager (vh173.hoster.by:1500), папка сайта `www/avto5.by`. Для выкладки заведён отдельный
+FTP-пользователь с домашней папкой = папка сайта, поэтому `REMOTE_DIR` по умолчанию `.`.
+Файлы на сервере, которых нет в сборке (`.well-known`, `cgi-bin`), не трогаются. Корень сайта – переменная
+`REMOTE_DIR` (по умолчанию `.`).
 
 Настройка один раз, в GitHub: Settings → Secrets and variables → Actions.
 
 | Что | Где | Значение |
 |---|---|---|
-| `FTP_USER` | Secrets | логин хостинга из cp.hoster.by |
-| `FTP_PASSWORD` | Secrets | пароль хостинга |
+| `FTP_USER` | Secrets | FTP-пользователь сайта из ISPmanager |
+| `FTP_PASSWORD` | Secrets | его пароль |
 | `TELEGRAM_TOKEN` | Secrets | токен бота заявок |
 | `TELEGRAM_CHAT_IDS` | Secrets | id чата/группы, несколько через запятую |
 | `GTM_ID` | Variables | контейнер GTM, например `GTM-ABC1234` |
