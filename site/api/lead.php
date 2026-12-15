@@ -8,6 +8,7 @@
 declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
+date_default_timezone_set('Europe/Minsk');
 
 function reply(int $code, array $body): never {
     http_response_code($code);
@@ -31,17 +32,6 @@ if ($origin !== '' && !in_array(rtrim($origin, '/'), $cfg['allowed_origins'], tr
 if (trim((string)($_POST['website'] ?? '')) !== '' || (int)($_POST['t'] ?? 99) < 2) {
     reply(200, ['ok' => true]);
 }
-
-/* ---------- simple per-IP rate limit (file based, works on shared hosting) ---------- */
-$ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
-$dir = (!empty($cfg['data_dir']) && is_dir($cfg['data_dir']) && is_writable($cfg['data_dir'])) ? $cfg['data_dir'] : sys_get_temp_dir();
-$rlFile = rtrim($dir, '/') . '/avto5-rl-' . hash('sha256', $ip) . '.json';
-$now = time();
-$hits = is_file($rlFile) ? (json_decode((string)file_get_contents($rlFile), true) ?: []) : [];
-$hits = array_values(array_filter($hits, fn($t) => $t > $now - 600));
-if (count($hits) >= ($cfg['max_per_10min'] ?? 5)) reply(429, ['ok' => false, 'error' => 'too many']);
-$hits[] = $now;
-@file_put_contents($rlFile, json_encode($hits), LOCK_EX);
 
 /* ---------- input ---------- */
 function field(string $k, int $max = 300): string {
@@ -135,10 +125,27 @@ if (!empty($cfg['mail_to'])) {
     $body = $lead['Тип'] . "\n\n";
     foreach ($lead as $k => $v) if ($k !== 'Тип') $body .= "{$k}: {$v}\n";
     if ($mapUrl) $body .= "Карта: {$mapUrl}\n";
-    if ($photos) $body .= 'Фото: ' . count($photos) . " шт., смотрите в Telegram\n";
-    $body .= "\nIP: {$ip}\nВремя: " . date('d.m.Y H:i') . "\n";
+    if ($photos) $body .= 'Фото: ' . count($photos) . " шт., во вложении\n";
+    $body .= "\nIP: " . ($_SERVER['REMOTE_ADDR'] ?? '-') . "\nВремя: " . date('d.m.Y H:i') . "\n";
     $subject = '=?UTF-8?B?' . base64_encode('Заявка с avto5.by: ' . $phone) . '?=';
-    $headers = "From: {$cfg['mail_from']}\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
+    $headers = "From: {$cfg['mail_from']}\r\nMIME-Version: 1.0\r\n";
+    if ($photos) {
+        // photos go as attachments, so the e-mail is complete even without the Telegram bot
+        $b = 'avto5-' . bin2hex(random_bytes(8));
+        $headers .= "Content-Type: multipart/mixed; boundary=\"{$b}\"";
+        $mime = "--{$b}\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+              . chunk_split(base64_encode($body)) . "\r\n";
+        foreach ($photos as $p) {
+            $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/heic' => 'heic', 'image/heif' => 'heif'][$p['mime']] ?? 'bin';
+            $fname = $p['name'] . '.' . $ext;
+            $mime .= "--{$b}\r\nContent-Type: {$p['mime']}; name=\"{$fname}\"\r\nContent-Transfer-Encoding: base64\r\n"
+                   . "Content-Disposition: attachment; filename=\"{$fname}\"\r\n\r\n"
+                   . chunk_split(base64_encode((string)file_get_contents($p['path']))) . "\r\n";
+        }
+        $body = $mime . "--{$b}--\r\n";
+    } else {
+        $headers .= "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
+    }
     $mailOk = mail($cfg['mail_to'], $subject, $body, $headers, '-f' . $cfg['mail_from']);
     if (!$mailOk) logError($cfg, 'mail() failed');
 }

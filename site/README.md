@@ -34,20 +34,23 @@ python3 build.py --preview --base /vyezd-demo/preview/ --origin https://archybar
 
 ## Выкладка на hoster.by (автодеплой)
 
-Каждый мерж в `main`, который меняет `site/`, собирает сайт и заливает `dist/` по FTPS в `public_html`
+Каждый мерж в `main`, который меняет `site/`, собирает сайт и заливает `dist/` по FTPS в папку сайта
 (workflow `.github/workflows/deploy-avto5.yml`; вручную: Actions → Deploy avto5.by → Run workflow).
-Файлы на сервере, которых нет в сборке (`.well-known`, `cgi-bin`), не трогаются.
+Панель хостинга – ISPmanager (vh173.hoster.by:1500), папка сайта `www/avto5.by`. Выкладка идёт под главным логином хостинга, поэтому `REMOTE_DIR` по умолчанию `www/avto5.by`. Можно завести отдельный
+FTP-пользователя с домашней папкой = папка сайта и выставить переменную `REMOTE_DIR` = `.`.
+Файлы на сервере, которых нет в сборке (`.well-known`, `cgi-bin`), не трогаются. Корень сайта – переменная
+`REMOTE_DIR` (по умолчанию `www/avto5.by`).
 
 Настройка один раз, в GitHub: Settings → Secrets and variables → Actions.
 
 | Что | Где | Значение |
 |---|---|---|
-| `FTP_USER` | Secrets | логин хостинга из cp.hoster.by |
-| `FTP_PASSWORD` | Secrets | пароль хостинга |
+| `FTP_USER` | Secrets | логин хостинга (h…) или отдельный FTP-пользователь |
+| `FTP_PASSWORD` | Secrets | его пароль |
 | `TELEGRAM_TOKEN` | Secrets | токен бота заявок |
 | `TELEGRAM_CHAT_IDS` | Secrets | id чата/группы, несколько через запятую |
-| `GTM_ID` | Variables | контейнер GTM, например `GTM-ABC1234` |
-| `MAIL_TO` | Variables | ящик для копий заявок, по умолчанию `zayavki@avto5.by` |
+| `MAIL_TO` | Secrets | ящик для заявок (в секрете, чтобы адрес не попал в публичный репозиторий) |
+| `GTM_ID` | Variables | контейнер GTM, по умолчанию `GTM-5CFSFTCM` |
 
 `api/config.php` собирается из этих секретов при каждой выкладке, руками на сервере его не правят.
 
@@ -75,7 +78,7 @@ python3 build.py --preview --base /vyezd-demo/preview/ --origin https://archybar
 
 Почта – запасной канал: `mail_from` должен быть ящиком на домене сайта (иначе письма уйдут в спам), на хостинге должна работать функция `mail()`.
 
-Защита от спама: скрытое поле-ловушка, проверка времени заполнения, лимит 5 заявок за 10 минут с одного IP, проверка Origin.
+Защита от спама: скрытое поле-ловушка, проверка времени заполнения, проверка Origin. Лимита по числу заявок нет (решение заказчика).
 
 ## Статус в шапке («Свободны / Заняты / Не принимаем»)
 
