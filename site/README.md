@@ -36,16 +36,16 @@ python3 build.py --preview --base /vyezd-demo/preview/ --origin https://archybar
 
 Каждый мерж в `main`, который меняет `site/`, собирает сайт и заливает `dist/` по FTPS в папку сайта
 (workflow `.github/workflows/deploy-avto5.yml`; вручную: Actions → Deploy avto5.by → Run workflow).
-Панель хостинга – ISPmanager (vh173.hoster.by:1500), папка сайта `www/avto5.by`. Для выкладки заведён отдельный
-FTP-пользователь с домашней папкой = папка сайта, поэтому `REMOTE_DIR` по умолчанию `.`.
+Панель хостинга – ISPmanager (vh173.hoster.by:1500), папка сайта `www/avto5.by`. Выкладка идёт под главным логином хостинга, поэтому `REMOTE_DIR` по умолчанию `www/avto5.by`. Можно завести отдельный
+FTP-пользователя с домашней папкой = папка сайта и выставить переменную `REMOTE_DIR` = `.`.
 Файлы на сервере, которых нет в сборке (`.well-known`, `cgi-bin`), не трогаются. Корень сайта – переменная
-`REMOTE_DIR` (по умолчанию `.`).
+`REMOTE_DIR` (по умолчанию `www/avto5.by`).
 
 Настройка один раз, в GitHub: Settings → Secrets and variables → Actions.
 
 | Что | Где | Значение |
 |---|---|---|
-| `FTP_USER` | Secrets | FTP-пользователь сайта из ISPmanager |
+| `FTP_USER` | Secrets | логин хостинга (h…) или отдельный FTP-пользователь |
 | `FTP_PASSWORD` | Secrets | его пароль |
 | `TELEGRAM_TOKEN` | Secrets | токен бота заявок |
 | `TELEGRAM_CHAT_IDS` | Secrets | id чата/группы, несколько через запятую |

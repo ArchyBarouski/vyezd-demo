@@ -8,7 +8,7 @@
 # Repository variables:
 #   GTM_ID                   Google Tag Manager container, e.g. GTM-ABC1234 (optional)
 #   MAIL_TO                  mailbox for lead copies, default zayavki@avto5.by
-#   REMOTE_DIR               site folder relative to the FTP home, default "."
+#   REMOTE_DIR               site folder relative to the FTP home, default www/avto5.by (main login)
 name: Deploy avto5.by
 
 on:
@@ -27,9 +27,9 @@ permissions:
 env:
   FTP_HOST: vh173.hoster.by
   # Site folder relative to the FTP login's home. A dedicated FTP user whose home is the site folder
-  # (ISPmanager -> FTP users) uploads to "."; the main hosting login needs www/avto5.by.
+  # (ISPmanager -> FTP users) would use "."; the main hosting login (used now) needs www/avto5.by.
 # The upload stops if the folder does not exist, so a wrong path never creates a stray copy.
-  REMOTE_DIR: ${{ vars.REMOTE_DIR || '.' }}
+  REMOTE_DIR: ${{ vars.REMOTE_DIR || 'www/avto5.by' }}
   # The FTPS certificate of vh173.hoster.by is not signed by a CA known to the runner, so it is pinned
   # by its SHA-1 fingerprint instead of turning verification off. If hoster.by renews it, the upload
   # fails with "certificate is NOT trusted" and prints the new fingerprint: put that one here.
