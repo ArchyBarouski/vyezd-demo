@@ -33,17 +33,6 @@ if (trim((string)($_POST['website'] ?? '')) !== '' || (int)($_POST['t'] ?? 99) <
     reply(200, ['ok' => true]);
 }
 
-/* ---------- simple per-IP rate limit (file based, works on shared hosting) ---------- */
-$ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
-$dir = (!empty($cfg['data_dir']) && is_dir($cfg['data_dir']) && is_writable($cfg['data_dir'])) ? $cfg['data_dir'] : sys_get_temp_dir();
-$rlFile = rtrim($dir, '/') . '/avto5-rl-' . hash('sha256', $ip) . '.json';
-$now = time();
-$hits = is_file($rlFile) ? (json_decode((string)file_get_contents($rlFile), true) ?: []) : [];
-$hits = array_values(array_filter($hits, fn($t) => $t > $now - 600));
-if (count($hits) >= ($cfg['max_per_10min'] ?? 5)) reply(429, ['ok' => false, 'error' => 'too many']);
-$hits[] = $now;
-@file_put_contents($rlFile, json_encode($hits), LOCK_EX);
-
 /* ---------- input ---------- */
 function field(string $k, int $max = 300): string {
     $v = trim((string)($_POST[$k] ?? ''));
@@ -137,7 +126,7 @@ if (!empty($cfg['mail_to'])) {
     foreach ($lead as $k => $v) if ($k !== 'Тип') $body .= "{$k}: {$v}\n";
     if ($mapUrl) $body .= "Карта: {$mapUrl}\n";
     if ($photos) $body .= 'Фото: ' . count($photos) . " шт., во вложении\n";
-    $body .= "\nIP: {$ip}\nВремя: " . date('d.m.Y H:i') . "\n";
+    $body .= "\nIP: " . ($_SERVER['REMOTE_ADDR'] ?? '-') . "\nВремя: " . date('d.m.Y H:i') . "\n";
     $subject = '=?UTF-8?B?' . base64_encode('Заявка с avto5.by: ' . $phone) . '?=';
     $headers = "From: {$cfg['mail_from']}\r\nMIME-Version: 1.0\r\n";
     if ($photos) {

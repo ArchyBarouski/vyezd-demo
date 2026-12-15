@@ -12,5 +12,4 @@ return [
     'allowed_origins'   => ['https://avto5.by', 'https://www.avto5.by'],
     // writable folder outside the web root for rate-limit counters and the error log
     'data_dir'          => __DIR__ . '/../../data',
-    'max_per_10min'     => 5,
 ];
