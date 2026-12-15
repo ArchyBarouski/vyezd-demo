@@ -72,6 +72,7 @@
         +(kind==="urea"?'<label for="'+id+'-f">Фото шильдиков и панели<input id="'+id+'-f" type="file" multiple accept="image/*" style="padding-top:14px"></label>':'')
       : '<div><span style="font-size:.85rem;font-weight:700;display:block;margin-bottom:6px">'+(kind==="contact"?"Что нужно":"Что запускаем")+'</span><div class="seg" role="group" aria-label="'+(kind==="contact"?"Услуга":"Тип техники")+'">'
         +(kind==="contact"?['Запуск','Диагностика','Спецтехника']:['Легковой','Грузовик','Гибрид']).map(function(t){return '<button type="button" aria-pressed="'+(t===types[kind]?'true':'false')+'">'+t+'</button>'}).join('')+'</div></div>'
+        +(kind==="diag"?'<label for="'+id+'-d"><span>Что случилось <span class="muted" style="font-weight:400">(необязательно)</span></span><textarea id="'+id+'-d" rows="2" placeholder="Например: горит чек, не заводится после мойки"></textarea></label>':'')
         +'<label for="'+id+'-a">Где находитесь<span class="addr"><input id="'+id+'-a" placeholder="Улица или ориентир" autocomplete="street-address"><button type="button" class="geo-btn" data-geo aria-label="Определить моё местоположение"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>Я здесь</span></button></span></label><p class="geo-msg" hidden></p>';
     return '<form class="req" novalidate data-kind="'+kind+'">'
       +'<div class="stack" style="gap:4px"><h3>'+title+'</h3><p class="muted" style="font-size:.92rem">'+sub+'</p></div>'
@@ -205,7 +206,20 @@
   }
   var VN={car:"Легковой",truck:"Грузовик",hybrid:"Гибрид"},
       SN={click:"щёлкает, стартер не крутит",slow:"крутит медленно",dead:"панель не горит",crank:"не уверен, что дело в аккумуляторе"};
+  // the picker answer travels with the request, so the master sees it without asking again
+  function pickNote(){ return VN[cur.v]+": "+(cur.v==="hybrid"?"система 12 вольт":SN[cur.s]); }
+  function syncPick(){
+    var note=pickNote(), cta=$("#verdict [data-call]");
+    if(cta){ cta.dataset.v=VN[cur.v]; cta.dataset.type="start"; cta.dataset.note=note; }
+    $$('form.req[data-kind="start"]').forEach(function(f){
+      if(f.closest("#sheet")) return;
+      $$(".seg button",f).forEach(function(x){x.setAttribute("aria-pressed",x.textContent===VN[cur.v]?"true":"false")});
+      var p=$(".from-pick",f); if(!p){ var h=$(".stack",f); if(!h) return; h.insertAdjacentHTML("beforeend",'<p class="from-pick"></p>'); p=$(".from-pick",f); }
+      p.textContent=note;
+    });
+  }
   function showVerdict(){
+    syncPick();
     track("picker",{v:cur.v,s:cur.s});
     if(window.innerWidth>=900) return;
     var r=$("#verdict").getBoundingClientRect();
@@ -214,7 +228,7 @@
   $$(".opt").forEach(function(o){o.addEventListener("click",function(){pick(o.dataset.s);showVerdict()})});
   $$("#symptoms .vt button").forEach(function(b){b.addEventListener("click",function(){
     cur.v=b.dataset.v; $$("#symptoms .vt button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")}); pick();
-    if(cur.v==="hybrid") showVerdict();
+    if(cur.v==="hybrid") showVerdict(); else syncPick();
   })});
   if($("#verdict")) pick("click");
 
