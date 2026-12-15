@@ -90,7 +90,8 @@ jobs:
             set ftp:ssl-force true;
             set ftp:ssl-protect-data true;
             set ssl:verify-certificate/$FTP_CERT_SHA1 no;
-            set net:max-retries 3;
+            set net:max-retries 6;
+            set net:reconnect-interval-base 10;
             set net:timeout 30;
             set cmd:fail-exit true;
             open --env-password -u $FTP_USER ftp://$FTP_HOST;
