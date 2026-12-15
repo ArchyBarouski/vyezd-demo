@@ -10,7 +10,7 @@ versions asset URLs, writes SEO files (sitemap, robots, JSON-LD) and copies the 
 
 Standard library only (Python 3.9+).
 """
-import argparse, datetime, hashlib, html, json, re, shutil
+import argparse, datetime, hashlib, html, json, re, shutil, subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -79,6 +79,28 @@ def render(text, ctx):
 
 def strip_tags(t):
     return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t))).strip()
+
+# ---------- forms ----------
+# The lead forms are built by formHTML() in site.js. Rendering them here as well puts them in the
+# HTML, so the page does not jump when the script runs. Single source: the function is cut out of
+# site.js and run with Node; without Node the forms are left to the browser as before.
+_js = (SRC / 'assets/js/site.js').read_text(encoding='utf-8')
+_m = re.search(r'\n  var types=.*?\n  }\n', _js, re.S)
+_form_cache = {}
+
+def form_html(kind, fid):
+    if not _m or not shutil.which('node'):
+        return ''
+    if (kind, fid) not in _form_cache:
+        script = 'var SITE=%s;%s;process.stdout.write(formHTML(%s,%s));' % (
+            json.dumps({'base': base}), _m.group(0), json.dumps(kind), json.dumps(fid))
+        _form_cache[(kind, fid)] = subprocess.run(['node', '-e', script], capture_output=True, text=True, check=True).stdout
+    return _form_cache[(kind, fid)]
+
+def prerender_forms(body):
+    n = iter(range(100))
+    return re.sub(r'<div data-form="(\w+)"></div>',
+                  lambda m: '<div data-form="%s">%s</div>' % (m.group(1), form_html(m.group(1), 'f%d' % next(n))), body)
 
 # ---------- structured data ----------
 biz_id = origin + '/#business'
@@ -153,7 +175,18 @@ for page in pages:
         'year': str(today.year), 'policy_date': '14.12.2026',
         'jsonld': '', 'content': '',
     }
+    body = prerender_forms(body)
     doc = layout.replace('{{content}}', body)
+    # preload the LCP image (the hero <img fetchpriority="high">) so it starts with the CSS, not after it
+    hero = re.search(r'<img[^>]*fetchpriority="high"[^>]*>', body)
+    if hero:
+        attr = lambda n: (re.search(n + r'="([^"]*)"', hero.group(0)) or [None, None])[1]
+        link = '<link rel="preload" as="image" fetchpriority="high" href="%s"' % attr('src')
+        if attr('srcset'):
+            link += ' imagesrcset="%s" imagesizes="%s"' % (attr('srcset'), attr('sizes'))
+        ctx['hero_preload'] = render(link + '>\n', {})
+    else:
+        ctx['hero_preload'] = ''
     ctx['jsonld'] = jsonld(page, render(body, ctx)) if key != '404' else json.dumps({'@context': 'https://schema.org', '@graph': [business]}, ensure_ascii=False)
     doc = render(doc, ctx)
     # mark the current section in every menu
