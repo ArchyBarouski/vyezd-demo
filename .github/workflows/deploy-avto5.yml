@@ -26,9 +26,8 @@ permissions:
 
 env:
   FTP_HOST: vh173.hoster.by
-  # Site folder relative to the FTP login's home. A dedicated FTP user whose home is the site folder
-  # (ISPmanager -> FTP users) would use "."; the main hosting login (used now) needs www/avto5.by.
-# The upload stops if the folder does not exist, so a wrong path never creates a stray copy.
+  # Site folder relative to the FTP login's home: www/avto5.by for the main hosting login. An FTP user
+  # made in ISPmanager with the site folder as its home has no such subfolder, so it uploads into its home.
   REMOTE_DIR: ${{ vars.REMOTE_DIR || 'www/avto5.by' }}
   # The FTPS certificate of vh173.hoster.by is not signed by a CA known to the runner, so it is pinned
   # by its SHA-1 fingerprint instead of turning verification off. If hoster.by renews it, the upload
@@ -94,7 +93,7 @@ jobs:
             set net:timeout 30;
             set cmd:fail-exit true;
             open --env-password -u $FTP_USER ftp://$FTP_HOST;
-            cd $REMOTE_DIR;
+            cd $REMOTE_DIR || cd .;
             mirror --reverse --no-perms --parallel=4 --verbose=1 dist/ ./;
           "
 
