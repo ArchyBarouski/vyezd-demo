@@ -26,6 +26,10 @@ permissions:
 env:
   FTP_HOST: vh173.hoster.by
   REMOTE_DIR: public_html
+  # The FTPS certificate of vh173.hoster.by is not signed by a CA known to the runner, so it is pinned
+  # by its SHA-1 fingerprint instead of turning verification off. If hoster.by renews it, the upload
+  # fails with "certificate is NOT trusted" and prints the new fingerprint: put that one here.
+  FTP_CERT_SHA1: "E7:F9:B9:78:DB:58:58:1D:93:4D:C9:96:F2:F3:16:29:86:78:21:CF"
 
 jobs:
   deploy:
@@ -81,6 +85,7 @@ jobs:
           lftp -c "
             set ftp:ssl-force true;
             set ftp:ssl-protect-data true;
+            set ssl:verify-certificate/$FTP_CERT_SHA1 no;
             set net:max-retries 3;
             set net:timeout 30;
             open --env-password -u $FTP_USER ftp://$FTP_HOST;
