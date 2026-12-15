@@ -32,22 +32,46 @@ python3 build.py --preview --base /vyezd-demo/preview/ --origin https://archybar
 
 `--preview` ставит `noindex`, закрывает сайт в robots.txt и отключает отправку формы (форма показывает «Заявка принята» без запроса). Без `--gtm` счётчика нет.
 
-## Выкладка на виртуальный хостинг (hoster.by и аналоги, Apache + PHP 8.1+)
+## Выкладка на hoster.by (автодеплой)
 
-1. `python3 build.py --gtm GTM-XXXXXXX`
-2. Залить содержимое `dist/` в корень сайта (`public_html`), включая `.htaccess`.
-3. Рядом с `api/lead.php` создать `api/config.php` по образцу `config.sample.php`: токен бота, chat_id, почта. В git его не класть.
-4. Создать папку для служебных файлов вне `public_html` (путь `data_dir` в конфиге), права на запись для PHP.
-5. Включить SSL (Let's Encrypt в панели хостера).
-6. Регистрация сайта в БелГИЭ – через хостера (Указ № 60).
-7. Проверить: отправить тестовую заявку с телефона, она должна прийти в Telegram и на почту.
+Каждый мерж в `main`, который меняет `site/`, собирает сайт и заливает `dist/` по FTPS в `public_html`
+(workflow `.github/workflows/deploy-avto5.yml`; вручную: Actions → Deploy avto5.by → Run workflow).
+Файлы на сервере, которых нет в сборке (`.well-known`, `cgi-bin`), не трогаются.
+
+Настройка один раз, в GitHub: Settings → Secrets and variables → Actions.
+
+| Что | Где | Значение |
+|---|---|---|
+| `FTP_USER` | Secrets | логин хостинга из cp.hoster.by |
+| `FTP_PASSWORD` | Secrets | пароль хостинга |
+| `TELEGRAM_TOKEN` | Secrets | токен бота заявок |
+| `TELEGRAM_CHAT_IDS` | Secrets | id чата/группы, несколько через запятую |
+| `GTM_ID` | Variables | контейнер GTM, например `GTM-ABC1234` |
+| `MAIL_TO` | Variables | ящик для копий заявок, по умолчанию `zayavki@avto5.by` |
+
+`api/config.php` собирается из этих секретов при каждой выкладке, руками на сервере его не правят.
+
+Один раз в панели хостинга: SSL (AutoSSL / Let's Encrypt) на avto5.by и www, ящики `site@avto5.by` (отправитель)
+и `zayavki@avto5.by` (копии), заявка в поддержку на регистрацию сайта в БелГИЭ (Указ № 60).
+Проверка после выкладки: тестовая заявка с телефона приходит в Telegram и на почту.
+
+Без GitHub: `python3 build.py --gtm GTM-XXXXXXX`, залить `dist/` в `public_html` (с `.htaccess`), рядом с
+`api/lead.php` положить `api/config.php` по образцу `config.sample.php`.
+
+## Скорость
+
+Требование: телефон, медленный 4G + CPU x4 (как Lighthouse mobile) – LCP ≤ 2,5 с, CLS ≤ 0,1, Lighthouse ≥ 90.
+Что для этого сделано: сайт статический (HTML готов при сборке), фото первого экрана грузится первым
+(`fetchpriority="high"` + preload в `<head>`, его собирает build.py), для телефона есть уменьшенная версия,
+формы заявок вписаны в HTML при сборке (раньше их рисовал JS, и страница прыгала), вкладки не меняют высоту,
+заголовки соседних карточек выравниваются (`equalRows` в site.js). Замер 15.12 без gzip: LCP 1,5–2,0 с, CLS ≤ 0,02.
 
 ## Telegram-бот для заявок
 
 1. В @BotFather: `/newbot`, получить токен.
 2. Создать группу «Заявки avto5», добавить туда бота и всех, кто принимает вызовы.
 3. Написать в группу любое сообщение, открыть `https://api.telegram.org/bot<токен>/getUpdates`, взять `chat.id` (начинается с `-100`).
-4. Вписать токен и id в `api/config.php`.
+4. Вписать токен и id в секреты `TELEGRAM_TOKEN` и `TELEGRAM_CHAT_IDS` (см. выше).
 
 Почта – запасной канал: `mail_from` должен быть ящиком на домене сайта (иначе письма уйдут в спам), на хостинге должна работать функция `mail()`.
 

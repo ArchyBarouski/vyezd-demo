@@ -85,7 +85,8 @@
   }
   var n=0;
   function stamp(root){ $$("form.req",root).forEach(function(f){f._t0=Date.now()}); }
-  $$("[data-form]").forEach(function(box){ box.innerHTML=formHTML(box.dataset.form,"f"+(n++)); });
+  // forms are pre-rendered by build.py (no layout shift); render here only if missing
+  $$("[data-form]").forEach(function(box){ if(!box.querySelector("form")) box.innerHTML=formHTML(box.dataset.form,"f"+(n++)); else n++; });
   stamp(document);
 
   function maskPhone(v){
@@ -410,3 +411,30 @@
   });
 })();
 
+
+/* ---------- equal rows ---------- */
+// Side-by-side cards whose titles wrap to a different number of lines push the text below out of line.
+// Give the titles of each visual row the height of the tallest one. Recomputed after fonts load and on resize.
+;(function(){
+  var SEL = ".facts > div > b, .r3 .card h3, .bento .bt h3, .terms .card h3, .risk3 > div > h3, .tariffs .tariff h3";
+  function run(){
+    var els = [].slice.call(document.querySelectorAll(SEL)).filter(function(e){ return e.offsetParent; });
+    els.forEach(function(e){ e.style.minHeight = ""; e.removeAttribute("data-eq-h"); });
+    var rows = {};
+    els.forEach(function(e){
+      // a row = same grid/flex container (the card's parent) and the same top edge of the card
+      var card = e.closest(".facts > div, .card, .bt, .risk3 > div, .tariff") || e.parentNode;
+      var key = (card.parentNode.__eqId || (card.parentNode.__eqId = Math.random())) + ":" + Math.round(card.getBoundingClientRect().top);
+      (rows[key] = rows[key] || []).push(e);
+    });
+    Object.keys(rows).forEach(function(k){
+      var row = rows[k]; if (row.length < 2) return;
+      var h = Math.max.apply(null, row.map(function(e){ return e.getBoundingClientRect().height; }));
+      row.forEach(function(e){ if (e.getBoundingClientRect().height < h - 1) { e.style.minHeight = h + "px"; e.setAttribute("data-eq-h", ""); } });
+    });
+  }
+  run();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+  var t; window.addEventListener("resize", function(){ clearTimeout(t); t = setTimeout(run, 120); });
+  window.addEventListener("load", run);
+})();
