@@ -134,14 +134,18 @@
     var b=e.target.closest("[data-geo]"); if(!b) return; e.preventDefault();
     var form=b.closest("form"), inp=$("input",b.parentNode), msg=$(".geo-msg",form);
     function say(t){ if(msg){msg.hidden=false;msg.textContent=t;} }
-    if(!navigator.geolocation){ say("Браузер не умеет определять место. Впишите улицу или ориентир."); return; }
+    var kind=form&&form.dataset.kind||"";
+    track("geo_click",{kind:kind});
+    if(!navigator.geolocation){ track("geo_fail",{kind:kind,reason:"unsupported"}); say("Браузер не умеет определять место. Впишите улицу или ориентир."); return; }
     b.classList.add("busy"); say("Определяем…");
     navigator.geolocation.getCurrentPosition(function(pos){
       b.classList.remove("busy");
       inp.value="Точка: "+pos.coords.latitude.toFixed(4)+", "+pos.coords.longitude.toFixed(4);
       say("Точность около "+Math.round(pos.coords.accuracy)+" м. Добавьте ориентир, если стоите во дворе или на парковке.");
-      track("geo_ok");
-    },function(){
+      track("geo_ok",{kind:kind});
+    },function(err){
+      // 1 = permission denied, 2 = position unavailable, 3 = timeout
+      track("geo_fail",{kind:kind,reason:({1:"denied",2:"unavailable",3:"timeout"})[err&&err.code]||"error"});
       b.classList.remove("busy"); say("Не получилось определить. Впишите улицу, дом или ориентир.");
     },{enableHighAccuracy:true,timeout:9000,maximumAge:60000});
   });
